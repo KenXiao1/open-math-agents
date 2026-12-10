@@ -57,6 +57,13 @@ Chvátal–Sankoff checker threshold there to 0.629155079** (otherwise a submiss
 would be counted as a record although it is not one). The challenge text fixes (7) live in the site's copy and are
 kept by the sync.
 
+**Ready-to-apply patch for the biology repository** (public since 19:06): `qa-biology-repo-fixes.patch` at the root of
+this branch, made against its `main` (`git apply qa-biology-repo-fixes.patch` from the root of a clone; 6 files,
+12+/11-, its own `tools/biology_check.py` passes on all 49 files). `node scripts/sync_biology.mjs --check` against that
+repository confirms these 6 files are exactly what the next sync would revert. No separate numeric threshold for
+Chvátal–Sankoff was found in its `tools/` (grep for 0.6256); the record lives in the problem file, which the patch
+updates, but whoever reviews a γ4 result tonight must compare it with 0.629155079.
+
 **Important for every fix below:** `content/biology/` is only the site's copy. The source of truth is the biology
 repository (`lefttosolve-bio/left-to-solve-biology`), and `scripts/sync_biology.mjs` overwrites this copy. Each fix
 committed here must also be made there, or the next sync reverts it. (This agent cannot write to that repository.)
