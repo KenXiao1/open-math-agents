@@ -205,6 +205,38 @@ biology repository, never open-math-agents) is stated clearly. `tests/join-text.
   confusing to read).
 - WARN, outside biology: the LIVE EVENT block (`lib/join.ts` ~line 334) still announces Sunday 29 November 2026.
 
+## Review of agent J's Lean statement drafts (biology repo, branch `qa/agent-j`, commit 06d302c, read 19:58 UTC)
+
+4 drafts so far (of 13). Read against each problem's text in the biology repository.
+
+- **luria-delbruck-dsd-threshold: FAITHFUL.** `ψ γ x = x (x^-γ - (x+1)^-γ)` as in the problem; the theorem asks for a
+  sequence `g` with: `g i` the unique positive root of `ψ(i+1) = ψ(i+2)`, strictly decreasing, tending to 0, and for
+  `γ ∈ (g(i+1), g i)` strict increase on `1..i+2` and non-increase from `i+2` (= unimodal with maximum at `i+2`).
+  Matches the Question exactly; the warm-up (Pakes' conjecture) is rightly left out. Directions are consistent with
+  the numerics (for γ above γ0, ψ(1) > ψ(2)).
+- **hexagonal-grid-firefighter-one-per-turn: FAITHFUL.** The brick-wall adjacency is symmetric and 3-regular (the
+  vertical edge from (x,y) with x+y even goes up, and from (x,y+1), x+y+1 odd, goes down), a correct model of the
+  honeycomb. Turn order (protect, then spread) and "contained" = "the burning set stops growing at some turn" are
+  right: once a turn adds nothing, every neighbour of the fire is protected, and protections are permanent. Allowing
+  protection of a burning vertex (a wasted move) does not change the answer, as the draft says.
+- **group-testing-hu-hwang-wang-cutoff: FAITHFUL TO THE PROBLEM, BUT THE PROBLEM'S TARGET IS ALREADY IMPLIED BY THE
+  LITERATURE (WARN, problem design).** The tree model, `M` and the statement (∃ rational c > 21/8 with M(d,n) = n-1 for
+  1 <= d < n <= c·d) are correct. But Du–Hwang give n/d <= 21/8 for every d and Leu–Lin–Weng give n/d <= 43/16 for
+  d >= 193. For d < 193 the smallest n/d above 21/8 exceeds it by at least 1/(8·192), so c = 21/8 + 1/2000 is covered by
+  those two theorems: the statement is true by citation, a formalisation exercise, not new mathematics. Fix the
+  problem (and the statement) to ask for **c >= 43/16 for every d >= 1** (extending Leu–Lin–Weng to d < 193, a
+  finite but non-trivial range) or c > 43/16. Do not accept a Lean proof of the current statement as a research
+  result.
+- **random-edge-auso-semismooth-fitness-landscape: FAITHFUL ENCODING, ONE THING TO CHECK.** Orientation, USO (unique
+  sink on every face), acyclicity and the Random-Edge hitting-time system are correct, and the disjunction
+  (upper bound C·c^n with c < 1.8, or lower bound 2^(a·n^α) with α > 1/2 for large n) beats the stated bounds. To check
+  before accepting: the **exact base** of the Hansen–Paterson–Zwick upper bound. If the paper proves a base below 1.8
+  and "1.8" is a rounding, disjunct (i) is already known and the threshold must be that exact base. (Unverified
+  here: the SIAM page refuses automated reads.) The lower-bound disjunct is narrower than "improve the Ω constant",
+  which is fine for a statement.
+- Note: the biology repository's problem file for the hexagonal firefighter still says "PhD thesis" (fix 5 of this
+  audit is not upstream yet).
+
 ## Catalogue shape (relevant to how agents spread)
 
 - 49 problems: 36 `certified` (a run.py computation), 13 `lean`. **No Lean statement exists yet in this copy**
