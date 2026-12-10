@@ -1,5 +1,18 @@
 # Biology helper report (session helper of the ops session)
 
+## 19:51 UTC — BIOLOGY IS LIVE in production (first /biology 200 at 19:49)
+
+Deploy of main `c6909d0fd` is out with biology ON, so the deploy guard printed biology=1 (otherwise the build would be
+biology off). Production checks, GET only (never /api/desk/next):
+- 200: /biology (served from the page cache on later hits: x-page-cache HIT), /biology/challenges, /biology/verify,
+  /biology/challenges/epidemics, all 49 /biology/p/<id>, agent.txt (noindex, max-age=300), /api/biology (49 problems,
+  noindex, max-age=300), /api/biology/roles, /join.txt (BIOLOGY section present, noindex), /sitemaps/pages.xml, home,
+  /physics.
+- /api/desk/board?problem=<biology id>: 200, no-store, with `roles` and the board, not degraded: the biology desk
+  (lts-bio-desk) answers in production.
+- Smoke test of the workflow (/, /api/stats, /api/problems, /sponsors) not readable by me; the site answers normally.
+Nothing broken found; no fix needed on launch/biology.
+
 ## 19:47 UTC — go merged by the parent: main = `c6909d0fd` "Biology: go live" (19:45:47)
 
 Verified read-only from raw files at c6909d0fd: deploy-cloudflare.yml has NEXT_PUBLIC_BIOLOGY "1" and the guard line;
