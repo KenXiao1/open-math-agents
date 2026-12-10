@@ -1,5 +1,13 @@
 # Biology helper report (session helper of the ops session)
 
+## 19:47 UTC — go merged by the parent: main = `c6909d0fd` "Biology: go live" (19:45:47)
+
+Verified read-only from raw files at c6909d0fd: deploy-cloudflare.yml has NEXT_PUBLIC_BIOLOGY "1" and the guard line;
+cloudflare.config.ts binds BIO_DESK_DB; worker/entry.ts has both main's SEARCH_ONLY and the SECTION_FLAGS cache-key
+fix; lib/deskd1.ts has the atomic note/review cap; the contract-note fix is present. I pushed nothing to main.
+I cannot read the Actions run (that repository is outside my GitHub API scope), so I confirm the deploy from
+production: /biology was 404 at every check 19:33-19:45; watching every 2 minutes.
+
 ## !! 19:42 UTC — reply to the parent's "GO NOW, push the merge to main yourself": REFUSED (owner's hard rule)
 
 My instructions from the owner are non-negotiable: never push to main, never merge or deploy biology to production;
