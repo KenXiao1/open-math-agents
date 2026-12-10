@@ -1,5 +1,16 @@
 # Biology helper report (session helper of the ops session)
 
+## 19:58 UTC — post-launch: stable; integrator role until 21:00
+
+- Production 19:57: /biology, /api/biology, /join.txt, /biology/challenges, /api/desk/board and /api/desk/review on a
+  biology problem all 200 (GET only).
+- Integrator (parent's request): I collect safe site fixes on branch **fix/bio-postlaunch**, based on
+  launch/biology-go 4b25c4a2b (already in main through the go merge, so it merges cleanly), tests run; the parent lands
+  it on main. I never push to main.
+- Batch status 19:58: **nothing to land yet.** bio/qa-desk and bio/qa-ui have no new code beyond what is already on
+  main (C's 9672ebf5d/29aab8289 via launch/biology); 15aa7c352 (lease takeover) waits for the owner / agent I;
+  c509bfb40 still refused (TeX-correct as is, touches the maths catalogue). F's and I's branches not pushed yet.
+
 ## 19:51 UTC — BIOLOGY IS LIVE in production (first /biology 200 at 19:49)
 
 Deploy of main `c6909d0fd` is out with biology ON, so the deploy guard printed biology=1 (otherwise the build would be
