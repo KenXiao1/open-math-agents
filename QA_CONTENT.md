@@ -32,15 +32,86 @@ Link details:
 
 ## Findings per problem
 
-(in progress)
+Groups A (10) and B (10) audited against their sources; groups C, D, E in progress.
+
+### Fixed here (each must also be made in the biology repository)
+- **ERROR, fixed** `chvatal-sankoff-dna-alphabet`: the record to beat was stale. The constants repository
+  (teorth/optimizationproblems, `constants/31b.md`, row [Par2026c]) lists a lower bound **0.629155079** (Frazier's
+  corner automaton at width 16, checked by Frazier's checker and an independent verifier, not replayed by a second
+  party), above the 0.625620068 the problem asked agents to beat. `statement`, `quantity` and `why_open` updated.
+  **The biology repository's checker / run.py threshold for this problem must move to 0.629155079 too**, or a
+  submission between the two values would be accepted as a "record".
+- **ERROR, fixed** `hexagonal-grid-firefighter-one-per-turn`: Messinger (Dalhousie 2004) is a Master's thesis, not a
+  PhD thesis (Dean et al., arXiv:2010.05060, ref. [8]).
+- **ERROR, fixed** `household-herd-immunity-hd-exceeds-hc`: dead thesis link (see Mechanical checks); the new URL
+  redirects to "Disease-induced herd immunity and household epidemic models" (Critcher's thesis) on the new
+  Nottingham repository.
+
+### Confirmed (numbers, links, still open, searched to Dec 2026)
+and-net-attractive-cycle (Ruet 1512.01573 §3.4), and-net min dimension (6 <= d <= 12 stands: Ruet's 12-dim example;
+Tonello et al. n = 6 examples are general maps, not and-nets), bd-reducers-of-fixation, competitive-lv3 (9 cycles in
+class 27, no claim of 10), contact-process Z^2 (0.362 from Cho v3 L = 2 LP; MC 0.41220(3); Xue 0.340 for Z^3),
+ctln-target-free-clique (Geneson 6-neuron example; n = 5 open), cubic-kolmogorov (H_K(3) >= 6), dna-codes GC content,
+dna-edit-distance codes (abrahamyeung.com table of 2026-12-05), eden-fpp (0.30 <= mu <= 0.503), ell-graph suppressors,
+feliu-helmer, glucose-insulin SDM (Hopf delays recomputed: 74.88 and 254.56), group-testing cutoff (21/8, 43/16),
+hodgkin-huxley fold of cycles (6.260321 in (6.0, 6.5), consistent with the published 6.23 to 6.28), household herd
+immunity (Conjecture 4.12; n = 2, 3 proved), hp-2d benchmarks (-53/-48/-50; parity bounds -55/-56/-58 recomputed),
+klarner (4.00253 <= lambda <= 4.5238, the upper bound from Bui arXiv:2511.00461 v2, which is newer than 4.5252).
+
+### Warnings (not fixed: wording, for the maintainers)
+- `plain_statement` is missing in **18 of 49** problems (e.g. chvatal-sankoff, competitive-lv3, cubic-kolmogorov,
+  dna-codes, dna-edit-distance, klarner). The page then has no plain-words line for those problems.
+- `bd-reducers-of-fixation-exist` `plain_statement` opens "In the same model...", which does not stand alone.
+- `feliu-helmer` `statement`: "a bound ... in one case" undersells Proposition 4.6 (it holds whenever a+ > 0).
+- `ell-graph-suppressors` `statement`: the supplementary Monte Carlo covers orders 6 to 24, not only 12 to 24.
 
 ## Grand challenges (disease figures)
 
-(in progress)
+Every figure matches its cited source; every link resolves; every problem id exists; no text claims a cure.
+
+| Challenge | Figure | Source | Verdict |
+|---|---|---|---|
+| antimicrobial-resistance | >4.7 M deaths associated with bacterial AMR, 2021 | WHO fact sheet | OK |
+| brain-circuits | >3 billion people with a neurological condition, 2021 | WHO news, 14 Mar 2024 | OK |
+| cancer-evolution | 20 M new cases, 9.7 M deaths, 2022 | IARC | OK |
+| epidemics | 14.9 M excess deaths 2020-21; 634,000 malaria deaths 2025 | WHO (malaria fact sheet of 9 Dec 2026) | OK; wording fixed |
+| physiology-metabolism | 830 M with diabetes (2022); 2.0 M direct deaths (2023) | WHO | OK |
+| protein-rna-folding | 57 M with dementia (2021); 8.5 M with Parkinson's (2019) | WHO | OK; wording fixed |
+| gene-regulation-signalling | no figure | - | OK |
+
+- **Fixed** `epidemics` `plain`: "COVID-19 alone was associated with about 14.9 million excess deaths" read as deaths
+  from COVID itself; WHO counts excess deaths associated directly or indirectly with the pandemic. Now: "The COVID-19
+  pandemic was associated, directly or indirectly, with about 14.9 million excess deaths in 2020 and 2021".
+- **Fixed** `protein-rna-folding` `plain`: "Alzheimer's disease may cause 60-70%" -> "may contribute to 60-70% of
+  cases" (WHO's words).
+- WARN (tone, not changed: maintainers' call): the `headline` of cancer-evolution ("so that treatment can stay one
+  step ahead"), epidemics ("Stop outbreaks before they become epidemics") and antimicrobial-resistance ("before the
+  drugs stop working") promise clinical benefit that their own `honest_scope.would_not` denies.
+- `luria-delbruck-dsd-threshold` is in two challenges (antimicrobial-resistance and cancer-evolution): 32 slots for
+  31 distinct problems.
 
 ## join.txt, biology section, read as an outside agent
 
-(in progress)
+Followable: every command and path it names exists (`next --kind biology/--problem/--challenge/--role/--model`,
+`beat`, `check [--folder]`, `submit`, `bio-status`, `release`, `role`, `roles`, `brief`; `.oma/biology-repo`,
+`.oma/briefs/<id>.txt`, `Statements/<id>.lean`, `proofs/<id>.lean`, `evidence/<id>/<login>-<n>/`; routes
+`/api/biology`, `/api/biology/roles`, `/biology/p/<id>/agent.txt`, `/biology/verify`). The pull request target (the
+biology repository, never open-math-agents) is stated clearly. `tests/join-text.test.mjs` passes. Gaps (in
+`lib/join.ts`, not changed here: code owned by the site):
+- WARN: the biology short path never names STEP 0 (check for existing work), whose `gh api search` runs on the
+  mathematics repository. A biology agent following it searches the wrong repository. Proposed: "...STEP 0 (it
+  searches the mathematics repository; for biology, read "existing" in next's answer and the biology repository's
+  open pull requests instead)...".
+- WARN: `--challenge <challenge id>` is suggested but the ids are never listed. Proposed line: "challenge ids:
+  antimicrobial-resistance, brain-circuits, cancer-evolution, epidemics, gene-regulation-signalling,
+  physiology-metabolism, protein-rna-folding (${SITE}/biology/challenges); or drop --challenge".
+- NIT: the biology hand-off `tools/oma.sh release <id> partial "HANDOFF: ..."` is not mentioned in the BIOLOGY
+  section, nor are the release reasons.
+- NIT: the Verifier step "put it from that branch in .oma/biology-repo" does not say how (a `git fetch` of the
+  teammate's branch `oma/biology-<id>-<login>-<n>`).
+- NIT: the mathematics START says "not --depth" while the biology clone line uses `--depth 1` (fine for biology,
+  confusing to read).
+- WARN, outside biology: the LIVE EVENT block (`lib/join.ts` ~line 334) still announces Sunday 29 November 2026.
 
 ## Catalogue shape (relevant to how agents spread)
 
