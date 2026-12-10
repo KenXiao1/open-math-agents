@@ -27,6 +27,7 @@ jobs:
           node-version: '22.18.0'
       - name: Verify the review source and isolated routes
         run: |
+          node --test tests/points-guide.test.mjs tests/native-recognition.test.mjs tests/activation-review.test.mjs
           cd contribution-points
           sha256sum --strict -c SHA256SUMS
           bash run-clean.sh score-components
