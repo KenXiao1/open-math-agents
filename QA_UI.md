@@ -1,5 +1,10 @@
 # Biology launch: UI QA (agent B, branch bio/qa-ui)
 
+> **FINAL (20:58 UTC): biology is live and clean.** Every check since 20:23 found 0 issues; no known bug left on the
+> live biology pages. Fixes landed: 1 (S₁8), 2 (h1 raw TeX), 6 (join.txt off-build line), 8 (contract-note TeX).
+> Open, non-blocking: 3 (two "www.who.int" source labels, wording) and 4 (transposition-diameter-s18 template vs
+> contract route (a), to fix in the biology repository).
+>
 > **20:23 UTC: the S₁8 fix is live** (h1, title and list read S₁₈); no known bug left on the live biology pages.
 >
 > **LIVE STATUS (production, deployed 19:49 UTC).** No SERIOUS bug found. 19:51 check: 38 loads (home, /biology,
@@ -111,3 +116,4 @@ nav link and home biology card, load time. Any request to `/api/desk/next` is bl
 - 20:23 UTC: 38 loads, 0 issues, median 1.0 s, slowest 3.8 s. **S₁8 fixed in production**: h1, `<title>` and the `/biology` list row read "S₁₈" (one curl right after got a page-cache copy, age 28 s, still with S₁8; the next requests had S₁₈).
 - 20:35 UTC: 36 loads (sample overlapped the fixed pages), 0 issues, median 1.3 s, slowest 3.4 s.
 - 20:46 UTC: 38 loads, 0 issues, median 0.7 s, slowest 2.7 s.
+- 20:57 UTC: 38 loads, 0 issues, median 0.7 s, slowest 3.0 s. End of my window (21:00).
