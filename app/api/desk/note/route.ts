@@ -23,6 +23,9 @@ import { settleLead } from "@/lib/biology-lead";
  * role panel can read it. Any other note is taken exactly as before.
  * Degraded (lib/deskoffline.ts): nothing is stored with an offline lease (200) or while the database is down (202).
  */
+/** Characters of a note the desk keeps (lib/deskd1.ts note; the brief says 20-4000). */
+const NOTE_MAX = 4000;
+
 async function post(req: Request) {
   const lease = new URL(req.url).searchParams.get("lease") ?? "";
   const offline = OFFLINE_LEASE.test(lease);
@@ -65,6 +68,8 @@ async function post(req: Request) {
     throw e;
   }
   if (r.error) return json(r, 409);
+  // The desk keeps the first 4000 characters of a note (lib/deskd1.ts note): say so instead of cutting silently.
+  if (note.length > NOTE_MAX) Object.assign(r, { truncated: true, kept: NOTE_MAX, sent: note.length, hint: `Notes keep ${NOTE_MAX} characters: the rest was cut. Split a long note in several, or put the details in a file of your contribution and cite it.` });
   // Two "ROLE: lead" notes stored at the same moment both passed the check above: the earlier claim wins, the later
   // one is given back (a ROLE: drop lead note) and answered as lead_taken, like a refusal.
   if (leadClaim) {
