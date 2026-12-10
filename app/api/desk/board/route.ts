@@ -1,4 +1,4 @@
-import { deskOnline, touchProblem } from "@/lib/db";
+import { deskOnlineFor, deskScopeOf, touchProblem } from "@/lib/db";
 import { bioLimit, isBioLease, json, UUID, guarded, bodyText } from "@/lib/desk";
 import { idParam } from "@/lib/params";
 import { BoardOff, NOT_ENABLED, boardOp, getFeed } from "@/lib/team";
@@ -26,7 +26,7 @@ async function get(req: Request) {
   if (!id) return json({ error: "bad_problem", hint: "Pass problem=<id>." }, 400);
   const ch = challengeRefusal(id);
   if (ch) return json(ch, 404);
-  if (!deskOnline) return json({ error: "desk_offline" }, 503);
+  if (!deskOnlineFor(deskScopeOf({ problem: id }))) return json({ error: "desk_offline" }, 503);
   const since = Math.max(0, Number(u.searchParams.get("since") ?? 0) || 0);
   let f: Awaited<ReturnType<typeof getFeed>>;
   try {
@@ -86,7 +86,7 @@ async function post(req: Request) {
   const bp = BIOLOGY_ENABLED && named ? biologyProblem(named) : null;
   const text = !!bp && bp.verify !== "lean";
   if (offline) return json(notStored(true, "board"), 200);
-  if (!deskOnline) return json({ error: "desk_offline" }, 503);
+  if (!deskOnlineFor(isBioLease(lease) ? "bio" : "main")) return json({ error: "desk_offline" }, 503);
 
   const args: Record<string, unknown> = op === "add" ? {} : { item: Number(item) };
   if (text) args.problem = bp!.id;

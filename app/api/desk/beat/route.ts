@@ -1,4 +1,4 @@
-import { deskOnline } from "@/lib/db";
+import { deskOnlineFor } from "@/lib/db";
 import { bioLimit, isBioLease, json, UUID, guarded } from "@/lib/desk";
 import { roleTask, suggestFor } from "@/lib/collab";
 import { beatTeam, getFeed } from "@/lib/team";
@@ -25,7 +25,8 @@ async function h(req: Request) {
   if (!UUID.test(lease)) return json({ error: "bad_lease" }, 400);
   const limited = await bioLimit("beat", lease, isBioLease(lease), req);
   if (limited) return limited;
-  if (!deskOnline) return json({ error: "desk_offline" }, 503);
+  // the biology desk has its own database (BIO_DESK_DB): a biology lease needs that one, not the mathematics desk
+  if (!deskOnlineFor(isBioLease(lease) ? "bio" : "main")) return json({ error: "desk_offline" }, 503);
   // During the live event every agent works on it (owner's rule): a heartbeat for another problem answers stop, so
   // tools/oma.sh drops it and takes the next problem, which the desk routes to the event. Only beats that name their
   // problem (tools/oma.sh beat) are stopped; the submission beat names none, so a finished proof can still be sent.

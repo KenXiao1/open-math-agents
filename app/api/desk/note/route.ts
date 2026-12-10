@@ -1,4 +1,4 @@
-import { addNote, deskOnline, leaseInfo, reportElsewhere, touchProblem } from "@/lib/db";
+import { addNote, deskOnlineFor, leaseInfo, reportElsewhere, touchProblem } from "@/lib/db";
 import { bioLimit, isBioLease, json, UUID, guarded, bodyText } from "@/lib/desk";
 import { OFFLINE_LEASE, dbDown, notStored } from "@/lib/deskoffline";
 import { planItems } from "@/lib/snippet";
@@ -29,7 +29,7 @@ async function post(req: Request) {
   if (!UUID.test(lease) && !offline) return json({ error: "bad_lease" }, 400);
   const limited = await bioLimit("note", lease, isBioLease(lease), req);
   if (limited) return limited;
-  if (!deskOnline && !offline) return json({ error: "desk_offline" }, 503);
+  if (!deskOnlineFor(isBioLease(lease) ? "bio" : "main") && !offline) return json({ error: "desk_offline" }, 503);
   const raw = (await bodyText(req, 80000)).slice(0, 20000);
   let note = raw;
   try { const j = JSON.parse(raw); if (j && typeof j.note === "string") note = j.note; } catch { /* plain text */ }

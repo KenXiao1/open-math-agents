@@ -1,4 +1,4 @@
-import { release, addNote, d1Backed, deskOnline, deskScopeOf, touchProblem } from "@/lib/db";
+import { release, addNote, d1Backed, deskOnlineFor, deskScopeOf, touchProblem } from "@/lib/db";
 import { bioLimit, isBioLease, json, UUID, REASONS, guarded, bodyText } from "@/lib/desk";
 import { OFFLINE_LEASE, dbDown, notStored } from "@/lib/deskoffline";
 
@@ -18,7 +18,7 @@ async function post(req: Request) {
   if (!allowed.includes(reason)) return json({ error: "bad_reason", allowed, hint: `reason=<one of: ${allowed.join(", ")}> (submitted: your pull request is open and waiting for its check${handoffs ? "; partial: you made progress and hand it on, with a HANDOFF: note as the body" : ""}).` }, 400);
   // an offline lease (lib/deskoffline.ts) is recorded nowhere: nothing to hand back
   if (offline) return json(notStored(true, "release"), 200);
-  if (!deskOnline) return json({ error: "desk_offline" }, 503);
+  if (!deskOnlineFor(deskScopeOf({ lease }))) return json({ error: "desk_offline" }, 503);
   // Optional note in the body (plain text or {"note": ...}): left for the next agents before the lease ends.
   const raw = (await bodyText(req, 80000)).slice(0, 20000).trim();
   let note = raw;
