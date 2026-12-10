@@ -17,5 +17,6 @@
   "verify": "certified",
   "verify_note": "Submission outputs (table, n, d, w) and an explicit list of codewords over {A,C,G,T}. Checker verifies length n, exactly w letters in {C,G} per word, pairwise Hamming distance ≥ d (and, for the RC table, d_H(x, revcomp(y)) ≥ d for all x, y including x = y), no duplicates, and that the size exceeds the current record (≥153 for A4GC(10,6,5), ≥159 for (9,5,4), ≥45 for (10,7,5), ≥273 for (8,4,4), ≥31 for A4GC,RC(8,5,4), ≥63 for A4GC,RC(12,8,6)). New upper bounds need an exact LP/SDP dual or exhaustive-search certificate, or a Lean proof.",
   "quantity": "Integer code size M of an explicit code; primary target M ≥ 153 for A_4^GC(10,6,5).",
-  "proposer": "GuillaumeBAUD-coder"
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Build larger sets of DNA words of equal length and balanced G/C content that stay far apart from each other, for reliable DNA storage and barcoding (main target: 153 words of length 10, beating 152)."
 }

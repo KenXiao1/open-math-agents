@@ -5,7 +5,7 @@
   "why_open": "Stated as Conjecture 4.12 by F. Ball, L. Critcher, P. Neal & D. Sirl, 'The impact of household structure on disease-induced herd immunity', J. Math. Biol. 87 (2023) 83, doi:10.1007/s00285-023-02010-7. They prove it for n = 2 and n = 3 (Theorem 4.11), in the limit lambda_L -> infinity (Theorem 4.1, where tilde h_D = 1 - 1/(n lambda_G E T_I)) and for sufficiently small lambda_L (Corollary 4.10); numerics support it for n >= 4. L. Critcher's PhD thesis (University of Nottingham, 2025, ePrints 81413) restates it without resolution, and no later paper resolving it was found (searches to Dec 2026).",
   "references": [
     "https://link.springer.com/article/10.1007/s00285-023-02010-7",
-    "https://eprints.nottingham.ac.uk/81413/"
+    "https://eprints.nottingham.ac.uk/id/eprint/81413"
   ],
   "fields": [
     "Diseases & Epidemiology",

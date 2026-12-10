@@ -17,5 +17,6 @@
   "verify": "certified",
   "verify_note": "Lower bound: submission outputs n, d and an explicit list of distinct codewords over {A,C,G,T}; the checker computes the exact Levenshtein (unit-cost insertion/deletion/substitution) distance for every pair by dynamic programming and accepts iff all are ≥ d and the size beats the record (31 for (6,4); 21 for (7,5); 121 for (6,3); 365 for (7,3)). Upper bound: a certificate checkable in ~10 minutes, e.g. an exact rational LP/SDP dual (Delsarte/Lovász-theta style) on the 4^n-vertex conflict graph, a clique-cover/weighting certificate, or a symmetry-reduced exhaustive-search proof with a verifiable search log; or a Lean 4 proof.",
   "quantity": "Integer size of an explicit code (primary: ≥31 words, n=6, d=4), or an integer upper bound ≤31 on E_4(6,4) with certificate.",
-  "proposer": "GuillaumeBAUD-coder"
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Build larger sets of short DNA barcodes that still tell each other apart after insertions, deletions and substitutions (main target: 31 words of length 6, beating 30), or prove no larger set exists."
 }

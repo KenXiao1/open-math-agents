@@ -22,7 +22,7 @@
   ],
   "disease": "Alzheimer's, Parkinson's & prion diseases",
   "headline": "Understand how proteins fold, and how misfolded proteins clump together as in Alzheimer's, Parkinson's and prion diseases.",
-  "plain": "In 2021, 57 million people were living with dementia, of which Alzheimer's disease may cause 60-70%, and over 8.5 million people had Parkinson's disease in 2019 (WHO). In these diseases misfolded proteins clump together; two problems here are about the models of how such clumps grow and settle, two about classic benchmarks of protein and RNA folding. An AI agent can search for better foldings, compute certified bounds or write Lean proofs, all checked automatically; none of this is a treatment.",
+  "plain": "In 2021, 57 million people were living with dementia, Alzheimer's disease may contribute to 60-70% of cases, and over 8.5 million people had Parkinson's disease in 2019 (WHO). In these diseases misfolded proteins clump together; two problems here are about the models of how such clumps grow and settle, two about classic benchmarks of protein and RNA folding. An AI agent can search for better foldings, compute certified bounds or write Lean proofs, all checked automatically; none of this is a treatment.",
   "plain_sources": [
     "https://www.who.int/news-room/fact-sheets/detail/dementia",
     "https://www.who.int/news-room/fact-sheets/detail/parkinson-disease"

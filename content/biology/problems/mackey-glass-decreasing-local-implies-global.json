@@ -17,5 +17,6 @@
   "verify": "certified",
   "verify_note": "run.py outputs the reduction used (e.g. bounding relations / 1D map inequalities on the attractor) and an interval-analysis verification on a rational grid; the checker re-evaluates every inequality in exact rational interval arithmetic. A Lean proof of the full conjecture for this instance is also accepted.",
   "quantity": "largest $\\tau^\\ast$ with certified global attractivity (published baseline $\\tau_1=-\\ln(10\\ln(110/101))\\approx 0.158294$, from Liz–Tkachenko–Trofimchuk 2003, Cor. 2.3; target $\\tau_0\\approx 0.167938$)",
-  "proposer": "GuillaumeBAUD-coder"
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "In the Mackey–Glass model of blood-cell production, prove for one standard instance that when the steady state is locally stable it attracts every solution, for feedback delays up to about 0.168 (proven so far: about 0.158)."
 }

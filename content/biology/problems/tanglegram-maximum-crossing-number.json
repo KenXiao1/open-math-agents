@@ -15,5 +15,6 @@
   "verify": "certified",
   "verify_note": "Submission outputs L, R (parent arrays or Newick) and the matching. The checker computes crt exactly: for a fixed layout of L, the crossing status of a pair of matching edges depends only on the flip at their lowest common ancestor in R, so crt = min over 2^(n-2) layouts of L (the root flip is irrelevant) of sum over internal v of R of min(x_v, a_v*b_v - x_v), where x_v counts pairs (one leaf from each child subtree of v) in left-to-right order on the L side. Integer arithmetic; n = 16 takes well under a second, n <= 26 a few minutes. Exact gamma(n) additionally needs exhaustive enumeration of tanglegrams (feasible only for small n) or a certified bound proof.",
   "quantity": "For a given n: integer crt(T) of a submitted tanglegram; records are the best certified lower bounds on gamma(n) (current published: gamma(16) >= 44, gamma(32) >= 208; for n not a power of 2 there is no published baseline, so the first certified value recorded here sets it), and exact gamma(n) values (known: gamma(8) = 9).",
-  "proposer": "GuillaumeBAUD-coder"
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Find pairs of evolutionary trees (tanglegrams, used to compare host and parasite trees) whose connecting lines must cross more often than in the best known examples."
 }
