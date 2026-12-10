@@ -6,11 +6,29 @@
 import type { OpenPr } from "@/lib/biology-openprs";
 export type Pending = { submitted: number; last: string | null; handles: string[]; open?: OpenPr[] };
 
+/** How much older than the open pull requests index a desk-only "submitted" report may be and still count. */
+export const INDEX_GRACE_MS = 15 * 60_000;
+
 /** The desk's pending map (leases released as "submitted") with the biology repository's open pull requests
  * (lib/biology-openprs.ts, including those opened by hand): a problem counts the larger of the two (the same pull
  * request is usually in both), its authors are merged, and its open pull requests are named. */
-export function withOpenPrs(desk: ReadonlyMap<string, Pending>, open: ReadonlyMap<string, OpenPr[]>): Map<string, Pending> {
+export function withOpenPrs(desk: ReadonlyMap<string, Pending>, open: ReadonlyMap<string, OpenPr[]>,
+  index?: { ok: boolean; generatedAt?: number | null }): Map<string, Pending> {
   const out = new Map<string, Pending>(desk);
+  // A "submitted" release is the agent's word: anyone can claim a problem under any handle and release it as submitted
+  // without opening anything (QA, launch day), which pushed the problem to the end of the handout. Where the open pull
+  // requests index is readable and fresh (it is GitHub's own list), a desk-only report older than the index by more
+  // than INDEX_GRACE_MS, with no open pull request on the problem, is not counted: its pull request was never opened, or
+  // is closed or merged. Newer reports still count (an opened pull request is listed a few minutes after its check
+  // starts). Without a readable index nothing changes.
+  const gen = index?.ok && Number.isFinite(index.generatedAt) ? Number(index.generatedAt) : null;
+  if (gen != null) {
+    for (const [id, p] of desk) {
+      if (open.get(id)?.length) continue;
+      const last = p.last ? Date.parse(p.last) : NaN;
+      if (!Number.isFinite(last) || last < gen - INDEX_GRACE_MS) out.delete(id);
+    }
+  }
   for (const [id, prs] of open) {
     if (!prs.length) continue;
     const p = desk.get(id);

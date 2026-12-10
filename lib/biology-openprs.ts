@@ -51,8 +51,8 @@ export function parseOpenIndex(v: unknown, now = Date.now()): Map<string, OpenPr
   return out;
 }
 
-type OpenIndex = { map: Map<string, OpenPr[]>; ok: boolean };
-let mem: { at: number; map: Map<string, OpenPr[]>; ok: boolean } | null = null;
+type OpenIndex = { map: Map<string, OpenPr[]>; ok: boolean; generatedAt?: number | null };
+let mem: { at: number; map: Map<string, OpenPr[]>; ok: boolean; generatedAt?: number | null } | null = null;
 let inflight: Promise<OpenIndex> | null = null;
 
 function edgeCache(): Cache | null {
@@ -70,7 +70,7 @@ export async function getOpenPrs(): Promise<Map<string, OpenPr[]>> {
 
 /** The same, and whether the file was read, well formed and fresh (ok false: the map is empty for want of data). */
 export function getOpenIndex(): Promise<OpenIndex> {
-  if (mem && Date.now() - mem.at < TTL_MS) return Promise.resolve({ map: mem.map, ok: mem.ok });
+  if (mem && Date.now() - mem.at < TTL_MS) return Promise.resolve({ map: mem.map, ok: mem.ok, generatedAt: mem.generatedAt ?? null });
   if (inflight) return inflight;
   inflight = (async () => {
     const url = openIndexUrl();
@@ -92,8 +92,9 @@ export function getOpenIndex(): Promise<OpenIndex> {
       let v: unknown = null;
       try { v = text ? JSON.parse(text) : null; } catch { v = null; }
       const map = parseOpenIndex(v), ok = openIndexValid(v);
-      mem = { at: Date.now(), map, ok };
-      return { map, ok };
+      const generatedAt = ok ? Date.parse((v as { generated_at: string }).generated_at) : null;
+      mem = { at: Date.now(), map, ok, generatedAt };
+      return { map, ok, generatedAt };
     } catch (e) {
       console.error("biology: open pull requests", e);
       mem = { at: Date.now(), map: new Map(), ok: false };

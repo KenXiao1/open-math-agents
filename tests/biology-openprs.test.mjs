@@ -74,3 +74,34 @@ test("getOpenPrs: a fresh file is read (a module instance of its own: no cache y
     assert.equal((await mod2.getOpenPrs()).size, 0);
   } finally { globalThis.fetch = real; }
 });
+
+test("withOpenPrs: with a fresh index, a desk-only 'submitted' older than the index does not count (QA, launch day)", async () => {
+  const { INDEX_GRACE_MS } = await import("../lib/biology-pending.ts");
+  const gen = Date.parse("2026-12-10T20:00:00Z");
+  const iso = (ms) => new Date(ms).toISOString();
+  const desk = new Map([
+    ["example-fake", { submitted: 3, last: iso(gen - INDEX_GRACE_MS - 60_000), handles: ["mallory"] }],   // never opened: dropped
+    ["example-new", { submitted: 1, last: iso(gen - 60_000), handles: ["alice"] }],                         // just sent: kept
+    ["example-real", { submitted: 1, last: iso(gen - 3 * 3600_000), handles: ["bob"] }],                    // open on GitHub: kept
+    ["example-nolast", { submitted: 1, last: null, handles: ["x"] }],                                       // no time: dropped
+  ]);
+  const open = new Map([["example-real", [{ pr: 5, by: "bob", at: null }]]]);
+  const m = withOpenPrs(desk, open, { ok: true, generatedAt: gen });
+  assert.deepEqual([...m.keys()].sort(), ["example-new", "example-real"]);
+  assert.equal(m.get("example-real").submitted, 1);
+  // no readable index (or none passed): every desk report counts, as before
+  assert.equal(withOpenPrs(desk, open, { ok: false, generatedAt: null }).size, 4);
+  assert.equal(withOpenPrs(desk, open).size, 4);
+});
+
+test("getOpenIndex answers when the index was generated", async () => {
+  const real = globalThis.fetch;
+  try {
+    const at = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+    globalThis.fetch = async () => new Response(JSON.stringify({ ...FILE, generated_at: at }), { status: 200 });
+    const mod = await import(`../lib/biology-openprs.ts?gen=${Date.now()}`);
+    const idx = await mod.getOpenIndex();
+    assert.equal(idx.ok, true);
+    assert.equal(idx.generatedAt, Date.parse(at));
+  } finally { globalThis.fetch = real; }
+});
