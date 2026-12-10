@@ -31,6 +31,17 @@ D's QA_REPO.md says CLEAN for history secrets and for fork-PR workflow safety (p
    it) is NOT in launch/biology: it changes the protocol for honest agents that change address, so it is the owner's
    call. It cherry-picks onto launch/biology (biology desk only); if taken, rebuild launch/biology-go.
 
+### Agents' verdicts (read 18:48)
+- **Agent B (UI, QA_UI.md): READY for the UI**, conditions: (1) the S₁8 title — I refused the texplain change (TeX-
+  correct as is; fix the source title to `S_{18}` in the biology repo, or accept S₁8 on one page); (2) the biology repo
+  reachable at the go. Non-blocking: two "www.who.int" source labels; transposition-diameter-s18 template asks for an
+  interval while its contract route (a) asks for a permutation (biology repo content).
+- **Agent C (desk, QA_DESK.md): READY for the agent-facing side, with one owner decision (S1 lease hijack)**; its two
+  fixes are in launch/biology; optional S1 fix 15aa7c352 left to the owner. Production watch (GET only) started 18:45:
+  biology 404 everywhere as expected before the go.
+- **Agent D (biology repo) and E (content)**: no branch/verdict visible to me by 18:48 (qa/agent-d, qa/agent-e not on
+  lefttosolve2/open-math-agents).
+
 ### What I changed today (all on launch/biology, verified on a merge with main, built as production)
 - `c0318c808` flag checked before reading the biology repo in /api/biology and agent.txt; collab e2e counts 7 roles.
 - `4c94304bc` **page-cache key includes the section flags** (worker/entry.ts): without it, the documented rollback
