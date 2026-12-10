@@ -35,6 +35,8 @@ committed). No production call, no deploy.
 | 2 | `lib/deskd1.ts` note / review | the 12-per-lease cap was a count then an insert (two round trips): 25 parallel notes on one lease stored 19 (only the 20/min rate limit stopped them). Same pattern for reviews | low–medium (spam bound) | **fixed** 29aab8289 (cap inside the INSERT … WHERE count < 12 RETURNING id; test in `tests/deskd1.test.mjs`) |
 | 3 | `app/api/desk/next/route.ts` biology role suggestion | 5 agents claiming one problem at once all get the same suggested biology role (`prover` x5, or `reducer` x4): each reads the team before the others' leases exist | cosmetic (roles are suggestions) | not fixed — harmless, not worth a launch-day change |
 | 4 | `app/api/desk/note/route.ts` | a note over 4000 characters is accepted (200) and silently cut to 4000 (`lib/deskd1.ts note`); the brief says "20-4000" | minor | not fixed — documented limit, no data loss beyond the documented cap |
+| 6 | `lib/deskd1.ts` claim (cap, one lease per problem) | handles compared case-sensitively, GitHub logins are not: `qa-case` and `QA-CASE` (one person) hold two leases on one problem, both pass the one-lead check, and case variants multiply the 10-lease cap (the 30 claims/min/address limit still applies) | minor | not fixed — same person either way; a `lower()` / `COLLATE NOCASE` change to the hot claim queries is not a launch-day change |
+| 7 | `next` → `existing.submittedRecently` | a `release reason=submitted` shows up for the next agent only after the 60 s cache of `pending_map` (seen: 0, then 1 with `by`) | expected | no change — the answer already says "the count can lag behind GitHub" |
 | 5 | `tests/desk-flagged.test.mjs` | fails before any assertion: its `@/lib/db`, `@/lib/desk`, `@/lib/team` stubs lack exports the next route now imports (`addNote`, `deskOnlineFor`, `bioLimit`, `getFeed`, …) and the route pulls a `server-only` module | test-only (pre-existing on launch/biology) | not fixed — stub drift, not a product bug; the flagged-statement logic is maths-only |
 
 ## What was checked and held
@@ -65,4 +67,13 @@ committed). No production call, no deploy.
 - **No SSRF surface** in the agent endpoints: nothing fetches a URL taken from a request (`SOLVED ELSEWHERE:` is never
   acted on for biology: `elsewhereReportUrl(..., true)`).
 - **Test suites:** `deskd1`, `deskthrottle`, `biology*`, `lead-*`, `deskheld`, `join-*` unit tests all pass (with
-  the fixes); `desk-flagged` see finding 5.
+  the fixes); `desk-flagged` see finding 5. `tests/test_oma.sh` 136 PASS; `tests/test_oma_biology.sh` all passed
+  (91 PASS: role, join, check, candidate, submit, bio-status); `tests/test_biology_{challenges,check,evidence}.py`
+  all passed, `test_biology_parity.py` 0 disagreements in 3000; `tests/biology.e2e.mjs`, `biology-collab.e2e.mjs`,
+  `biology-challenges.e2e.mjs` all passed against the local build with `BIOLOGY=1`.
+- **Client (`tools/oma.sh`, biology):** problem ids checked by regex before any path use (`is_biology`), a teammate's
+  folder must be `<login>-<n>` (the login then names the fork URL), a teammate's `run.py` is refused without Docker
+  (no unsandboxed run of someone else's code), the biology clone is updated fast-forward only.
+- **Rate limiter (`lib/deskthrottle.ts`):** one atomic upsert per request in `BIO_DESK_DB` (`bio_rate`), fails open
+  after 500 ms, a per-address cap (120/min) in front of the per-lease ones so forged lease ids cost nothing. Note for
+  S1: `next` is limited per *handle*, so a spoofer can also spend a victim's 20/min.
