@@ -9,6 +9,13 @@ go commit replayed: same 4 files deploy-cloudflare.yml / cloudflare.config.ts / 
 message). **launch/biology-go merges cleanly into the newest main `f67966120`** (18:45; 3-way merge-tree, no conflict;
 main changed only data/proofs since 16:57, no code/config/workflow).
 
+### 19:07 UTC — SERIOUS 1 resolved
+The biology repository is public since 19:06 (owner; D said CLEAN). Verified from here: raw results.json 200,
+`git ls-remote` works, results.json and reviews.json parse as the site expects (lists, both empty — identical to the
+build-time copy, so nothing on the pages changes), desk-index/open-prs.json 200. Run-time results and the open-PR index
+will now be read live. Remaining owner item: lease takeover (C's S1, same as maths; 15aa7c352 decided at 19:45).
+Go with launch/biology-go `4b25c4a2b` (merge-clean vs main 518816586 at 18:57).
+
 ### Pre-public audit of lefttosolve-bio/left-to-solve-biology — 18:48 UTC: **NOT DONE BY ME (no access) — no verdict from me**
 
 This session cannot read that repository: it is outside this session's GitHub scope (`git ls-remote` -> "could not read
