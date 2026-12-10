@@ -11,7 +11,8 @@ export async function takeUnheld<T extends { held?: boolean; lease?: string }>(
   let id = first;
   let r = await take(id);
   const skip = new Set<string>();
-  while (r.held && r.lease && skip.size < max) {
+  // a problem this handle holds from another address (held_elsewhere, lib/deskd1.ts claim) is skipped the same way
+  while (((r.held && r.lease) || (r as { error?: string }).error === "held_elsewhere") && skip.size < max) {
     skip.add(id);
     const n = next(skip);
     if (!n) return { id, r, allHeld: true };

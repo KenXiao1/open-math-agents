@@ -53,3 +53,11 @@ test("a desk that does not say held (the main desk, an offline lease) answers as
   assert.deepEqual(r, { id: "example-a", r: { lease: "x" } });
   assert.equal(calls, 1);
 });
+
+test("a problem held from another address (held_elsewhere) is skipped like a held one", async () => {
+  const { takeUnheld } = await import("../lib/deskheld.ts");
+  const answers = { p1: { error: "held_elsewhere", problem: "p1" }, p2: { lease: "L2" } };
+  const got = await takeUnheld("p1", async (id) => answers[id], (skip) => (skip.has("p2") ? null : "p2"));
+  assert.equal(got.id, "p2");
+  assert.equal(got.r.lease, "L2");
+});

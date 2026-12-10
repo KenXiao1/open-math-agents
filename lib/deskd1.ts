@@ -209,12 +209,18 @@ export async function d1Api(db: D1Like, fn: string, a: Record<string, unknown>, 
       st("SELECT 1 AS x FROM oma_desk_solutions WHERE problem_id = ? AND verdict = 'accepted' LIMIT 1", problem),
       st("SELECT count(*) AS n FROM oma_desk_leases WHERE handle = ? AND status = 'active'", handle),
       st("SELECT count(*) AS n FROM oma_desk_leases WHERE ip_hash = ? AND created_at > ?", ip ?? "", now - MIN),
-      st("SELECT id FROM oma_desk_leases WHERE handle = ? AND problem_id = ? AND status = 'active' LIMIT 1", handle, problem),
+      st("SELECT id, ip_hash FROM oma_desk_leases WHERE handle = ? AND problem_id = ? AND status = 'active' LIMIT 1", handle, problem),
     );
     if (sol.length) return { error: "already_solved" };
     // a lease the handle already holds on this problem is handed back first: asking again (a restarted client, the brief
     // fetched anew) takes no new lease, so neither the 10-lease cap nor the claim rate refuses it
     if (have.length) {
+      // Handles are not authenticated and the board lists who is on each problem: handing the lease back to any caller
+      // let anyone take a named agent's live lease and release it (QA, 10 Dec). So it is handed back only to the address
+      // that took it (both hashes known and equal); another address is refused without the id. Its owner keeps using
+      // the lease it saved (tools/oma.sh keeps it in .oma/leases), or takes the problem again once the lease expires.
+      const was = str(have[0].ip_hash);
+      if (ip && was && was !== ip) return { error: "held_elsewhere", problem };
       const id = String(have[0].id);
       await run("UPDATE oma_desk_leases SET beat_at = ? WHERE id = ?", now, id);
       return { lease: id, held: true };   // held: the handout by kind skips it (lib/deskheld.ts)

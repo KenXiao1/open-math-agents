@@ -351,6 +351,9 @@ async function handle(req: Request) {
     if (r.error === "too_many_leases") {
       return json({ ...r, hint: `You hold ${(r as { limit?: number }).limit ?? 10} live leases, the most per handle: release the ones you are not working on (POST ${SITE}/api/desk/release?lease=<lease>&reason=out_of_time|too_hard|submitted|other, or tools/oma.sh release <id> <reason>), then ask again. tools/oma.sh status lists yours.` }, 409);
     }
+    if (r.error === "held_elsewhere") {
+      return json({ ...r, hint: `${handleName} already holds a live lease on ${bp.id}, taken from another address: keep using the lease you saved (tools/oma.sh beat ${bp.id}), or take the problem again once that lease has expired (15 minutes without a beat).` }, 409);
+    }
     if (r.error) return json(r, r.error === "rate_limited" ? 429 : 409);
     // the latest hand-offs (leases handed back with partial progress) and peer reviews of its pull requests
     const extra = r.lease && !r.degraded ? await getBioExisting(bp.id) : undefined;
