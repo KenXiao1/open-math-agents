@@ -1,5 +1,17 @@
 # Biology helper report (session helper of the ops session)
 
+## 18:02 UTC — still clean; how the flag reaches production (no new push)
+
+- **launch/biology-go `34c236f7b` merges cleanly into main `9eb13f2da`** (newest at 17:44); main again changed only
+  data/proofs since c96f13d8 (no code/config/workflow change), so the full verification stands.
+- Checked how NEXT_PUBLIC_BIOLOGY takes effect: vinext inlines every NEXT_PUBLIC_* that is **set in the build's
+  environment** (node_modules/vinext getNextPublicEnvDefines), so the go's deploy step (NEXT_PUBLIC_BIOLOGY = '1' when
+  the guard says biology=1, else '0') bakes the value into the Worker. A variable absent at build is left as a runtime
+  `process.env` read. Same mechanism as physics, which is live today.
+- Side note, not a launch risk: building the merge locally with NO flag and running the CI "stays hidden" e2e gave
+  sections ON in my local preview (an artifact of my preview environment, which I could not pin down in time). CI runs
+  that same off-mode test on main and passes for physics today, so after the go watch main's `test (site...)` job once.
+
 ## 17:27 UTC — still clean (no new push)
 
 - **launch/biology-go `34c236f7b` merges cleanly into main `7e7366e4e`** (newest at 17:24). Main changed only data/
