@@ -103,8 +103,10 @@ as the file says), ranked-spr HSPR diameter (counts recomputed), ross-macdonald 
 multitype final size k = 3, n-site phosphorylation, nicholson blowflies, nimfa SIS (v = 1/(1+t) on K_N checked).
 
 ### Warnings (not fixed: wording, for the maintainers)
-- `plain_statement` is missing in **18 of 49** problems (e.g. chvatal-sankoff, competitive-lv3, cubic-kolmogorov,
-  dna-codes, dna-edit-distance, klarner). The page then has no plain-words line for those problems.
+- **Improved:** `plain_statement` was missing in 18 of 49 problems (no plain-words line on their pages). Added one
+  sentence each, without formulas, using only numbers from each problem's own statement (commit "plain_statement for
+  the 18 problems"). `scripts/sync_biology.mjs` keeps `plain_statement` from the site's copy (SITE_FIELDS), so these
+  survive the sync. Maintainers may want to reword.
 - `bd-reducers-of-fixation-exist` `plain_statement` opens "In the same model...", which does not stand alone.
 - `feliu-helmer` `statement`: "a bound ... in one case" undersells Proposition 4.6 (it holds whenever a+ > 0).
 - `ell-graph-suppressors` `statement`: the supplementary Monte Carlo covers orders 6 to 24, not only 12 to 24.
