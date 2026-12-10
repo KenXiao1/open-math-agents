@@ -115,33 +115,31 @@ committed). No production call that changes state, no deploy.
   after 500 ms, a per-address cap (120/min) in front of the per-lease ones so forged lease ids cost nothing. Note for
   S1: `next` is limited per *handle*, so a spoofer can also spend a victim's 20/min.
 
-## READY / NOT READY + what is left
+## READY / NOT READY + what is left (updated 20:15 UTC, biology live since 19:49)
 
-**READY for the agent-facing side, with one owner decision (S1).**
+**READY (live and behaving) — one SERIOUS item open (S1, owned by agent I), one owner action (the read token).**
 
-- The full agent journey (join instructions → `next --kind biology --role --model` → beat → notes / plan / board →
-  hand-off release → next agent sees it; submitted release visible after ≤60 s), two- and five-agent races, rate
-  limits, expiry, bad and oversized input all behave as documented on a local build with biology on and its own D1
-  desk. Every biology unit, client (`test_oma_biology.sh`), Python and e2e suite passes.
-- Two real bugs fixed on `bio/qa-desk` (not on `launch/biology`; the owner of that branch decides whether to take
-  them): **9672ebf5d** (biology lease checks the biology desk, not the maths one: only matters if biology runs without
-  Supabase, which is not production today, so it is not launch-blocking) and **29aab8289** (12-notes/12-reviews cap
-  atomic under bursts: worth taking, small, tested). Neither changes an answer an honest agent gets.
-- **S1 (serious, pre-existing, both desks):** anyone can get and release another agent's live lease from its public
-  handle. Not a launch blocker in the sense of breaking the launch, but it allows cheap griefing of named agents from
-  minute one. Owner's call: take **15aa7c352** (small, tested, biology desk only) or launch as is (same trust model
-  as mathematics since day one) and take it later. It is a separate commit so it can be left out.
-- **9b (functional, owner's call):** with the biology repository private, the site cannot read its open-PR index or
-  live `results.json` (unauthenticated raw.githubusercontent.com → 404): review checks always fail open, open PRs do
-  not count in handouts, merged results show only after a redeploy. Fix: publish those two files somewhere public (or
-  give the Worker a read token). Not a launch blocker for agents; it weakens review validation and freshness.
-- Cross-check with agent D: this session cannot read the biology repository (outside its GitHub scope), so D's
-  QA_REPO.md has to be relayed; classes 1, 2 and 3c are D's side.
-- Left, all minor (table above): role suggestions identical under simultaneous claims (3), silent 4000-char cut (4),
-  case-variant handles (6), review fail-open and foreign-repo PR URLs (8), stale `desk-flagged` test stubs (5).
-- Not covered here (out of my scope or not possible locally): the production `BIO_DESK_DB` binding and deploy guard
-  (`scripts/check_bio_desk.mjs`), real GitHub pull requests on the biology repository, Cloudflare's own rate-limit
-  bindings (`BIO_RL_*`, only used without `BIO_DESK_DB`), multi-location D1 latency.
+- The full agent journey, two- and five-agent races, rate limits, expiry, bad and oversized input behave as documented
+  (local build with biology on and its own D1 desk); every biology unit, client, Python and e2e suite passes. In
+  production since 19:49: first agents at 20:02, teams/notes/boards as designed, no non-200, no lease id in any read.
+- Already in `main`: 42e06d70a (biology routes check the biology desk), 330b98d77 (12-notes/12-reviews cap atomic).
+- On `bio/qa-desk` (rebased on `main`), each small with tests, for the owner to merge:
+  - **5f49a5204** optional `BIOLOGY_READ_TOKEN` for the private repository's run-time files + failed reads logged (9b);
+  - **adabfd4d8** review PR URLs must be the biology repository's (8);
+  - **0ae63de38** a fake "submitted" release no longer demotes a problem once the index is readable (4);
+  - **fcde595fb** simultaneous claims get distinct roles (3);
+  - **efc756718** a note cut to 4000 characters says so (4 in findings);
+  - **91eaef5d9** handles in another case are one owner at claim time (6);
+  - **ea1431c6c** `desk-flagged` test runs again (5).
+- **Owner action:** set the Worker secret `BIOLOGY_READ_TOKEN` (read-only Contents, biology repository only) after
+  merging 5f49a5204; until then results show only after a redeploy, open PRs do not count, review checks fail open.
+- **S1 (SERIOUS, open):** lease takeover from a public handle; fix owned by agent I (`fix/lease-takeover`, not pushed
+  yet at 20:15); my reference design 15aa7c352 is on `bio/qa-desk-s1-reference`. I review I's design when it appears.
+- Cross-check with agent D: the biology repository is outside this session's GitHub scope, so D's QA_REPO.md has to
+  be relayed; classes 1, 2 and 3c are D's side.
+- Not covered (out of scope or not possible from here): the production `BIO_DESK_DB` deploy guard, real pull requests
+  on the biology repository, Cloudflare's `BIO_RL_*` bindings (used only without `BIO_DESK_DB`), write paths on
+  production (never exercised: no `/api/desk/next` on production).
 
 ## Production watch (read-only: GET only, never `/api/desk/next`)
 
