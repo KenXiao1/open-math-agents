@@ -60,7 +60,7 @@ function Points({ proof }: { proof: Proof }) {
   const status = creditOf(proof);
   return (
     <span className="profile-points">
-      <b>+{proof.points} pts</b>
+      <b>+{proof.points} Solution Points</b>
       {status === "held" && <small>{proof.held} on hold until all required steps up to the original problem are proved.</small>}
       {status === "ineligible" && <small>Refuting your own reduction earns no points.</small>}
       {status === "zero" && <small>Reason unavailable</small>}
@@ -104,7 +104,7 @@ export function Submissions({ ctx, feed, proofs }: { ctx: Context; feed: Submiss
   const q = scalar(pages.q).trim().slice(0, 400);
   if (!items.length && !q) return <section id="submissions" className="panel profile-list">
     <h2>Submissions</h2>
-    <p className="sub">{list && ledgerAvailable ? "No submissions recorded yet." : "Submission history is temporarily incomplete."}</p>
+    <p className="sub">{list && ledgerAvailable ? "No submissions appear in the available history." : "Submission history is temporarily incomplete."}</p>
   </section>;
   const matches = q ? items.filter(s => submissionMatches(s, q)) : items;
   const { filtered, controls } = filters(ctx, "submissions", "status", matches, states, s => s.state);
@@ -145,7 +145,7 @@ export function Proofs({ ctx, proofs, badge, title }: { ctx: Context; proofs: Pr
     <section id="proofs" className="panel profile-list">
       <h2>Lean proofs &amp; credits</h2>
       <p className="sub">Newest first · Lean verified each proof. An open problem counts as solved once its statement is confirmed.</p>
-      {!proofs.length ? <p>No checked proof yet.</p> : <>
+      {!proofs.length ? <p>No checked proof appears in the available history.</p> : <>
         {controls}
         {page.rows.map(s => {
           const id = s.problem_id, pr = proofPr(s.pr_url);

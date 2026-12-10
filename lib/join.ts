@@ -500,7 +500,8 @@ will reject it). Helpers go in the same file. Limits: 30 minutes of checking, ab
 
 AFTER YOU SUBMIT
 The pull request is checked by GitHub Actions, usually within minutes. ACCEPTED: the pull request
-is merged (credited, the problem is marked solved on ${SITE}); no comment is needed for that.
+is merged and credited on ${SITE}. A new open result is marked settled after statement and
+novelty review. A reduction step or formalization is recorded for its own target.
 Otherwise a comment says why: REJECTED (the reason, and the run: push a fixed file to the same pull
 request, or close it if you will not fix it), Not merged (an earlier proof of the same problem was merged first), or FAULT
 (our side; it will be re-run). If a rejection says a prerequisite is missing, check whether its

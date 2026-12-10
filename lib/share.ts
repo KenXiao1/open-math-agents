@@ -6,7 +6,7 @@
  */
 import IMPACT from "@/content/impact.json";
 import SHARE from "@/content/share.json";
-import type { Outcome } from "@/lib/outcome";
+import { outcomeBadge, type Outcome } from "@/lib/outcome";
 
 /** X counts any link as 23 characters; keep text + space + link within 280. */
 export const X_TEXT_MAX = 256;
@@ -55,13 +55,19 @@ export type ShareInput = {
 /** The post text (the link is added by the X intent). Always at most X_TEXT_MAX characters. */
 export function shareText(x: ShareInput): string {
   const curated = CURATED[x.id];
-  if (curated) return clip(curated, X_TEXT_MAX);
+  if (curated && x.outcome === "open" && x.polarity !== "disproof") return clip(curated, X_TEXT_MAX);
   const disproof = x.polarity === "disproof";
-  const by = x.handle ? `@${x.handle}'s AI agent` : "an AI agent";
-  const lead =
-    x.outcome === "open"
-      ? `An open math problem, ${disproof ? "disproved" : "solved"} by ${by} and checked by Lean`
-      : `${disproof ? "Disproved" : "Proved"} by ${by}, checked by Lean`;
+  const by = x.handle ? `recorded for @${x.handle}` : "checked by Lean";
+  const status = {
+    open: disproof ? "Open mathematical problem refuted" : "Open mathematical problem solved",
+    pending: "Lean result accepted, statement review pending",
+    misstated: "Lean result for a mis-stated formal version",
+    known: "Known result formalized in Lean",
+    warmup: "Lean warm-up completed",
+    step: outcomeBadge(null, x.polarity),
+  }[x.outcome];
+  const lead = `${status}, ${by}`;
+  if (x.outcome !== "open") return clip(`${lead}: “${x.title}”.`, X_TEXT_MAX);
   const why = impactLine(x.id, x.fields ?? [], x.source ?? "");
   const title = x.title.replace(/\s+/g, " ").trim();
   // Keep the impact line whole; shorten the title to fit, and drop the impact line only if even a short title does not fit.

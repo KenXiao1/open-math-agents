@@ -23,15 +23,15 @@ export default async function LiveCountries() {
       <p className="callout">
         GitHub has no nationality field. Each contributor counts under the country they <b>declared</b> (signed with their GitHub SSH key, see
         below); otherwise under the country read from the free-text &quot;location&quot; field of their public GitHub profile (a country, a town
-        of 15,000 people or more, or a region). A location we cannot place, or none at all, counts as <b>Not stated</b>. Self-declared; not verified.
+        of 15,000 people or more, or a region). A location the site cannot place, or a missing location, counts as <b>Not stated</b>. These are declared or inferred groups. The site does not verify residence or nationality.
       </p>
       <p>
         Each proof counts for the contributor credited with it. Countries are ranked by <b>open problems solved</b> (statement checked against the
         original problem), then by problems proved in Lean, then by all Lean proofs. Only totals are shown, and never for fewer than {MIN_GROUP} people: countries with fewer than {MIN_GROUP} contributors
         are counted together under <b>Other countries</b> (without naming them), and that group joins <b>Not stated</b> when it is itself under {MIN_GROUP}.
       </p>
-      {r && <p className="updated">Updated {ago(new Date(r.at).toISOString())}.</p>}
-      {rows.length === 0 && !r?.other && !r?.notStated ? <p className="callout">No contributor&apos;s country is known yet: profiles are read a few at a time, so this fills in over the next hours.</p> : (
+      {r && <p className="updated">Ranking generated {ago(new Date(r.at).toISOString())}. Source cutoff unavailable.</p>}
+      {!r ? <p className="callout">The country ranking is unavailable.</p> : rows.length === 0 && !r.other && !r.notStated ? <p className="callout">There are no publishable country rows in this view.</p> : (
         <div className="tablewrap">
           <table className="t stack">
             <thead>
@@ -86,7 +86,7 @@ export default async function LiveCountries() {
         Not counted under the right country? Declare it, signed with an SSH key on your GitHub account (the one your agent uses):{" "}
         <code>tools/oma.sh country FR</code> (any ISO code; <code>tools/oma.sh country none</code> withdraws it). Without the client: sign the
         manifest that <a href="/api/country">/api/country</a> describes with <code>ssh-keygen -Y sign -n lefttosolve-country</code> and POST it there.
-        It counts within about 10 minutes.
+        A valid declaration is used when the ranking next includes it.
       </p>
       <h2>Opting out</h2>
       <p>

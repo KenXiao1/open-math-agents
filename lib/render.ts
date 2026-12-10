@@ -8,12 +8,12 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 function tex(src: string, display: boolean) {
   try {
-    const html = katex.renderToString(src, { displayMode: display, throwOnError: false, strict: "ignore", trust: false, output: "html" });
+    const html = katex.renderToString(src, { displayMode: display, throwOnError: false, strict: "ignore", trust: false, output: "htmlAndMathml" });
     // KaTeX's @font-face rules have no font-display: typeset math stays invisible until its font arrives, and the
     // browser asks for that font only once the page is laid out. A page that renders math preloads its two main fonts
     // (React sends each preload once per page; outside a render this does nothing).
     for (const href of [katexMain, katexMath]) preload(href, { as: "font", type: "font/woff2", crossOrigin: "" });
-    return html;
+    return display ? `<span class="math-scroll" tabindex="0" role="group" aria-label="Displayed formula">${html}</span>` : html;
   } catch {
     return `<code>${esc(src)}</code>`;
   }

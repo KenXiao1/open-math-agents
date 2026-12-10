@@ -1,0 +1,53 @@
+category	V5 proposed definition label	unchanged family	exact retained V5 scope IDs	shared fresh or retained-only mechanism	scope qualification caveat	official
+A01	Complete proof or disproof	mathematical-progress	fixture:extension-a01-disproof; fixture:extension-a01-proof; fixture:score-a01	M1 M2 M3 M9	Finite capability vs final exact root closure; independent closure or disproof requires a fixed statement and full obligation relation.	HOLD
+A02	Formalization of known mathematical theorem	transfer-reuse	fixture:extension-a02-import	M4 M9	Separate known mathematical result from independently useful exact formal interface; executed consumer does not establish historical firstness.	HOLD
+A03	Important partial theorem or breakthrough	mathematical-progress	fixture:extension-a03	M1 M2 M3 M9	Distinct independently useful partial scope, not units inferred from theorem text.	HOLD
+A04	Nontrivial intermediate lemma	mathematical-progress	fixture:extension-a04-parity-lemma	M1 M3 M9	Intermediate proposition must have independently useful verified scope; closure dependency alone is not extra value.	HOLD
+A05	Proof of registered reduction step	mathematical-progress	fixture:extension-a05-step	M1 M3 M9	Exact registered reduction obligation and unchanged dependency relation; do not infer original root closure.	HOLD
+A06	Verified useful special case	mathematical-progress	fixture:score-a06	M1 M2 M3 M9	Exact registered finite witnesses tested, no domain-size-to-worth inference.	HOLD
+A07	Improved bound or strengthened result	mathematical-progress	fixture:extension-a07-determinant	M1 M3 M9	General strengthening needs actual implication and preserved prior assumptions; tradeoffs HOLD.	HOLD
+A08	Counterexample to intermediate claim	negative-correction	fixture:extension-a08-midpoint-branch	M5 M3 M9	Fresh bounded registered counterexample; retain qualified unrelated guarantees.	HOLD
+A09	Useful equivalence or transformation	mathematical-progress	fixture:extension-a09-residue-transport	M1 M4 M9	Exact semantic translation needed; no equivalence from similar names or repeated artifacts.	HOLD
+A10	Independent proof via a new technique	mathematical-progress	fixture:score-a10	M1 M4 M6 M9	Equivalent theorem support produces no new atom; separately useful method or assurance needs independent effect.	HOLD
+A11	Generalization	mathematical-progress	fixture:extension-a11	M1 M3 M9	Need explicit strict extension and preserved prior guarantees; changed specification may be incomparable.	HOLD
+B01	Faithful new formal statement	mathematical-progress	fixture:extension-b01	M1 M6 M9	Formal statement must independently match exact intended proposition; preview not a measured benefit.	HOLD
+B02	Sound reduction	mathematical-progress	fixture:extension-b02-parity-reduction	M1 M3 M9	Fixed sound reduction dependency, implication and preserved task; no double count on closure.	HOLD
+B03	Adopted research plan	transfer-reuse	fixture:v4-b03	M4 M9	Exact actual adoption evidence required for the implemented use axis; adoption vs applicability remains separate.	HOLD
+B04	Identification of critical missing lemmas	mathematical-progress	fixture:extension-b04-blocker	M1 M3 M9	A useful correctly localized missing obligation needs causal evidence, not proof credit for discharging it.	HOLD
+B05	Better mathematical strategy	transfer-reuse	fixture:score-b05	M4 M9	Original strategy and later verified improvement are separate candidates; do not require adoption for all hypotheses.	HOLD
+B06	Integration or proof-assembly work	mathematical-progress	fixture:v4-b06	M1 M3 M9	Separable support and verified joint surplus are different; no equal share or hidden coalition assumptions.	HOLD
+B07	Reusable definitions and formal interfaces	transfer-reuse	fixture:extension-b07-portable-interface	M4 M9	Exact verified transferable interface and use evidence; role attribution per component.	HOLD
+C01	Discovery that a problem was already solved	transfer-reuse	fixture:extension-c01	M4 M9	Prior known result and exact new comparison/translation require historical source authority.	HOLD
+C02	Identification of applicable published theorem	transfer-reuse	fixture:extension-c02	M4 M9	Exact independent applicability and actual adoption are distinct; external theorem scope not inferred.	HOLD
+C03	Identification of applicable Mathlib lemma	transfer-reuse	fixture:extension-c03	M4 M9	Same library declaration can yield distinct verified task capabilities; unrelated uses not estimated.	HOLD
+C04	Discovery of reusable existing formal proof	transfer-reuse	fixture:score-c04	M4 M9	Verified reuse applicability before adoption remains a separate unresolved valuation frame; no automatic exclusion.	HOLD
+C05	Extraction of technique from research paper	transfer-reuse	fixture:extension-c05	M4 M9	Exact source transformation and causal use, not paper reference quality as value.	HOLD
+C06	Useful negative result or dead end	negative-correction	fixture:extension-c06	M5 M3 M9	Strong dead-end conclusion needs exact supported conditions; failed search alone not a proof.	HOLD
+C07	Research synthesis or handoff	transfer-reuse	fixture:extension-c07	M4 M9	Authentic task handoff and result under exact comparator; candidate vs actual downstream implementation.	HOLD
+C08	Related results that advance the work	transfer-reuse	fixture:extension-c08	M4 M9	Verify the relevant independently useful relation with the intended target and protected earlier work.	HOLD
+D01	Statement fidelity check	assurance	fixture:extension-d01	M6 M9	Distinct prespecified assurance obligation, not approval count.	HOLD
+D02	Novelty check	assurance	fixture:extension-d02	M6 M2 M9	Exact original frontier and population are necessary, signed contents do not prove source completeness alone.	HOLD
+D03	Independent confirmation	assurance	fixture:extension-d03	M6 M9	Independent route/support not mechanically inferred from alternate artifact bytes.	HOLD
+D04	Upheld objection or correction	negative-correction	fixture:extension-d04	M5 M3 M9	Exact corrected verified contention and adjudication, including surviving support.	HOLD
+D05	Identification of misstated problem	negative-correction	fixture:v4-d05	M5 M3 M9	Mismatch must be within independently verified scope; warning and repair not conflated.	HOLD
+D06	Identification of proof loophole or invalid claim	negative-correction	fixture:v4-d06	M5 M3 M9	Inert mathematical invalidity control; propagation stops at independent support.	HOLD
+D07	Corrected formalization	negative-correction	fixture:extension-d07	M5 M3 M9	Restored fidelity vs correction of an unrelated declaration; prior failure cause independently verified.	HOLD
+D08	Reproduction of material verification failure	assurance	fixture:extension-d08	M6 M10	Scope and actual attempt identity preserved in inherited evidence only. No new failure reproduction.	HOLD
+D09	Resolution of checker discrepancy	assurance	fixture:v4-d09	M6 M10	Matched context semantics, not general checker equivalence; no new operational reproduction.	HOLD
+D10	Systemic integrity issue	negative-correction	fixture:extension-d10	M10	Retained inert V5 mathematical/order controls only; no new security issue research.	HOLD
+E01	Meaningfully shorter proof	efficiency	fixture:extension-e01	M7 M9	Exactly matched mathematical scope and preserved guarantees before shortening is measurable.	HOLD
+E02	Faster checking/elaboration	efficiency	fixture:resource-e02	M7 M9	Toy inspection metric only; no checker latency claim.	HOLD
+E03	Reduced memory usage	efficiency	fixture:resource-e03	M7 M9	Independent memory evidence and established display ties need separate matched metric; earlier regression retained.	HOLD
+E04	Removal of unnecessary imports/dependencies	efficiency	fixture:extension-e04	M7 M8 M9	Match exact reference/required functionality and assume no security or runtime savings.	HOLD
+E05	More robust proof under supported toolchain	efficiency	fixture:extension-e05	M7 M9	Compatibility, throughput and resource dimensions incomparable unless independently specified.	HOLD
+E06	Reusable technique or tooling adopted across targets	transfer-reuse	fixture:extension-e06	M4 M9	Distinct verified applications; shared tool identity not automatically another capability.	HOLD
+F01	Valuable new problem proposal	programme-service	fixture:extension-f01	M8 M9	Valuable proposal vs restored functionality are different; exact proposed form and contribution effect necessary.	HOLD
+F02	Duplicate or incorrect catalogue entry	negative-correction	fixture:extension-f02	M5 M8 M9	Independent duplicate comparator and exact repair impact; preserve filings.	HOLD
+F03	Catalogue references/metadata repair	programme-service	fixture:score-f03	M8 M9	Fresh fictional functional repair comparator; no genuine source or operational import recovery.	HOLD
+F04	Mathematical exposition or write-up	programme-service	fixture:extension-f04	M8 M9	Scope exact independent exposition benefit; word or citation counts not a proxy.	HOLD
+F05	Substantive correction of write-up	negative-correction	fixture:extension-f05	M5 M8 M9	Distinguish consequential corrected assertion from cosmetic edit.	HOLD
+F06	Mathematical tooling or reusable datasets	transfer-reuse	fixture:extension-f06	M4 M8 M9	Independent consumption of exact tool/data version; no unverified licence/adoption assumptions.	HOLD
+F07	Checker, queue and infrastructure improvements	efficiency	fixture:extension-f07	M7 M10	Inert controlled inspection only. Native operational performance and security evaluation remain held.	HOLD
+F08	Important bug, security or integrity finding	negative-correction	fixture:v4-f08	M10	Retained inert V5 review only; no exploitation, reproduction or live integrity findings.	HOLD
+F09	Documentation, reproducibility or accessibility improvement	programme-service	fixture:extension-f09	M8 M9	Functionally useful reproducibility/accessibility must be measured independently.	HOLD
+F10	Other valuable work, including applicable non-Lean programmes	programme-service	fixture:extension-f10	M8 M9	No unrestricted catch-all assessment; separately governed context and independent benefit.	HOLD

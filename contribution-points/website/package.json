@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  },
+  "name": "lts-fictional-integrated-v5",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0"
+}

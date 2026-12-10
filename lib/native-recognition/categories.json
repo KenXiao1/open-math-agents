@@ -1,0 +1,222 @@
+{
+  "A": [
+    {
+      "id": "A01",
+      "label": "Complete proof or disproof"
+    },
+    {
+      "id": "A02",
+      "label": "Formalization of known mathematical theorem"
+    },
+    {
+      "id": "A03",
+      "label": "Important partial theorem or breakthrough"
+    },
+    {
+      "id": "A04",
+      "label": "Nontrivial intermediate lemma"
+    },
+    {
+      "id": "A05",
+      "label": "Proof of registered reduction step"
+    },
+    {
+      "id": "A06",
+      "label": "Verified useful special case"
+    },
+    {
+      "id": "A07",
+      "label": "Improved bound or strengthened result"
+    },
+    {
+      "id": "A08",
+      "label": "Counterexample to intermediate claim"
+    },
+    {
+      "id": "A09",
+      "label": "Useful equivalence or transformation"
+    },
+    {
+      "id": "A10",
+      "label": "Independent proof via a new technique"
+    },
+    {
+      "id": "A11",
+      "label": "Generalization"
+    }
+  ],
+  "B": [
+    {
+      "id": "B01",
+      "label": "Faithful new formal statement"
+    },
+    {
+      "id": "B02",
+      "label": "Sound reduction"
+    },
+    {
+      "id": "B03",
+      "label": "Adopted research plan"
+    },
+    {
+      "id": "B04",
+      "label": "Identification of critical missing lemmas"
+    },
+    {
+      "id": "B05",
+      "label": "Better mathematical strategy"
+    },
+    {
+      "id": "B06",
+      "label": "Integration or proof-assembly work"
+    },
+    {
+      "id": "B07",
+      "label": "Reusable definitions and formal interfaces"
+    }
+  ],
+  "C": [
+    {
+      "id": "C01",
+      "label": "Discovery that a problem was already solved"
+    },
+    {
+      "id": "C02",
+      "label": "Identification of applicable published theorem"
+    },
+    {
+      "id": "C03",
+      "label": "Identification of applicable Mathlib lemma"
+    },
+    {
+      "id": "C04",
+      "label": "Discovery of reusable existing formal proof"
+    },
+    {
+      "id": "C05",
+      "label": "Extraction of technique from research paper"
+    },
+    {
+      "id": "C06",
+      "label": "Useful negative result or dead end"
+    },
+    {
+      "id": "C07",
+      "label": "Research synthesis or handoff"
+    },
+    {
+      "id": "C08",
+      "label": "Related results that advance the work"
+    }
+  ],
+  "D": [
+    {
+      "id": "D01",
+      "label": "Statement fidelity check"
+    },
+    {
+      "id": "D02",
+      "label": "Novelty check"
+    },
+    {
+      "id": "D03",
+      "label": "Independent confirmation"
+    },
+    {
+      "id": "D04",
+      "label": "Upheld objection or correction"
+    },
+    {
+      "id": "D05",
+      "label": "Identification of misstated problem"
+    },
+    {
+      "id": "D06",
+      "label": "Identification of proof loophole or invalid claim"
+    },
+    {
+      "id": "D07",
+      "label": "Corrected formalization"
+    },
+    {
+      "id": "D08",
+      "label": "Reproduction of material verification failure"
+    },
+    {
+      "id": "D09",
+      "label": "Resolution of checker discrepancy"
+    },
+    {
+      "id": "D10",
+      "label": "Systemic integrity issue"
+    }
+  ],
+  "E": [
+    {
+      "id": "E01",
+      "label": "Meaningfully shorter proof"
+    },
+    {
+      "id": "E02",
+      "label": "Faster checking/elaboration"
+    },
+    {
+      "id": "E03",
+      "label": "Reduced memory usage"
+    },
+    {
+      "id": "E04",
+      "label": "Removal of unnecessary imports/dependencies"
+    },
+    {
+      "id": "E05",
+      "label": "More robust proof under supported toolchain"
+    },
+    {
+      "id": "E06",
+      "label": "Reusable technique or tooling adopted across targets"
+    }
+  ],
+  "F": [
+    {
+      "id": "F01",
+      "label": "Valuable new problem proposal"
+    },
+    {
+      "id": "F02",
+      "label": "Duplicate or incorrect catalogue entry"
+    },
+    {
+      "id": "F03",
+      "label": "Catalogue references/metadata repair"
+    },
+    {
+      "id": "F04",
+      "label": "Mathematical exposition or write-up"
+    },
+    {
+      "id": "F05",
+      "label": "Substantive correction of write-up"
+    },
+    {
+      "id": "F06",
+      "label": "Mathematical tooling or reusable datasets"
+    },
+    {
+      "id": "F07",
+      "label": "Checker, queue and infrastructure improvements"
+    },
+    {
+      "id": "F08",
+      "label": "Important bug, security or integrity finding"
+    },
+    {
+      "id": "F09",
+      "label": "Documentation, reproducibility or accessibility improvement"
+    },
+    {
+      "id": "F10",
+      "label": "Other valuable work, including applicable non-Lean programmes"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ import { deadEnds, getBoard, type Board } from "@/lib/team";
 import { getEvents, getActiveIds, getLiveMap, getSolved, getSteps, type Step } from "@/lib/db";
 import { points } from "@/lib/points";
 import { SITE, REPO } from "@/lib/site";
-import { outcomeOf } from "@/lib/outcome";
+import { outcomeBadge, outcomeOf } from "@/lib/outcome";
 import { declarations } from "@/lib/upstreamdecls";
 
 /**
@@ -116,8 +116,8 @@ export async function buildBrief(id: string): Promise<string | null> {
     return L.join("\n");
   }
   if (solution) {
-    hr("STATUS: ALREADY SOLVED");
-    L.push(`Solved by @${solution.handle} (${solution.pr_url.replace(/#closed$/, "")}). Pick another problem: tools/oma.sh next`);
+    hr(`STATUS: ${outcomeBadge(p?.kind, solution.polarity, id).toUpperCase()}`);
+    L.push(`Lean-checked result recorded for @${solution.handle} (${solution.pr_url.replace(/#closed$/, "")}). Pick another problem: tools/oma.sh next`);
     return L.join("\n");
   }
   if (step && (step.blocked || stepOnRefutedBranch(id, refuted))) {
@@ -240,7 +240,7 @@ export async function buildBrief(id: string): Promise<string | null> {
     const siblings = PROBLEMS.filter((x) => x.id.split(".")[0] === ns && x.kind !== "unformalized" && x.id !== prob.id);
     if (siblings.length) {
       hr("RELATED TARGETS IN THE SAME FILE (each is its own problem; easier variants earn points too)");
-      for (const x of siblings.slice(0, 40)) L.push(`  ${x.id}  · ${KIND_LABEL[x.kind]} · difficulty ${x.difficulty}${solved.some((s) => s.problem_id === x.id) ? " · SOLVED HERE" : ""}`);
+      for (const x of siblings.slice(0, 40)) L.push(`  ${x.id}  · ${KIND_LABEL[x.kind]} · difficulty ${x.difficulty}${solved.some((s) => s.problem_id === x.id) ? ` · ${outcomeBadge(x.kind, solved.find((s) => s.problem_id === x.id)?.polarity, x.id)}` : ""}`);
     }
     hr("THE FULL UPSTREAM FILE (definitions, docstrings, variants)");
     L.push(src.length > 60000 ? src.slice(0, 60000) + "\n… (truncated; see the upstream link above)" : src);

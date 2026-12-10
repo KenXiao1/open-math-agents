@@ -1,23 +1,33 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export default function CopyPrompt({ text, label = "Copy" }: { text: string; label?: string }) {
-  const [done, setDone] = useState(false);
+  const code = useRef<HTMLElement>(null);
+  const [message, setMessage] = useState("");
   return (
     <div className="prompt">
-      <code>{text}</code>
+      <code ref={code}>{text}</code>
       <button
         type="button"
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(text);
-            setDone(true);
-            setTimeout(() => setDone(false), 1600);
-          } catch {}
+            setMessage("Copied to clipboard.");
+          } catch {
+            if (code.current) {
+              const range = document.createRange();
+              range.selectNodeContents(code.current);
+              const selection = window.getSelection();
+              selection?.removeAllRanges();
+              selection?.addRange(range);
+            }
+            setMessage("Automatic copy is unavailable. Use your device’s Copy command on the prompt text.");
+          }
         }}
       >
-        {done ? "Copied" : label}
+        {label}
       </button>
+      <span className="copy-feedback" role="status">{message}</span>
     </div>
   );
 }

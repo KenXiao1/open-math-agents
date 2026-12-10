@@ -111,6 +111,11 @@ export const outcomeBadge = (kind: string | undefined | null, polarity?: string 
   return polarity === "disproof" ? t.refuted : t.badge;
 };
 
+/** Display recorded Lean work at its reviewed scope, including outcomes that do not settle an open target. */
+export function recordedOutcome(kind: string | null | undefined, id: string, polarity?: string | null) {
+  return polarity == null ? undefined : outcomeBadge(kind, polarity, id);
+}
+
 /** Erdős problems status values (erdosproblems.com) that mean the main question is still open. */
 const OPEN_STATES = new Set(["open", "falsifiable", "decidable", "verifiable", "not provable", "not disprovable", "independent"]);
 

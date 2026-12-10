@@ -1,0 +1,14 @@
+# Catch-up rehearsal criteria
+
+Run on PostgreSQL 16.16 through the owned disposable lab. Use only generated identities and retain every refusal and outcome. This plan specifies the implementer's run. Independent acceptance requires a fresh runner or additional independently defined populations.
+
+| Check | Expected outcome |
+| --- | --- |
+| Source coverage | The two externally generated source lists at 256, 1,024 and 4,096 historical events independently fix every position and event digest. A missing position, altered commitment, unknown stream, skipped checkpoint, conflicting retry or split batch cannot advance either stream. A valid retry reports no change. |
+| Historical to incremental | Verify full batches and preserve exact tail receipts. At each size, revisions admit one previously pending contribution, reattribute one recognized contribution and withdraw one recognized contribution under exact independent fixture authorities. The still-held contribution appears in the outstanding inventory. |
+| Concurrency | Establish the preparation database snapshot, then commit and verify a two-member batch in a separate connection before projection completes. Additional intake follows the switch. The frozen projection contains pre-barrier events only. The next cut contains every committed event exactly once. |
+| Protection | Reject an omitted pending or held item, an unauthorized amendment, a discontinuous lineage, and a cross-role operation. Compare the manifest against an external digest of every projected item, all source heads, context, approved change set and journal pin. No point variable is written. |
+| Migration, ingestion and projection faults | Abort installation, catch-up, a correction and projection after their writes are attempted. Each transaction rolls back without leaving its attempted state. Restart PostgreSQL and recover a committed checkpoint exactly. |
+| Publication and reader faults | Reject publication without the exact approval, and reject a stale epoch and a backwards forward publication. Abort after inserting an approval or updating visibility. A reader sees the last committed projection. Race two distinct switches against the same generation. One switch wins. A pinned cross-route reader detects the generation change, including rollback. |
+| Exact counts | History begins with one pending and one held item. Before the barrier A has one held, one corrected and one withdrawn item, with the remaining recognized. The two during-barrier items and one post-barrier item increase the successor population by three, where exactly two items are held. One stable epoch and one generation are used for paged problem, profile and aggregate queries. |
+| Timing | Record elapsed monotonic time for stages at all three sizes. Report this hardware and 2-source model without extrapolating production throughput. |

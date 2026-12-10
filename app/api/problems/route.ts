@@ -1,7 +1,7 @@
-import { shownSolved, outcomeOf } from "@/lib/outcome";
+import { shownSolved, outcomeOf, recordedOutcome } from "@/lib/outcome";
 import { NextRequest, NextResponse } from "next/server";
 import { META, search, withExcerpts, getFullMany } from "@/lib/catalog";
-import { getLiveMap, getStats } from "@/lib/db";
+import { readLiveMap, getStats } from "@/lib/db";
 import { cachedJSON } from "@/lib/edgecache";
 
 export async function GET(req: NextRequest) {
@@ -25,8 +25,13 @@ export async function GET(req: NextRequest) {
 
 async function compute(sp: URLSearchParams) {
   const sort = (sp.get("sort") ?? undefined) as "relevance" | "famous" | "hardest" | "easiest" | "prize" | "active" | undefined;
-  const [live, stats] = await Promise.all([getLiveMap(), getStats()]);
-  const solved = new Set(stats.solved.map((s) => s.problem_id));
+  const [live, stats] = await Promise.all([readLiveMap(), getStats()]);
+  if (sort === "active" && live === null) throw new Error("Live agent data unavailable");
+  if (!stats.resultsAvailable && (["only", "hide"].includes(sp.get("solved") ?? "") || sp.get("unsolved") === "1")) {
+    throw new Error("Recorded results unavailable");
+  }
+  const recorded = new Map(stats.solved.map((s) => [s.problem_id, s.polarity]));
+  const solved = new Set(recorded.keys());
   const { total, items } = await search({
     q: sp.get("q") ?? undefined,
     kind: sp.get("kind") ?? sp.get("status") ?? undefined,
@@ -35,7 +40,7 @@ async function compute(sp: URLSearchParams) {
     sort,
     limit: Number(sp.get("limit") ?? 30),
     offset: Number(sp.get("offset") ?? 0),
-    live,
+    live: live ?? undefined,
     solved,
     hideSolved: sp.get("unsolved") === "1",
     solvedFilter: sp.get("solved") === "only" ? "only" : sp.get("solved") === "hide" ? "hide" : undefined,
@@ -45,11 +50,14 @@ async function compute(sp: URLSearchParams) {
   const cards = details ? null : new Map((await withExcerpts(items)).map((c) => [c.id, c]));
   return {
     total,
+    resultsAvailable: stats.resultsAvailable,
+    liveAvailable: live !== null,
     upstream: { repo: META.upstream, commit: META.upstreamCommit },
     items: items.map((p) => ({
       ...(details ? details.get(p.id) ?? p : cards!.get(p.id)),
-      liveAgents: live.get(p.id) ?? 0,
+      liveAgents: live?.get(p.id) ?? 0,
       solved: shownSolved(solved, p.kind, p.id),
+      resultLabel: recordedOutcome(p.kind, p.id, recorded.get(p.id)),
       // an open problem with an accepted proof whose formal statement is still being checked
       pending: solved.has(p.id) && (p.kind === "open" || p.kind === "unformalized") && outcomeOf(p.kind, p.id) === "pending",
     })),

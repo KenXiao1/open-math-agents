@@ -1,0 +1,53 @@
+# Original-submission priority and attribution correction
+
+This work qualifies a bounded, fictional, nonposting path from authenticated original submission evidence to an independently authorized, exact correction in PostgreSQL. The operational order decision remains with 0jz. The owner resolver, native migration 054 and the separate #193181 HOLD retain their existing boundaries.
+
+## Evidence and order
+
+| Record | Required identity and authority |
+| --- | --- |
+| Site submission | Source-attested site intake occurrence, original receipt event, contributor, parent and exact member, revision, submitted byte digest, submission context and original UTC instant. A queue position, attempt or later receipt display cannot substitute for the original intake event. |
+| GitHub submission | Source-attested GitHub filing event, immutable repository and PR linkage, exact filed revision/object, member occurrence, contributor, bytes, submission context and original UTC instant. An authorized source must establish the exact later push event for changed work. Current PR head, author/commit times and merge records do not establish original filing. |
+| Attempt and verification | Separate exact attempt and terminal commitments, immutable member and checked input, guard and axiom disposition, and evidence availability. The fixture checks the independently endorsed local checker receipt and checked observation. The accepted observation carries neither loaded authority nor scoring authority. |
+| Mathematical effect | Independent review binds exact verified member evidence to stable economic components and eligibility. Review distinguishes equivalent effect, partial overlap, useful residual work and legitimate alternate methods. Similarity alone carries no attribution or misconduct conclusion. |
+| Candidate population | Independently signed, component-scoped roster, receipt observations, coverage commitment, cross-channel time-comparability commitment and historical evidence cut. Upstream custodians must establish clock precision and comparability and identify missing or conflicting input. The fixture UTC schema accepts millisecond timestamps and holds unresolved exact ties. |
+| Historical booking | Exact current effect, ledger policy, historical valuation policy, predecessor, reservation coverage, originally credited filing, separable amount and identified residual effects. Protected obligations are excluded from this correction path. |
+| Policy and authority | Independent policy attestation for the exact decision and booking, separate authority assent to the exact complete correction packet, and existing PostgreSQL quote, allocation and projection approvals. |
+
+Site and GitHub source format and custody binding remain owner responsibilities. In the closed fixture, the site `receipt` key and GitHub `registry` key play these separate roles. The `checker`, `transition`, `population`, `current`, `policy` and `tail` keys have separate signing scopes. The population signer must scope the roster to the candidate effect and evidence cut. Authenticity alone proves neither roster completeness nor a factual ability to compare production clocks.
+
+`createPriorityReview(installation).evaluate(...)` resolves only eligible claims to the signed component. An accepted, genuinely identical retry uses the original order of its verified lineage. A changed submission gets a new order only on an independently authenticated revision event. A later checked or landed submission gains no priority from timing of processing. The decision records the retained contenders, occurrence and evidence-cut commitments. Before delayed evidence becomes available, an unresolved contender with potentially earlier order holds the disputed priority. After evidence arrives, the retrospective decision can differ without rewriting the earlier cut. Validated mathematical facts remain visible even when order, eligibility or missing evidence holds a financial decision.
+
+`HOLD` reasons include incomplete population, unverified receipt, conflicting authenticated receipts or exact checks, unresolved earlier or unordered candidate, unresolved time tie, and no eligible candidate. Malformed or out-of-scope attestations fail verification. Mutation or replay of unsupported recorder inputs gains no authority.
+
+## Correction and accounting
+
+`proposeCorrection(decision, {booked, pricing, commandId, revision})` binds the independently reviewed winning filing and the displaced eligible filing to the actual historically booked effect. The historical allocation must represent only the disputed component and be exactly detachable. Additional value already booked under separately reserved residual effects retains its prior journal, reservation and allocation. An indivisible multi-component booking or protected legacy allocation stays held pending an independently qualified decomposition and the applicable authority.
+
+Ownership-only correction retains the independently established historical valuation. Entitlement replacement requires a separately approved general rule, historical policy and replacement policy and an exact new amount. The historical and replacement policy identifiers and amounts are stored in the signed correction audit. A replacement keeps the immutable ledger enrollment policy as its accounting identity. The next correction checks against the most recent committed, independently approved exact priority packet under the effect lock. Ordinary restatements preserve that valuation policy. A signed complete receipt roster must account for each claimed original or its verified identical retry. A rejection requires contemporaneous exact conclusive terminal and capture, with timeouts held. Pricing authority must name the same scope as the decision. Case-specific pricing follows the sealed evidence cut, and separate assent follows the exact pricing application. The underlying general rule may have been adopted earlier. A change in mathematical support or a stronger later proof cannot authorize this movement by itself.
+
+`authorizeCorrection(proposal, approval)` binds independent correction assent to the exact proposal after its evidence cut. The qualification role registers the exact returned packet, and the authority role releases that packet separately from the native ledger’s allocation command approval. The writer has neither grant. The dispatcher uses the existing `scoringrc.apply` command. The priority trigger verifies the live historical allocation, quote, stable coverage, retained historical references and exact released packet under the ledger’s effect lock. PostgreSQL commits the linked original-lot reversal and the replacement accrual together. The original command and lots retain their immutable journal history and stable reservations. The main apply path returns the exact previously committed result on an identical retry. Changed content under the same ID is refused. Projection remains a separately authorized exact-current operation and cannot expose the corrected result before the accounting transaction commits.
+
+A guarded effect is explicitly enrolled by the disposable setup role after the exact historical booking. Migration `activation/priority.sql` scopes enforcement to registered `fixture:priority-*` effects and hooks the existing guarded correction and withdrawal entry points through the command insert. It reuses the established mixed reservation and number representation, and adds two small stores for guard enrollment and exact correction packets. The unapproved-writer, projection, reservation, lock and restart guarantees come from the reused ledger and are exercised across the combined interface. There is no public writer, scheduler change, service deployment or prospective official booking path in this source.
+
+## Reproduction
+
+Run from the successor checkout with Node 22, Python 3.9 or later and PostgreSQL 16.16. The runners create and tear down their own loopback-only local cluster.
+
+```sh
+node --test activation/priority.test.mjs
+python3 -B activation/qualify-priority-native.py --pg-bin /path/to/postgres-16.16/bin
+```
+
+The runner feeds the signed fixture decisions into the ordinary accounting command and publishes through the same PostgreSQL recognition catalogue used by the native website. It reconciles both contributors' histories, the problem, contribution receipts and exact unposted aggregates. Ownership-only correction reverses and replaces `7/3`. Entitlement replacement reverses `7/3` and independently assigns `13/5`, for a net `4/15`. Each preserves a separately booked `5/7` of additional work. The runner also checks publication refusal before the economic projection, staleness after the ledger advances, cursor invalidation, and withdrawal without a journal movement.
+
+For accounting alone, run `activation/qualify-priority.py` with the same arguments. Both runners exercise the as-known earlier attribution hold, the later verified identical retry, conclusive rejection, materially changed work, concurrent correction and duplicate booking, a crash before commit and an unacknowledged durable commit. They verify exact retries after restart and preserve the original commands, reservations and legacy projection. Both emit exact public fixture keys, signed witnesses and committed packets. Each generates ephemeral signing keys. The native runner's optional endpoint and phase control directory support the guarded browser rehearsal in the [integrated launch guide](../review-guide/activation-review/INTEGRATED-LAUNCH.md).
+
+## Outstanding integration
+
+- Exact owner-authorized resolver entry point, current-input contract, checked outcome identities and qualification against the owner's operational native inputs.
+- Authoritative site intake and GitHub filing exports and lineage, cryptographic trust custody, eligible population and clock comparability across source systems, and exact original-to-checked member or context mapping.
+- Independently approved mathematical component mapping and separation for genuine historical allocations. Bundled indivisible legacy correction and multi-beneficiary correction selection need a separately qualified mechanism.
+- General historical valuation and correction policy, exact entitlement custody, independent authorization and operational authority. Production book, settlement and protected obligations remain out of scope.
+
+The local fixture result is qualification of the surrounding contract and its reserved-lot correction seam. Genuine historical priority, genuine valuation, owner-operated native integration and operational activation remain held.

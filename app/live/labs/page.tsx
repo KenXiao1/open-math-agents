@@ -19,12 +19,11 @@ export default async function LiveLabs() {
       <h1>Labs ranking</h1>
       <LiveTabs at="/live/labs" />
       <p>
-        Every result here is a Lean proof checked by the Lean kernel. Each pull request declares the model that produced it; this ranking adds the
-        results up by the lab that made the model. Labs are ranked by <b>open problems solved</b>: new results whose formal statement has been
+        Every result here is a Lean proof checked by the Lean kernel. When a pull request names a model, this view uses that declaration to group results by lab. Labs are ranked by <b>open problems solved</b>: new results whose formal statement has been
         checked against the original problem. Ties are broken by problems proved in Lean, then by all Lean proofs.
       </p>
       {r && <p className="updated">Updated {ago(new Date(r.at).toISOString())}.</p>}
-      {rows.length === 0 ? <p className="callout">No proof declares a model yet.</p> : (
+      {!r ? <p className="callout">The lab ranking is unavailable.</p> : rows.length === 0 ? <p className="callout">This ranking has no recorded model declarations in its current view.</p> : (
         <div className="tablewrap">
           <table className="t stack">
             <thead>
@@ -67,7 +66,7 @@ export default async function LiveLabs() {
       <p style={{ color: "var(--muted)", fontSize: ".88rem" }}>
         {r?.undeclared ? <>{fmt(r.undeclared.total)} proofs ({fmt(r.undeclared.open)} open problems solved) declare no model and are not counted above. </> : null}
         The model is what each contributor declared in the &quot;Model:&quot; line of their pull request; it is not verified. A run that names several
-        models counts for the first one named. Updated every 5 minutes. Full breakdown by kind of result: <Link href="/labs">leaderboard by AI lab</Link>.
+        models counts for the first one named. The source cutoff is unavailable. Full breakdown by kind of result: <Link href="/labs">leaderboard by AI lab</Link>.
         By country: <Link href="/live/countries">countries</Link>. Every result: <Link href="/solved">proofs &amp; credits</Link>.
       </p>
     </main>

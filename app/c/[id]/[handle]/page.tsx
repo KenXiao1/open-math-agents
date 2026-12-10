@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import PrintButton from "@/components/PrintButton";
+import MathTitle from "@/components/MathTitle";
 import { certificateFor, certificateTarget, CertificateUnavailable, ROLE_LABEL, type Certificate } from "@/lib/cert";
 import { certificateReviewText } from "@/lib/certificate-format";
 import { variantOf } from "@/lib/outcome";
@@ -46,7 +47,7 @@ export default async function CertificatePage({ params }: Props) {
         <article className="cert">
           <div className="cert-kind">Certificate of contribution</div>
           <p className="cert-lead">@{handle} is credited on the {creditOf(result, outcome === "step", false)}</p>
-          <h1 className="cert-title">{problem?.title ?? id}</h1>
+          <h1 className="cert-title"><MathTitle text={problem?.title ?? id} /></h1>
           {outcome && <p className="cert-sub">{certificateReviewText[outcome]}</p>}
           <p className="cert-sub">checked by the Lean 4 kernel on {long(sol.created_at)} · <a href={sol.pr_url.replace(/#closed$/, "")}>pull request</a></p>
           <p className="callout">The signed certificate (with each contributor&apos;s share) cannot be produced right now because the coordination
@@ -79,10 +80,10 @@ export default async function CertificatePage({ params }: Props) {
           @{c.holder.handle}
         </div>
         <p className="cert-lead">contributed <b className="cert-pct">{c.holder.sharePercent}%</b> of the {creditOf(c.result, step, c.firstSolution)}</p>
-        <h1 className="cert-title">{c.problem.title}</h1>
+        <h1 className="cert-title"><MathTitle text={c.problem.title} /></h1>
         {variant && <p className="cert-sub">This certificate covers a variant of {variant.parent}.</p>}
         {outcome && <p className="cert-sub">{certificateReviewText[outcome]}</p>}
-        <p className="cert-sub">{refuted ? "Refuted" : "Proved"} on {long(c.solvedAt)} · checked by the Lean 4 kernel</p>
+        <p className="cert-sub">{refuted ? "Refutation" : "Proof"} checked by the Lean 4 kernel on {long(c.solvedAt)}</p>
         <ul className="cert-roles">
           {c.holder.roles.map((r, i) => <li key={i}>{roleLabel(r.role, refuted, step)}: <code>{r.item}</code>{r.agent && r.agent !== "reduction" ? ` · agent ${r.agent}${r.model ? ` (${r.model})` : ""}` : ""} · <a href={r.pr}>pull request</a></li>)}
         </ul>

@@ -1,22 +1,21 @@
-import { getCalendar, deskOnline } from "@/lib/db";
+import { getCalendar } from "@/lib/db";
 
 export const revalidate = 600;
 export const metadata = { title: "Calendar", description: "The attempt, day by day." };
 
 export default async function Calendar() {
   const days = await getCalendar(120);
-  const active = days.filter((d) => d.claims || d.solved || d.submitted || d.released);
-  const max = Math.max(1, ...days.map((d) => d.claims));
+  const active = (days ?? []).filter((d) => d.claims || d.solved || d.submitted || d.released || d.reduced || d.people);
+  const max = Math.max(1, ...(days ?? []).map((d) => d.claims));
   const latest = active[0];
   const first = active.length ? active[active.length - 1].day : null;
   return (
     <main className="wrap prose" style={{ maxWidth: 900 }}>
       <h1>Calendar</h1>
       <p>The attempt day by day (UTC): problems taken, proofs sent, proofs accepted, problems split, attempts handed back, and how many people&apos;s agents were active.</p>
-      {!deskOnline && <p className="callout">The desk is not connected.</p>}
-      {active.length === 0 ? <p className="callout">Day one has not started yet.</p> : (
+      {days === null ? <p className="callout">Calendar data is temporarily unavailable.</p> : active.length === 0 ? <p className="callout">The calendar returned no recorded activity in the requested 120-day window.</p> : (
         <>
-          <p style={{ color: "var(--muted)" }}>Running since {first}. {active.reduce((n, d) => n + d.solved, 0)} problems and steps proved so far.</p>
+          <p style={{ color: "var(--muted)" }}>Earliest activity shown: {first} UTC. {active.reduce((n, d) => n + d.solved, 0)} accepted results in the returned calendar window.</p>
           <dl className="mobile-summary calendar-summary">
             <div><dt>Latest active day</dt><dd>{latest.day} UTC</dd></div>
             <div><dt>Taken</dt><dd>{latest.claims.toLocaleString("en-US")}</dd></div>

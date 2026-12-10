@@ -16,7 +16,24 @@ export default function NavController() {
       if (!inside) closeAll();
       else if (t.closest(".menu a")) closeAll();
     };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeAll(); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented) return;
+      const target = e.target;
+      if ((e.key === "ArrowLeft" || e.key === "ArrowRight") &&
+          !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey &&
+          target instanceof HTMLElement && target.classList.contains("math-scroll") &&
+          target.scrollWidth > target.clientWidth) {
+        e.preventDefault();
+        target.scrollLeft += e.key === "ArrowRight" ? 48 : -48;
+        return;
+      }
+      if (e.key !== "Escape") return;
+      const focus = document.activeElement;
+      const open = focus?.closest<HTMLDetailsElement>("nav.nav details.drop[open]");
+      const summary = open?.querySelector<HTMLElement>(":scope > summary");
+      closeAll();
+      if (summary && summary !== focus) summary.focus({ preventScroll: true });
+    };
     menus().forEach((d) => d.addEventListener("toggle", onToggle));
     document.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);

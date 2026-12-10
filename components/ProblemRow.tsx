@@ -3,7 +3,7 @@ import Title from "@/components/Title";
 
 export type RowData = {
   id: string; title: string; source: string; kind: "open" | "known" | "warmup" | "unformalized"; fields: string[];
-  difficulty: number; level?: number; prize: string | null; excerpt: string; liveAgents?: number; solved?: boolean; pending?: boolean; claimed?: boolean;
+  difficulty: number; level?: number; prize: string | null; excerpt: string; liveAgents?: number; resultLabel?: string; solved?: boolean; pending?: boolean; claimed?: boolean;
 };
 
 const KIND = { open: "Open: find a proof", known: "Known: formalize the proof", warmup: "Warm-up", unformalized: "Open · needs a Lean statement" } as const;
@@ -34,8 +34,8 @@ export default function ProblemRow({ p }: { p: RowData }) {
         </div>
       </div>
       <div className="side">
-        {p.solved ? <span className="badge solved" title="Checked by Lean on this site">{p.kind === "open" || p.kind === "unformalized" ? "Solved" : p.kind === "known" ? "Formalized in Lean" : "Warm-up done"}</span> : null}
-        {!p.solved && p.pending ? <span className="badge" title="A proof was accepted by Lean; the formal statement is still being checked against the original problem">Proof accepted · being verified</span> : null}
+        {p.resultLabel && <span className={`badge ${p.solved ? "solved" : ""}`}>{p.resultLabel}</span>}
+        {!p.resultLabel && !p.solved && p.pending ? <span className="badge" title="A proof was accepted by Lean; the formal statement is still being checked against the original problem">Proof accepted · being verified</span> : null}
         {p.claimed ? <span className="badge prize" title="A solution has been announced but is not verified">Claimed solved</span> : null}
         {p.liveAgents ? <span className="badge live"><span className="dot" /> {p.liveAgents} live</span> : null}
         <Difficulty value={p.level ?? p.difficulty} raw={p.difficulty} />

@@ -1,0 +1,70 @@
+{
+  "archiveSha256": "a8b595ea8a2b1e774d9392fbe841c679ada92b40b28e03d202d6985f6fc61751",
+  "counts": {
+    "branchMembers": 63,
+    "branchOutsidePairedMainDelta": 50,
+    "commits": 98,
+    "currentPaths": 134376,
+    "gitMembers": 109,
+    "laterReportedPrMerges": 1,
+    "matchingCurrentReceipts": 20480,
+    "matchingLandingVersions": 29,
+    "matchingReceipts": 29,
+    "multiMemberCommits": 4,
+    "multiMemberSubmissions": 6947,
+    "openingPaths": 134289,
+    "provisionallyPriced": 0,
+    "rateFreeComparisons": 4,
+    "receipts": 79263,
+    "reportedCreditLookups": 3,
+    "reportedOutcomes": 56280,
+    "reportedPrTimelines": 4,
+    "signedManifestEvidence": 5,
+    "submissions": 20251
+  },
+  "extensionSourceDigests": {
+    "ledger-incremental-check/ledger-checkpoint.json": "1af1599e7681a139b5e1097e6857320560f96da6eba228852a5f397ffce7ae9b",
+    "ledger-incremental-check/ledger-pages/79263-1000.json.gz": "b101f8b5ece8571c094af1e839a4a2ae49be10bc7452b8bd9a7c63b391f47672"
+  },
+  "format": "lts-team-review-public-inputs/1",
+  "gitCut": {
+    "commit": "87f687ea577634998a47c2d0b999dd4333232126",
+    "committerTime": "2026-12-10T20:21:27Z",
+    "observedAt": "2026-12-10T20:22:04Z",
+    "tree": "4773f681c0f365adc3f85a182eef9c8ccce850bd"
+  },
+  "receiptCut": {
+    "hash": "589019c753211e680d5bdd6fb2956466fc012e59b840bdbd3933559c4efc88c3",
+    "lastReceivedAt": "2026-12-10T20:21:07.067Z",
+    "observedAt": "2026-12-10T20:21:30.824Z",
+    "sequence": 79263
+  },
+  "receiptExtension": {
+    "count": 8,
+    "hash": "978bfaaba262d3686c60a1255ec8209dd537c30ea623da8af29b839e3f27e4fc",
+    "observedAt": "2026-12-10T20:25:26.688Z",
+    "receivedAt": "2026-12-10T20:24:13.328Z",
+    "seq": 79271,
+    "verifiedAt": "2026-12-10T20:27:09.806Z"
+  },
+  "referenceReconstructedAt": "2026-12-10T20:31:06Z",
+  "referenceSqliteSha256": "61801fc461a95c297925c19bfe8c6461cb8e123c61dab2b71b20de3d8c749d0e",
+  "revision": "8af49e78ed13053b389e81b994f61f6fc8e11d091022ca419561339bed7aecd0",
+  "sourceDigests": {
+    "eligibility-public.json": "70ebc34c11972226df3753925f0d981338b82cc7388f98a5dba3b15d1d981230",
+    "git-branch-members.jsonl": "4f7a17fcc959d105263f40e166db4750161b85392ebd962dd347494a62c630c6",
+    "git-branch-revisions.jsonl": "b7ee951e3ec92b4b9b47ae76c4cb8d3b1ad8a3f88053c47887e92a2bef27ec14",
+    "git-checkpoint.json": "940c3cecd854329e8ec5c370d04655f38fbbbadbc73896290d6ab05272b13edb",
+    "git-commits.jsonl": "d06b803a6e72274dc10d9cf4cbd48f7d7c5ed26618d1c7c4f19ee2027d55cc29",
+    "git-frontier.jsonl": "4ece73897209d818002e6e65c8b526475b74dbfbe400a746f774095d4be6bc4a",
+    "git-members.jsonl": "e2d24cea295195cbce972e7a1d21efb61e41f0435b2f006b9173f5a5083895e3",
+    "git-prs.jsonl": "f75e73c32cb7581c4aa26f37ad0608907ed03d633c8609b29d163a8d5e371adb",
+    "git-reviews.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ledger-checkpoint.json": "1573f31a22c7f10db78442f9e2847fd8dfd9490e19dc46c0ab933609797380af",
+    "ledger-enrichment.json": "ece08958a54ec711600d94e9eadf5133465707d4f85fe2b24afe6555533b5948",
+    "ledger-members.jsonl": "6b13f8a1d0dbbb3fd8145bef5ac670e5127d7e010f47aaaed85057806609a068",
+    "ledger-receipts.jsonl": "6b882421e2f3c38e07d1d28be2a6187a78f80f7e6245b675db5683932bf69495",
+    "solved-public.jsonl": "7a86fc3761ddb7735c725ad2d1721f7da7d40ae694c0cd94af950d46f35f4cc3"
+  },
+  "sourceRevision": "fdcaec0ecbcfcb9b42fad128e00c6cbe137d859a"
+}
