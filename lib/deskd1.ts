@@ -254,9 +254,15 @@ export async function d1Api(db: D1Like, fn: string, a: Record<string, unknown>, 
     const live = liveOf(liveRows);
     let role = (mine[0]?.role as string | null | undefined) ?? null;
     if (!role) {
-      const taken = new Set(live.filter((l) => l.id !== lid).map((l) => l.role ?? ""));
-      role = ROLE_ORDER.find((x) => !taken.has(x)) ?? "helper";
-      await run("UPDATE oma_desk_leases SET role = ? WHERE id = ?", role, lid);
+      // The first role of ROLE_ORDER no other live lease of the problem holds, chosen and written in ONE statement (D1
+      // has one writer): chosen from the team read above, claims sent at once all saw the same team and took the same
+      // role (5 simultaneous claims: 4 checkers; QA, launch day). "WHERE role IS NULL": a role already set stays.
+      const pick = ROLE_ORDER.map((r, i) => `SELECT '${r}' AS r, ${i} AS o`).join(" UNION ALL ");
+      const got = await one<{ role: string }>(
+        `UPDATE oma_desk_leases SET role = coalesce((SELECT c.r FROM (${pick}) c WHERE NOT EXISTS (SELECT 1 FROM oma_desk_leases x ` +
+        "WHERE x.problem_id = ? AND x.status = 'active' AND x.beat_at > ? AND x.id <> ? AND x.role = c.r) ORDER BY c.o LIMIT 1), 'helper') " +
+        "WHERE id = ? AND role IS NULL RETURNING role", problem, now - LIVE, lid, lid);
+      role = got?.role ?? (await one<{ role: string | null }>("SELECT role FROM oma_desk_leases WHERE id = ?", lid))?.role ?? "helper";
     }
     return {
       lease: lid, ...(r.held ? { held: true } : {}), role, team: mates(live, lid), notes: notesOf(notes), last_note: lastOf(last),

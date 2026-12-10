@@ -228,3 +228,19 @@ test("the 12-notes-per-lease cap holds when notes arrive at once (QA, launch day
   assert.equal(new Set(ids).size, 12);
   assert.ok(ids.every((id) => Number.isInteger(id) && id > 0));
 });
+
+test("simultaneous claims on one problem get distinct desk roles (QA, launch day)", async () => {
+  const db = fakeD1();
+  const rs = await Promise.all(["ann", "ben", "cat", "dan", "eve", "fay"].map((handle) =>
+    d1Api(db, "claim3", { problem: "example-team", handle, agent: "t", ip_hash: null, points: 1 })));
+  const roles = rs.map((r) => r.role).sort();
+  assert.deepEqual(roles, ["checker", "helper", "helper", "lead", "scout", "splitter"]);
+  // what each answer says is what is stored
+  for (const r of rs) {
+    const row = await db.prepare("SELECT role FROM oma_desk_leases WHERE id = ?").bind(r.lease).first();
+    assert.equal(row.role, r.role);
+  }
+  // a lease asked for again keeps its role
+  const again = await d1Api(db, "claim3", { problem: "example-team", handle: "ann", agent: "t", ip_hash: null, points: 1 });
+  assert.equal(again.role, rs[0].role);
+});
