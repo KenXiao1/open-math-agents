@@ -9,6 +9,17 @@ go commit replayed: same 4 files deploy-cloudflare.yml / cloudflare.config.ts / 
 message). **launch/biology-go merges cleanly into the newest main `f67966120`** (18:45; 3-way merge-tree, no conflict;
 main changed only data/proofs since 16:57, no code/config/workflow).
 
+### 19:16 UTC — security pair status (C's table in QA_DESK.md; D's QA_REPO.md not visible to me)
+- SERIOUS, open by owner decision: **C-3a lease takeover by handle (S1)**, same as the maths desk; optional fix
+  15aa7c352 not in launch/biology (owner decides 19:45).
+- C-9b (open-PR index and live results unreachable while the repo was private): **resolved by the repo going public**
+  (I verified results.json, reviews.json and desk-index/open-prs.json all 200 at 19:07).
+- C-4 minor, open: anyone can mark a problem "submitted recently" via release reason=submitted (same trust model).
+- All other classes (PR code with secrets, forged verdicts, lease ids in PR bodies, IP spoofing, claim races,
+  cross-store writes, public caching of private data, XSS, spam/DoS): safe, two of them fixed in launch/biology.
+- No new code commits on bio/qa-desk or bio/qa-ui since 18:54. launch/biology `0bc3d39bb` / launch/biology-go
+  `4b25c4a2b` unchanged.
+
 ### 19:07 UTC — SERIOUS 1 resolved
 The biology repository is public since 19:06 (owner; D said CLEAN). Verified from here: raw results.json 200,
 `git ls-remote` works, results.json and reviews.json parse as the site expects (lists, both empty — identical to the
