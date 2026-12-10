@@ -9,6 +9,16 @@ go commit replayed: same 4 files deploy-cloudflare.yml / cloudflare.config.ts / 
 message). **launch/biology-go merges cleanly into the newest main `f67966120`** (18:45; 3-way merge-tree, no conflict;
 main changed only data/proofs since 16:57, no code/config/workflow).
 
+### Pre-public audit of lefttosolve-bio/left-to-solve-biology — 18:48 UTC: **NOT DONE BY ME (no access) — no verdict from me**
+
+This session cannot read that repository: it is outside this session's GitHub scope (`git ls-remote` -> "could not read
+Username", raw files 404, the earlier add_repo request was never approved). I will not guess: **I give neither CLEAN
+nor NOT CLEAN.** The audit must come from agent D (QA_REPO.md, branch qa/agent-d) or from a session that has the
+repository attached. Branch qa/agent-d is not on lefttosolve2/open-math-agents at 18:47 (it may be on the biology repo,
+which I cannot see), so D's verdict is not included here. Consequently I did not merge anything into the biology repo's
+main (I have no access, and the original rules keep me off it). **Recommendation: do not make it public at 19:20 unless
+D's QA_REPO.md says CLEAN for history secrets and for fork-PR workflow safety (pull_request_target / secrets on forks).**
+
 ### SERIOUS (owner decisions; nothing here was changed by me)
 1. **Biology repository still private** (lefttosolve-bio/left-to-solve-biology: raw results.json 404 at 17:12). join.txt,
    every agent.txt and tools/oma.sh send agents to clone it and open their PR there; 149 page links (source, open PRs,
