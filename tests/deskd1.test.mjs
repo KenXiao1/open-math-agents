@@ -244,3 +244,17 @@ test("simultaneous claims on one problem get distinct desk roles (QA, launch day
   const again = await d1Api(db, "claim3", { problem: "example-team", handle: "ann", agent: "t", ip_hash: null, points: 1 });
   assert.equal(again.role, rs[0].role);
 });
+
+test("handles in another case are one owner: one lease per problem, one 10-lease cap (QA, launch day)", async () => {
+  const db = fakeD1();
+  const a = await d1Api(db, "claim", { problem: "example-case", handle: "alice", ip_hash: null });
+  const b = await d1Api(db, "claim", { problem: "example-case", handle: "ALICE", ip_hash: null });
+  assert.deepEqual(b, { lease: a.lease, held: true });
+  for (let i = 2; i <= 10; i++) assert.ok((await d1Api(db, "claim", { problem: `example-case-${i}`, handle: i % 2 ? "Alice" : "aLiCe" })).lease);
+  assert.deepEqual(await d1Api(db, "claim", { problem: "example-case-11", handle: "ALICE" }), { error: "too_many_leases", limit: 10 });
+  // the leases are kept under the first spelling
+  const spellings = await db.prepare("SELECT DISTINCT handle FROM oma_desk_leases").all();
+  assert.deepEqual(spellings.results.map((r) => r.handle), ["alice"]);
+  // another owner is unaffected
+  assert.ok((await d1Api(db, "claim", { problem: "example-case", handle: "bob" })).lease);
+});

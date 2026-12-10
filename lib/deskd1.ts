@@ -199,9 +199,15 @@ export async function d1Api(db: D1Like, fn: string, a: Record<string, unknown>, 
   };
 
   const claim = async (retry = true): Promise<{ lease?: string; error?: string; [k: string]: unknown }> => {
-    const problem = String(a.problem ?? ""), handle = String(a.handle ?? ""), ip = str(a.ip_hash);
-    if (!HANDLE.test(handle)) return { error: "bad_handle" };
+    const problem = String(a.problem ?? ""), asked = String(a.handle ?? ""), ip = str(a.ip_hash);
+    if (!HANDLE.test(asked)) return { error: "bad_handle" };
     if (!problem || problem.length > 200) return { error: "bad_problem" };
+    // GitHub logins ignore case: "Alice" and "alice" are one owner. With a live lease under another spelling, that
+    // spelling is used, so case variants share the 10-lease cap and one lease per problem (QA, launch day: they held
+    // two leases on one problem). Only live leases are read (index oma_desk_leases_active).
+    const same = await one<{ handle: string }>(
+      "SELECT handle FROM oma_desk_leases WHERE status = 'active' AND lower(handle) = lower(?) AND handle <> ? ORDER BY created_at LIMIT 1", asked, asked);
+    const handle = same?.handle ?? asked;
     // one round trip: the handle's dead leases expire, then the checks read (solved, the 10-lease cap, the address's
     // claims of the last minute, a lease the handle already holds on this problem)
     const [, sol, liveN, recent, have] = await many(
