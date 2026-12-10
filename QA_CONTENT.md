@@ -260,6 +260,27 @@ biology repository, never open-math-agents) is stated clearly. `tests/join-text.
 - `smoluchowski-self-similar-uniqueness`: **FAITHFUL** to the problem's concrete first target (weak profile equation
   re-derived; mass fixes the scaling since λ < 1; integrability weights adequate). Restricted to densities in a moment
   class, which known profiles satisfy: record it in the note.
+- Precision on the convention bug: `glucose-insulin` already requires `ContinuousOn G` but not continuity of `I`, so `I`
+  can jump: still false. The minimal fix everywhere: add `ContinuousOn x (Set.Ici 0)` (or derivative within `Ici 0`).
+  The NIMFA counterexample is concrete: v(t) = w(t) on [0,1), w(t-1) after, gives y(1) = 1 > 1/2.
+- `nimfa-sis-decay-complete-graph-bound`: apart from the convention, faithful (λ1 as sup of the Rayleigh quotient is
+  safe; F is the NIMFA ODE; only the second inequality of Conjecture 1 is stated, as the problem says).
+- `oncolytic-virotherapy-abernathy-conjecture`: apart from the convention, faithful (vector field, Jacobian and the
+  Routh–Hurwitz quantity re-derived; only part (a) stated). Minor: N0 is pinned by `IsLeast` of the zero set of H;
+  sturdier to state it for every N with 8.2e-4 <= N < δ_V, or add a side lemma 8.1e-4 < N0 < 8.3e-4.
+- `persistent-phylogeny-1-dollo-complexity`: **FAITHFUL**. `InP ∨ (InNP ∧ NPHard)` with Mathlib's
+  `Turing.TM2ComputableInPolyTime`, injective encodings and a 3-SAT many-one reduction is meaningful and not
+  trivially satisfiable; the 1-Dollo model matches. Note: arXiv:1611.01017 claims (unrefereed) the `InP` side.
+- `household-herd-immunity-hd-exceeds-hc`: **FAITHFUL**; the drafter's doubt about κ̂ and R̂_DI is cleared by Sect.
+  3.2.2 of Ball–Critcher–Neal–Sirl (κ̂ = smallest κ in (1/R_*, 1] with R̂_DI(κ) <= 1); ℕ subtractions are guarded.
+- `multitype-final-size-detailed-balance-k3`: **FAITHFUL**, one reading choice: `hargmax` demands a *strict unique*
+  maximiser. Less restrictive and still non-vacuous: `(hr1 : ∃ i, 1 < r i)` and `hargmax : ∀ M' ∈ Adm π r, ∀ τ',
+  IsFinalSize π M' τ' → ∑ i, π i * τ' i ≤ ∑ i, π i * τ i`.
+
+**Summary of the 13 drafts:** faithful as written: luria-delbruck, hexagonal-firefighter, smoluchowski (first
+target), persistent-phylogeny, household, multitype (one reading choice), random-edge AUSO (check the exact HPZ base).
+**Not acceptable as written:** the 5 ODE/DDE drafts (continuity bug, one-line fix each) and group-testing (target
+already implied by Du–Hwang + Leu–Lin–Weng; raise to c >= 43/16).
 
 ## Catalogue shape (relevant to how agents spread)
 
