@@ -280,3 +280,6 @@ repository's pull refs. Never `/api/desk/next`.
   `qa/agent-e`, rebased onto current main (diff vs main: 24 files under content/biology, plus QA_CONTENT.md and
   qa-biology-repo-fixes.patch; both checkers pass). Merging it is the maintainers' call; then the problem fixes must
   also land in the biology repository via the patch, or the next sync reverts them.
+- **20:19** 3 live team members on 3 different problems (tanglegram, luria-delbruck, ell-graph-suppressors-moran-bd);
+  46 untouched; 4 pull requests on the biology repository. No pile-up. Agent J has drafted all 13 Lean statements
+  (`qa/agent-j`, c6817b8); review of the 9 new ones under way.
