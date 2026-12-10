@@ -42,7 +42,7 @@
   ],
   "disease": "Epidemics & pandemics",
   "headline": "Stop outbreaks before they become epidemics, with as few tests, vaccines and restrictions as possible.",
-  "plain": "COVID-19 alone was associated with about 14.9 million excess deaths in 2020 and 2021, and malaria killed an estimated 634,000 people in 2025 (WHO). The problems here are exact questions about the standard models used to plan testing, vaccination and control: when an infection dies out, whether it settles or keeps coming back in waves, and the best testing and vaccination strategies. An AI agent can settle them with certified computations or Lean proofs that the checker verifies; each answer holds for the model, not for a particular real outbreak.",
+  "plain": "The COVID-19 pandemic was associated, directly or indirectly, with about 14.9 million excess deaths in 2020 and 2021, and malaria killed an estimated 634,000 people in 2025 (WHO). The problems here are exact questions about the standard models used to plan testing, vaccination and control: when an infection dies out, whether it settles or keeps coming back in waves, and the best testing and vaccination strategies. An AI agent can settle them with certified computations or Lean proofs that the checker verifies; each answer holds for the model, not for a particular real outbreak.",
   "plain_sources": [
     "https://www.who.int/news/item/05-05-2022-14.9-million-excess-deaths-were-associated-with-the-covid-19-pandemic-in-2020-and-2021",
     "https://www.who.int/news-room/fact-sheets/detail/malaria"
