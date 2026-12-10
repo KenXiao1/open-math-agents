@@ -3,10 +3,24 @@
 Branch `qa/agent-e`, based on `launch/biology`. Scope: the 49 problems in `content/biology/problems/`, the 7 grand
 challenges in `content/biology/challenges/`, and the biology section of `join.txt`.
 
-## Verdict: PENDING (preliminary, 18:50 UTC)
+## Verdict: READY (18:58 UTC), with one condition
 
-Mechanical checks pass; the per-problem source audit (numbers, open status, plain wording) is running and this
-verdict will be updated before 19:30 UTC.
+All 49 problems and 7 challenges were checked against their sources (numbers recomputed where possible, links
+resolved, searches for 2024-2026 results). **No problem is solved in the literature.** Every disease figure matches
+WHO/IARC. Seven factual errors were found and fixed here, none of them blocking:
+1. `chvatal-sankoff-dna-alphabet`: record to beat was stale (now 0.629155079, Parmar 2026).
+2. `planar-mass-action-hilbert-number`: side question W^a(3) >= 1 already settled (arXiv:2611.40065).
+3. `sirs-power-incidence-hopf-cyclicity-six`: Conjecture 5.9 misdescribed as Case (A) only.
+4. `leslie-holling-iii-limit-cycles`: "more than 3 cycles unknown" was false for predator-prey models in general.
+5. `hexagonal-grid-firefighter-one-per-turn`: Master's, not PhD, thesis.
+6. `household-herd-immunity-hd-exceeds-hc`: dead link.
+7. challenges `epidemics` and `protein-rna-folding`: wording now matches WHO's.
+
+**Condition:** fixes 1 to 6 are in the site's copy only. Mirror them in the biology repository
+(lefttosolve-bio/left-to-solve-biology) or the next `scripts/sync_biology.mjs` reverts them, and **move the
+Chvátal–Sankoff checker threshold there to 0.629155079** (otherwise a submission between 0.625620068 and 0.629155079
+would be counted as a record although it is not one). The challenge text fixes (7) live in the site's copy and are
+kept by the sync.
 
 **Important for every fix below:** `content/biology/` is only the site's copy. The source of truth is the biology
 repository (`lefttosolve-bio/left-to-solve-biology`), and `scripts/sync_biology.mjs` overwrites this copy. Each fix
@@ -32,7 +46,7 @@ Link details:
 
 ## Findings per problem
 
-Groups A (10), B (10), D (10) and E (9) audited against their sources; group C in progress.
+All five groups (49 problems) audited against their sources.
 
 ### Fixed here (each must also be made in the biology repository)
 - **ERROR, fixed** `chvatal-sankoff-dna-alphabet`: the record to beat was stale. The constants repository
@@ -58,6 +72,11 @@ Groups A (10), B (10), D (10) and E (9) audited against their sources; group C i
   reversible) cubic two-species system (their (5.19)) with a stable algebraic limit cycle. The main question
   (S(2), M(3), W(3)) is unaffected. Remark rewritten, `why_open` updated, reference added.
 
+- **ERROR, fixed** `leslie-holling-iii-limit-cycles` `why_open`: repeated Dai–Zhao–Sang's line that it was unknown
+  whether predator–prey systems can have more than 3 limit cycles; Sáez, Stange & Szántó (Rocky Mountain J. Math.
+  44(6) 2014, doi:10.1216/RMJ-2014-44-6-2057) reported five, three stable, in a different predator–prey model. Now
+  said, and the targets are stated as records for this model only.
+
 ### Confirmed (numbers, links, still open, searched to Dec 2026)
 and-net-attractive-cycle (Ruet 1512.01573 §3.4), and-net min dimension (6 <= d <= 12 stands: Ruet's 12-dim example;
 Tonello et al. n = 6 examples are general maps, not and-nets), bd-reducers-of-fixation, competitive-lv3 (9 cycles in
@@ -78,7 +97,10 @@ Theorem 13), nk-model (0.571455 <= lambda_1 <= 0.609273; value 0.5716677529 reco
 persistent-phylogeny 1-Dollo (the "contested" framing is accurate: 1611.01017 v2 unrefereed, Feng–El-Kebir 2026 call
 it open), prion general incidence, random-edge AUSO, random-rna max base pairs (the n = 11 exact sum 10143452 recomputed
 by full enumeration, giving 0.21985; no published rigorous 4-letter bounds: the 0.22 and 0.5 are the catalogue's own,
-as the file says), ranked-spr HSPR diameter (counts recomputed), ross-macdonald waning immunity.
+as the file says), ranked-spr HSPR diameter (counts recomputed), ross-macdonald waning immunity, luria-delbruck
+(gamma_0 = 0.28378, gamma* = 0.36637 recomputed), mackey-glass (tau_0 = 0.167938, ln(10/9) recomputed), max-number-of-ess
+(per-n records match Bomze et al. tables), minimizer density (all seven g_4 values recomputed exactly), mp-distance,
+multitype final size k = 3, n-site phosphorylation, nicholson blowflies, nimfa SIS (v = 1/(1+t) on K_N checked).
 
 ### Warnings (not fixed: wording, for the maintainers)
 - `plain_statement` is missing in **18 of 49** problems (e.g. chvatal-sankoff, competitive-lv3, cubic-kolmogorov,
