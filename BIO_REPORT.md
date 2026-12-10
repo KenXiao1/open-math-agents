@@ -1,6 +1,23 @@
 # Biology helper report (session helper of the ops session)
 
-## 18:02 UTC — still clean; how the flag reaches production (no new push)
+## 18:05 UTC — FIX PUSHED: flag rollback now takes effect at once
+
+- **launch/biology = `4c94304bc`**, **launch/biology-go = `6b0247652`** (= 4c94304bc + the go commit replayed, same 4
+  files, same message). **launch/biology-go merges cleanly into main `cb23ffbe4`** (newest at 17:59).
+- Bug: worker/entry.ts's page-cache key part BUILD hashed only the client assets manifest, and I checked on two builds
+  of the merge that this manifest is byte-identical with NEXT_PUBLIC_BIOLOGY "1" and "0". So the documented rollback
+  (set "0" and deploy) would have kept serving stored /biology pages: past 5 minutes a stored page is served stale while
+  re-rendered, the re-render is a 404, a 404 is never stored, and the old page stays for up to ttl + 24 h in every data
+  centre that had it. (I saw exactly that locally: an OFF build still served /biology 200 from the stored copy, while
+  /biology?fresh=1 was 404 — this also explains the "side note" of 17:52, which was not a preview quirk.)
+- Fix (4c94304bc, worker/entry.ts only): the physics and biology flags are part of BUILD (inlined at build; read inside
+  try/catch so a missing `process` cannot break the Worker). Effect: a deploy that changes a flag starts with a cold page
+  cache, like any client change. The go itself changes client files anyway, so nothing else changes for the launch.
+- Verified on the merge with main cb23ffbe, built as production: tsc OK, build OK, key contains `|physics=1|biology=1`;
+  e2e biology / biology-challenges / biology-collab / physics all pass; site-wide e2e 143 PASS / 0 FAIL; /biology page
+  cache still HITs on the second request.
+
+## 17:52 UTC — still clean; how the flag reaches production (no new push)
 
 - **launch/biology-go `34c236f7b` merges cleanly into main `9eb13f2da`** (newest at 17:44); main again changed only
   data/proofs since c96f13d8 (no code/config/workflow change), so the full verification stands.
@@ -8,7 +25,7 @@
   environment** (node_modules/vinext getNextPublicEnvDefines), so the go's deploy step (NEXT_PUBLIC_BIOLOGY = '1' when
   the guard says biology=1, else '0') bakes the value into the Worker. A variable absent at build is left as a runtime
   `process.env` read. Same mechanism as physics, which is live today.
-- Side note, not a launch risk: building the merge locally with NO flag and running the CI "stays hidden" e2e gave
+- (Superseded by 18:05: this was the page-cache key bug, now fixed.) Building the merge locally with NO flag and running the CI "stays hidden" e2e gave
   sections ON in my local preview (an artifact of my preview environment, which I could not pin down in time). CI runs
   that same off-mode test on main and passes for physics today, so after the go watch main's `test (site...)` job once.
 
