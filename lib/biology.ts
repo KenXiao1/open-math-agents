@@ -1,4 +1,5 @@
 import "server-only";
+import { biologyRawHeaders, warnBiologyRead } from "@/lib/biology-raw";
 import { buildCatalogue, type BiologyProblem, type BiologyResult, type BiologyReview } from "@/lib/biology-core";
 import { BIOLOGY_REPO } from "@/lib/biology-links";
 import resultsFile from "@/content/biology/results.json";
@@ -58,8 +59,8 @@ async function rawJson(name: string): Promise<unknown | null> {
   const key = new Request(`https://biology-raw.cache/${encodeURIComponent(url)}`);
   const hit = cache ? await cache.match(key).catch(() => undefined) : undefined;
   if (hit) return hit.json().catch(() => null);
-  const res = await fetch(url, { signal: AbortSignal.timeout(2500), headers: { Accept: "application/json" } }).catch(() => null);
-  if (!res || !res.ok) return null;
+  const res = await fetch(url, { signal: AbortSignal.timeout(2500), headers: biologyRawHeaders(url) }).catch(() => null);
+  if (!res || !res.ok) { warnBiologyRead(url, res ? res.status : "no answer"); return null; }
   const text = await res.text().catch(() => "");
   if (text.length > 2_000_000) return null;
   let value: unknown;

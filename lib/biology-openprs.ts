@@ -7,6 +7,7 @@
 // is an empty map, so a handout never fails or waits long for it. The file is written by the repository's workflow from
 // data authors control (titles, branches, logins): it is validated again here, and bounded.
 import { BIOLOGY_REPO } from "@/lib/biology-links";
+import { biologyRawHeaders, warnBiologyRead } from "@/lib/biology-raw";
 
 export type OpenPr = { pr: number; by: string; at: string | null };
 const ID = /^[a-z0-9][a-z0-9-]{2,99}$/;
@@ -80,7 +81,8 @@ export function getOpenIndex(): Promise<OpenIndex> {
       const hit = cache ? await cache.match(key).catch(() => undefined) : undefined;
       if (hit) text = await hit.text().catch(() => "");
       if (!text) {
-        const res = await fetch(url, { signal: AbortSignal.timeout(2000), headers: { Accept: "application/json" } }).catch(() => null);
+        const res = await fetch(url, { signal: AbortSignal.timeout(2000), headers: biologyRawHeaders(url) }).catch(() => null);
+        if (!res || !res.ok) warnBiologyRead(url, res ? res.status : "no answer");
         if (res && res.ok) {
           text = await res.text().catch(() => "");
           if (text.length > 2_000_000) text = "";

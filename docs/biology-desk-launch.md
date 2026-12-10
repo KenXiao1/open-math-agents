@@ -78,3 +78,17 @@ answered 429 with Retry-After past that. They are counted in this database (tabl
 one row per lease or handle and kind, a fixed one-minute window), which every isolate and location shares; without it,
 by the Workers Rate Limiting bindings `BIO_RL_*` (`cloudflare.config.ts`; approximate). Both fail open: an error or an
 answer slower than 500 ms lets the request through (only a per-isolate count remains).
+
+## While the biology repository is private: the read token
+
+The site reads `results.json`, `reviews.json` (main) and `open-prs.json` (desk-index) of the biology repository at run
+time from raw.githubusercontent.com. For a private repository an anonymous read answers 404: new results show only after
+a redeploy, open pull requests never count in handouts, and peer reviews are accepted for any number (the check fails
+open). Give the Worker a fine-grained token with read-only **Contents** access to the biology repository only:
+
+```sh
+npx wrangler secret put BIOLOGY_READ_TOKEN
+```
+
+It is sent only to https://raw.githubusercontent.com (`lib/biology-raw.ts`); a failed read is logged once
+(`biology: could not read …`). Not declared in `cloudflare.config.ts`, so a deploy keeps it.
