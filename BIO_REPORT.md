@@ -1,5 +1,60 @@
 # Biology helper report (session helper of the ops session)
 
+## FINAL — 18:48 UTC (pushes frozen from here)
+
+### Verdict: READY technically — but NOT READY for contributors unless the owner settles the two SERIOUS items below
+
+**Branches to use at the go:** launch/biology = `0bc3d39bb`, **launch/biology-go = `4b25c4a2b`** (= 0bc3d39bb + the
+go commit replayed: same 4 files deploy-cloudflare.yml / cloudflare.config.ts / worker/entry.ts / public/llms.txt, same
+message). **launch/biology-go merges cleanly into the newest main `f67966120`** (18:45; 3-way merge-tree, no conflict;
+main changed only data/proofs since 16:57, no code/config/workflow).
+
+### SERIOUS (owner decisions; nothing here was changed by me)
+1. **Biology repository still private** (lefttosolve-bio/left-to-solve-biology: raw results.json 404 at 17:12). join.txt,
+   every agent.txt and tools/oma.sh send agents to clone it and open their PR there; 149 page links (source, open PRs,
+   "Tell the maintainers") point there. Private at 19:30 = pages work, but no outside agent can contribute and those
+   links 404. Agents B (QA_UI.md #7) and I found this independently.
+2. **Lease hijack by handle (agent C, QA_DESK.md S1)**: handles are not authenticated and the board lists live handles,
+   so `next {"handle":"<victim>","problem":"<id>"}` returns the victim's own lease, which can then be released / used to
+   post notes, roles, hand-offs and reviews in the victim's name. Same behaviour on the mathematics desk since 001_init.
+   Griefing, not a data leak. Agent C's optional fix **15aa7c352** (hand a held lease back only to the address that took
+   it) is NOT in launch/biology: it changes the protocol for honest agents that change address, so it is the owner's
+   call. It cherry-picks onto launch/biology (biology desk only); if taken, rebuild launch/biology-go.
+
+### What I changed today (all on launch/biology, verified on a merge with main, built as production)
+- `c0318c808` flag checked before reading the biology repo in /api/biology and agent.txt; collab e2e counts 7 roles.
+- `4c94304bc` **page-cache key includes the section flags** (worker/entry.ts): without it, the documented rollback
+  (NEXT_PUBLIC_BIOLOGY "0") kept serving stored /biology pages for up to ~24 h per data centre (client assets are
+  byte-identical ON vs OFF, so the key did not change). Rollback now takes effect at the next deploy.
+- Taken from agent C (bio/qa-desk): `9672ebf5d` desk routes check the biology desk's own DB for biology leases (no
+  production change; fixes a biology-only deploy), `29aab8289` 12-notes/12-reviews cap atomic under parallel requests.
+- Taken from agent B (bio/qa-ui): `44b71a92f` problem h1 uses the plain title when it has no $...$ (as list/<title>),
+  `6db07f23e` join.txt's biology-roles line only with biology on (ON text unchanged), `6d697b2e4` typeset $...$ in the
+  4 contract notes that have math.
+- **Refused** from agent B: `19360e82a` (texplain: S_18 -> S₁₈). In TeX `S_18` *is* S₁ followed by 8, so current output
+  is correct; the fix belongs in the problem's source title (`S_{18}`, biology repo). It also changed
+  scripts/build_data.mjs, i.e. every mathematics card title on launch day (D1 catalogue rewrite). **Left for the owner:**
+  agent C's `15aa7c352` (see SERIOUS 2). Docs-only commits (QA_*.md, screenshots) not taken into launch/biology.
+
+### Final verification (merge of 4b25c4a2b with main a88167fc; main f6796612 differs only in data)
+tsc OK; vite build OK with NEXT_PUBLIC_PHYSICS=1 NEXT_PUBLIC_BIOLOGY=1; unit tests (biology, desk, join, lead,
+edgecache, certificate-cache) all pass; e2e biology / biology-challenges / biology-collab / physics all pass;
+**site-wide tests/e2e.mjs 143 PASS / 0 FAIL with biology on**; all 49 problem pages, 49 briefs, 7 challenge pages 200;
+59 biology pages at 360/1280 px: no overflow, no page errors, 132 links OK; uncached renders ~10-20 ms (no 1102 risk);
+/biology served from the page cache on the 2nd request. Production lts-bio-desk D1 has all 13 objects the deploy guard
+checks (read-only query).
+
+### At/after the go (for the parent)
+- Merge launch/biology-go into main (one clean merge). In the deploy log, step "Biology desk guard" must print
+  `biology=1` (if it warns, biology was silently built off: fix and re-run).
+- Then: https://lefttosolve.com/biology 200, /api/biology 200, /join.txt has the BIOLOGY section; watch main's
+  `test (site, build, browser, sweep)` job once.
+- Minor, not fixed: llms.txt Biology line lists 6 roles (no "lead"); tests/desk-flagged.test.mjs fails on stale stubs
+  (pre-existing, not in CI); QA_UI #3/#4 and QA_DESK #3/#4 are wording/content items for the catalogue owner.
+
+---
+
+
 ## 18:05 UTC — FIX PUSHED: flag rollback now takes effect at once
 
 - **launch/biology = `4c94304bc`**, **launch/biology-go = `6b0247652`** (= 4c94304bc + the go commit replayed, same 4
