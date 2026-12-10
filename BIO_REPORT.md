@@ -1,5 +1,19 @@
 # Biology helper report (session helper of the ops session)
 
+## 17:08 UTC — re-checked on newest main (no new push)
+
+- launch/biology `c0318c808`, launch/biology-go `34c236f7b` (unchanged).
+- **launch/biology-go merges cleanly into main `c96f13d8a`** (newest at 16:57 UTC).
+- Main's changes today that touch shared code (lib/db.ts ledger KV tier, lib/edgecache.ts global KV, lib/join.ts,
+  worker/entry.ts SEARCH_ONLY, app/page.tsx) auto-merge; biology's cached desk keys are prefixed `bio:` and never
+  marked global, so no collision with main's new KV tier.
+- Full re-run on that merge, built as production (PHYSICS=1, BIOLOGY=1, seeded local D1): unit tests 122/122
+  (biology, desk, join, lead, edgecache), tsc OK, vite build OK; e2e biology / biology-challenges / biology-collab /
+  physics (with BIOLOGY=1) all pass; **site-wide tests/e2e.mjs 143 PASS, 0 FAIL with biology on**; 59 biology pages at
+  360 and 1280 px: no overflow, no page errors, 132 links OK.
+- Read the biology throttle (lib/deskthrottle.ts): counters in BIO_DESK_DB table bio_rate (created on first use,
+  pruned), fail-open; BIO_RL_* rate-limit bindings present in the go commit's cloudflare.config.ts. Nothing to fix.
+
 ## 16:45 UTC — launch readiness checks (no new push)
 
 - Production biology D1 (lts-bio-desk a2e1fe14…, read-only `SELECT name FROM sqlite_master` via the Cloudflare API):
