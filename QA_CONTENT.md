@@ -32,7 +32,7 @@ Link details:
 
 ## Findings per problem
 
-Groups A (10) and B (10) audited against their sources; groups C, D, E in progress.
+Groups A (10), B (10) and E (9) audited against their sources; groups C and D in progress.
 
 ### Fixed here (each must also be made in the biology repository)
 - **ERROR, fixed** `chvatal-sankoff-dna-alphabet`: the record to beat was stale. The constants repository
@@ -47,6 +47,12 @@ Groups A (10) and B (10) audited against their sources; groups C, D, E in progre
   redirects to "Disease-induced herd immunity and household epidemic models" (Critcher's thesis) on the new
   Nottingham repository.
 
+- **ERROR, fixed** `sirs-power-incidence-hopf-cyclicity-six`: the statement presented Yu–Tang–Zeng Conjecture 5.9 as
+  limited to Case (A) and called Case (B) "non-strict". The paper (arXiv:2609.38874, Conjecture 5.9 and the line before
+  it) states the conjecture for every strict admissible point; only the supporting computation is Case (A), and
+  Case (B) has its own strict inequalities and "remains open". Statement and title now say the problem targets the
+  strict Case (A) part of the conjecture.
+
 ### Confirmed (numbers, links, still open, searched to Dec 2026)
 and-net-attractive-cycle (Ruet 1512.01573 §3.4), and-net min dimension (6 <= d <= 12 stands: Ruet's 12-dim example;
 Tonello et al. n = 6 examples are general maps, not and-nets), bd-reducers-of-fixation, competitive-lv3 (9 cycles in
@@ -56,7 +62,13 @@ dna-edit-distance codes (abrahamyeung.com table of 2026-12-05), eden-fpp (0.30 <
 feliu-helmer, glucose-insulin SDM (Hopf delays recomputed: 74.88 and 254.56), group-testing cutoff (21/8, 43/16),
 hodgkin-huxley fold of cycles (6.260321 in (6.0, 6.5), consistent with the published 6.23 to 6.28), household herd
 immunity (Conjecture 4.12; n = 2, 3 proved), hp-2d benchmarks (-53/-48/-50; parity bounds -55/-56/-58 recomputed),
-klarner (4.00253 <= lambda <= 4.5238, the upper bound from Bui arXiv:2511.00461 v2, which is newer than 4.5252).
+klarner (4.00253 <= lambda <= 4.5238, the upper bound from Bui arXiv:2511.00461 v2, which is newer than 4.5252),
+sairs (Conjecture 15; Earn–McCluskey PNAS 2025 does not cover it), semple-steel (19 <= n_6 <= 902 recomputed),
+sirs-nonmonotone (codimension 3 still the record), smoluchowski self-similar uniqueness, tanglegram (gamma(8) = 9;
+bounds recomputed), transposition-diameter S18 (10 <= TD(18) <= 11; "only TD(18) remains undetermined",
+arXiv:2609.17493v3), unknotting 10-crossing knots (Lee arXiv:2609.09861v2 lists the same ten knots in [2,3] against
+the KnotInfo snapshot of 9 Sep 2026; live KnotInfo not reachable from here), wilhelm-heinrich (Boros–Hofbauer
+Theorem 13).
 
 ### Warnings (not fixed: wording, for the maintainers)
 - `plain_statement` is missing in **18 of 49** problems (e.g. chvatal-sankoff, competitive-lv3, cubic-kolmogorov,
