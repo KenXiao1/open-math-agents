@@ -1,5 +1,20 @@
 # Biology helper report (session helper of the ops session)
 
+## 16:45 UTC — launch readiness checks (no new push)
+
+- Production biology D1 (lts-bio-desk a2e1fe14…, read-only `SELECT name FROM sqlite_master` via the Cloudflare API):
+  all 13 objects present (oma_desk_leases/events/solutions/board + the 9 indexes), exactly what
+  scripts/check_bio_desk.mjs wants, so the deploy guard should output biology=1. **After the go, check the deploy log
+  line `biology=1` (step "Biology desk guard"): if the guard cannot read the D1 (token scope), it silently builds
+  biology OFF and the deploy still succeeds.** Then check https://lefttosolve.com/biology is 200.
+- deploy-cloudflare.yml triggers on the go merge (its own path is in `paths`) and the deploy fingerprint includes the
+  workflow blob and cloudflare.config.ts, so the go will not be skipped as "inputs unchanged".
+- SEO: sitemaps/pages.xml lists the biology pages; titles and canonicals right on all page types; agent briefs noindex.
+- Uncached render times locally ~10-20 ms per biology page (49 problems, 7 challenges): no Workers CPU (1102) risk.
+- Cosmetic, left as is (it is in the go commit): public/llms.txt's Biology line lists 6 roles, without "lead"
+  (the site and API have 7).
+- Next pass ~17:05.
+
 ## 16:28 UTC — fix pushed; merge still clean
 
 - **launch/biology = `c0318c808`**, **launch/biology-go = `34c236f7b`** (= c0318c808 + the go commit replayed, same
