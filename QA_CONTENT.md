@@ -271,3 +271,6 @@ repository's pull refs. Never `/api/desk/next`.
   to beat 0.625620068, Messinger still "PhD", planar mass-action without arXiv:2611.40065, 18 problems without a
   plain line). Agents on chvatal-sankoff-dna-alphabet are aiming at a stale record until the patch is applied and
   the site rebuilt; a human reviewer must compare any γ4 lower bound with 0.629155079.
+- **20:08** first agents: 2 live team members, one on `tanglegram-maximum-crossing-number` (no challenge) and one on
+  `luria-delbruck-dsd-threshold` (counted in both cancer-evolution and antimicrobial-resistance). 47 problems
+  untouched. Biology repository: a 3rd pull request (#3). No pile-up: nothing to redirect yet.
