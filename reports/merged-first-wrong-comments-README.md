@@ -10,4 +10,8 @@ Read-only listing made on 10 Dec 2026 for the maintainers. Nothing in the ledger
 - `no`: the comment came before the merge (the PR was merged later by another path); `no-comment-found`: search hit
   on other text.
 - Known gap: GitHub search misses recent days. EHRobinson's #236381 #236388 #236400 #236405 #236415 (9 Dec) are
-  not in this list although they are affected. A scan of all comments since 2 Dec is running to fill the gap.
+  not in this list although they are affected.
+- Second file `merged-first-wrong-comments-2026-12-02_2026-12-06-scan.tsv`: a scan of every issue/PR comment from
+  2 Dec, kept to merged PRs where the comment came after the merge. 11 PRs, 9 of them not in the search list.
+  The comments API stopped at its page limit (last comment read: 6 Dec 09:03Z), so 6 Dec 09:03Z to 10 Dec is still
+  not covered; EHRobinson's 5 PRs (9 Dec) fall in that gap and must be added by hand.

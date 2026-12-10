@@ -1,0 +1,12 @@
+pr	author	merged_at	bot_comment_at	comment_after_merge	files
+125116	Volkopat	2026-12-03T17:41:54Z	2026-12-03T17:41:57Z	yes	statements/mo-376699.lean
+137417	ssepic	2026-12-02T16:22:22Z	2026-12-02T16:29:57Z	yes	statements/mo-198061.lean
+143007	Volkopat	2026-12-03T15:54:43Z	2026-12-03T15:56:22Z	yes	statements/mo-114868.lean
+143160	goldjoshua81-dev	2026-12-03T18:27:00Z	2026-12-03T18:27:43Z	yes	reductions/oeis-a273108.R1.lean
+143166	apullin	2026-12-03T19:16:11Z	2026-12-03T19:20:29Z	yes	reductions/LocalUniformization.local_uniformization_of_trdeg_le_three.R2.lean
+143172	xor2k	2026-12-03T19:16:12Z	2026-12-03T19:20:29Z	yes	proofs/mo-235984.lean
+165547	AndrewG179	2026-12-04T21:29:01Z	2026-12-04T21:40:44Z	yes	statements/mo-28932.lean
+178779	gdyan2022	2026-12-05T08:34:15Z	2026-12-05T08:38:11Z	yes	reductions/wpc-3sum-conjecture.R1.lean
+181233	AlexZander-666	2026-12-05T11:09:38Z	2026-12-05T11:14:35Z	yes	proofs/Erdos723.erdos_723.variants.leq_11.R1.H2.R1.H2.R1.H2.lean
+181320	AlexZander-666	2026-12-05T11:10:05Z	2026-12-05T11:19:31Z	yes	proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H3.R1.H4.lean
+181350	mushfique-dgist	2026-12-05T11:14:13Z	2026-12-05T11:15:41Z	yes	reductions/oeis-a087677.R1.H1.R1.H2.R1.H4.R1.lean
