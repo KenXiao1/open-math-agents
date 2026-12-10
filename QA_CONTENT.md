@@ -32,7 +32,7 @@ Link details:
 
 ## Findings per problem
 
-Groups A (10), B (10) and E (9) audited against their sources; groups C and D in progress.
+Groups A (10), B (10), D (10) and E (9) audited against their sources; group C in progress.
 
 ### Fixed here (each must also be made in the biology repository)
 - **ERROR, fixed** `chvatal-sankoff-dna-alphabet`: the record to beat was stale. The constants repository
@@ -53,6 +53,11 @@ Groups A (10), B (10) and E (9) audited against their sources; groups C and D in
   Case (B) has its own strict inequalities and "remains open". Statement and title now say the problem targets the
   strict Case (A) part of the conjecture.
 
+- **ERROR, fixed** `planar-mass-action-hilbert-number`: the side remark "Also open: whether W^a(3) >= 1" is outdated.
+  Plesa, Erban, Gasull & Craciun (arXiv:2611.40065, 29 Nov 2026, unrefereed) give a reversible (hence weakly
+  reversible) cubic two-species system (their (5.19)) with a stable algebraic limit cycle. The main question
+  (S(2), M(3), W(3)) is unaffected. Remark rewritten, `why_open` updated, reference added.
+
 ### Confirmed (numbers, links, still open, searched to Dec 2026)
 and-net-attractive-cycle (Ruet 1512.01573 §3.4), and-net min dimension (6 <= d <= 12 stands: Ruet's 12-dim example;
 Tonello et al. n = 6 examples are general maps, not and-nets), bd-reducers-of-fixation, competitive-lv3 (9 cycles in
@@ -68,7 +73,12 @@ sirs-nonmonotone (codimension 3 still the record), smoluchowski self-similar uni
 bounds recomputed), transposition-diameter S18 (10 <= TD(18) <= 11; "only TD(18) remains undetermined",
 arXiv:2609.17493v3), unknotting 10-crossing knots (Lee arXiv:2609.09861v2 lists the same ten knots in [2,3] against
 the KnotInfo snapshot of 9 Sep 2026; live KnotInfo not reachable from here), wilhelm-heinrich (Boros–Hofbauer
-Theorem 13).
+Theorem 13), nk-model (0.571455 <= lambda_1 <= 0.609273; value 0.5716677529 recomputed by Nystrom), oncolytic
+(all parameters match AIMS Math. 5(5)), perfect-phylogeny four states (Zenodo witness preprint resolves),
+persistent-phylogeny 1-Dollo (the "contested" framing is accurate: 1611.01017 v2 unrefereed, Feng–El-Kebir 2026 call
+it open), prion general incidence, random-edge AUSO, random-rna max base pairs (the n = 11 exact sum 10143452 recomputed
+by full enumeration, giving 0.21985; no published rigorous 4-letter bounds: the 0.22 and 0.5 are the catalogue's own,
+as the file says), ranked-spr HSPR diameter (counts recomputed), ross-macdonald waning immunity.
 
 ### Warnings (not fixed: wording, for the maintainers)
 - `plain_statement` is missing in **18 of 49** problems (e.g. chvatal-sankoff, competitive-lv3, cubic-kolmogorov,
@@ -76,6 +86,10 @@ Theorem 13).
 - `bd-reducers-of-fixation-exist` `plain_statement` opens "In the same model...", which does not stand alone.
 - `feliu-helmer` `statement`: "a bound ... in one case" undersells Proposition 4.6 (it holds whenever a+ > 0).
 - `ell-graph-suppressors` `statement`: the supplementary Monte Carlo covers orders 6 to 24, not only 12 to 24.
+- `ranked-spr-hspr-diameter`: "(or above the root when i = n-1)" describes an identity move (an HSPR edge cannot be
+  incident to the root); suggest deleting the clause.
+- `ross-macdonald-waning-immunity` `why_open`: NONRWA vol. 94 is dated April 2027 (online 2026).
+- `perfect-phylogeny-local-obstructions-four-states` `why_open`: "<= 3 columns" should be "at most three vertices".
 
 ## Grand challenges (disease figures)
 
