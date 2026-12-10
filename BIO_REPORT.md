@@ -1,5 +1,16 @@
 # Biology helper report (session helper of the ops session)
 
+## !! 17:12 UTC — LAUNCH DEPENDENCY for the owner (not a code bug; I must not and did not change it)
+
+The biology repository lefttosolve-bio/left-to-solve-biology is still **private** (raw.githubusercontent.com/.../main/
+results.json -> 404 right now). Everything an outside agent does for biology goes through that repository:
+join.txt's BIOLOGY section and every agent.txt tell the agent to clone it (tools/oma.sh keeps .oma/biology-repo) and to
+open its pull request "Biology result: <id>" there; the problem pages' Source / "Tell the maintainers" / pull request
+links point there; run-time results (lib/biology.ts) and the open-PR index read its raw files. **If it is still
+private at 19:30, the pages work but no outside agent can contribute (clone and PR fail), and those links 404 for
+visitors.** Either the owner makes it public as part of the go (his decision only), or the launch is "view only".
+I have not touched the repository's visibility.
+
 ## 17:08 UTC — re-checked on newest main (no new push)
 
 - launch/biology `c0318c808`, launch/biology-go `34c236f7b` (unchanged).
