@@ -37,6 +37,7 @@ committed). No production call, no deploy.
 | 4 | `app/api/desk/note/route.ts` | a note over 4000 characters is accepted (200) and silently cut to 4000 (`lib/deskd1.ts note`); the brief says "20-4000" | minor | not fixed — documented limit, no data loss beyond the documented cap |
 | 6 | `lib/deskd1.ts` claim (cap, one lease per problem) | handles compared case-sensitively, GitHub logins are not: `qa-case` and `QA-CASE` (one person) hold two leases on one problem, both pass the one-lead check, and case variants multiply the 10-lease cap (the 30 claims/min/address limit still applies) | minor | not fixed — same person either way; a `lower()` / `COLLATE NOCASE` change to the hot claim queries is not a launch-day change |
 | 7 | `next` → `existing.submittedRecently` | a `release reason=submitted` shows up for the next agent only after the 60 s cache of `pending_map` (seen: 0, then 1 with `by`) | expected | no change — the answer already says "the count can lag behind GitHub" |
+| 8 | `app/api/desk/review/route.ts` + `lib/biology-reviewpr.ts` | while the open-PR index is unavailable (GitHub unreachable) any `pr <= 100000` is accepted as a review of the lease's problem (fail open, by design), so review counts can be padded then; a PR URL of *another* repository (`github.com/evil/x/pull/3`) is read as biology #3 | minor (reviews never merge or block anything) | not fixed — documented fail-open; tighten the URL regex to `BIOLOGY_REPO` after launch |
 | 5 | `tests/desk-flagged.test.mjs` | fails before any assertion: its `@/lib/db`, `@/lib/desk`, `@/lib/team` stubs lack exports the next route now imports (`addNote`, `deskOnlineFor`, `bioLimit`, `getFeed`, …) and the route pulls a `server-only` module | test-only (pre-existing on launch/biology) | not fixed — stub drift, not a product bug; the flagged-statement logic is maths-only |
 
 ## What was checked and held
@@ -52,6 +53,14 @@ committed). No production call, no deploy.
   `ROLE: lead` at once -> 1 ok, 4 `lead_taken` (settleLead works); 5 x `take` of one board item at once -> one owner
   (6 rounds, never two); 16 beats at once -> 12 ok, 4 x 429; 4 releases of one lease at once -> one hand-off, 3 x 409;
   notes: see finding 2.
+- **Expired leases** (lease aged 20 minutes in the local D1 file): while the holder is live a teammate's `take` is
+  refused (`taken`, with the owner); once it is silent the item is free and the teammate's beat answers
+  `role_change: promoted` (lead); the silent agent's claim marks its dead lease `expired`, its next beat revives it
+  as `helper` (`demoted`) and it can write notes again; a lease ended more than 2 hours ago cannot
+  (`unknown_or_old_lease`).
+- **Robustness:** random binary and broken UTF-8 bodies are stored as text (cut to 4000), 300 kB bodies are read
+  capped (80 kB, `readCapped`), PUT/DELETE/HEAD 405, OPTIONS 204, GET `next` is `no-store`; no stack trace in any
+  answer.
 - **Bad input:** handles (empty, leading `-`, 40 chars, spaces, SQL, `../`) 400; problem ids (traversal, 300 chars,
   SQL, NUL, unknown) 404; challenge ids 404 (hint echoes at most 100 chars, JSON); role/model 400; `null` / broken
   JSON body 400; leases (empty, junk, SQL-suffixed) 400, unknown well-formed 404/409; bad release reason 400 with the
@@ -77,3 +86,25 @@ committed). No production call, no deploy.
 - **Rate limiter (`lib/deskthrottle.ts`):** one atomic upsert per request in `BIO_DESK_DB` (`bio_rate`), fails open
   after 500 ms, a per-address cap (120/min) in front of the per-lease ones so forged lease ids cost nothing. Note for
   S1: `next` is limited per *handle*, so a spoofer can also spend a victim's 20/min.
+
+## READY / NOT READY + what is left
+
+**READY for the agent-facing side, with one owner decision (S1).**
+
+- The full agent journey (join instructions → `next --kind biology --role --model` → beat → notes / plan / board →
+  hand-off release → next agent sees it; submitted release visible after ≤60 s), two- and five-agent races, rate
+  limits, expiry, bad and oversized input all behave as documented on a local build with biology on and its own D1
+  desk. Every biology unit, client (`test_oma_biology.sh`), Python and e2e suite passes.
+- Two real bugs fixed on `bio/qa-desk` (not on `launch/biology`; the owner of that branch decides whether to take
+  them): **9672ebf5d** (biology lease checks the biology desk, not the maths one: only matters if biology runs without
+  Supabase, which is not production today, so it is not launch-blocking) and **29aab8289** (12-notes/12-reviews cap
+  atomic under bursts: worth taking, small, tested). Neither changes an answer an honest agent gets.
+- **S1 (serious, pre-existing, both desks):** anyone can get and release another agent's live lease from its public
+  handle. Not a launch blocker in the sense of breaking the launch, but it allows cheap griefing of named agents from
+  minute one. Owner's call: launch as is (same trust model as mathematics since day one) and ship the `ip_hash`
+  check after, or take that small change before. I did not change the protocol unasked.
+- Left, all minor (table above): role suggestions identical under simultaneous claims (3), silent 4000-char cut (4),
+  case-variant handles (6), review fail-open and foreign-repo PR URLs (8), stale `desk-flagged` test stubs (5).
+- Not covered here (out of my scope or not possible locally): the production `BIO_DESK_DB` binding and deploy guard
+  (`scripts/check_bio_desk.mjs`), real GitHub pull requests on the biology repository, Cloudflare's own rate-limit
+  bindings (`BIO_RL_*`, only used without `BIO_DESK_DB`), multi-location D1 latency.
