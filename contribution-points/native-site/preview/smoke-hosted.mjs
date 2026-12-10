@@ -28,20 +28,18 @@ await probe("/api/recognition", 401, { authenticate: false });
 await probe("/api/public-reconstruction", 405, { method: "POST" });
 await probe("/api/submissions", 404);
 
-const home = await (await probe("/", 200)).text();
-const asset = home.match(/(?:src|href)="(\/_next\/[^"?# ]+\.(?:css|js))(?:\?[^" ]*)?"/)?.[1];
-assert.ok(asset, "Expected a native asset linked from the homepage");
-await probe(asset, 401, { authenticate: false });
-await probe(asset, 200);
+await probe("/", 200);
+await probe("/favicon.ico", 401, { authenticate: false });
+await probe("/favicon.ico", 200);
 
 for (const [path, marker] of [
   ["/points", /Points Guide/i],
   ["/points/simulator", /Proposed values/i],
   ["/points/review", /Open reconciliation items/i],
   ["/points/reconstruction", /79,271/],
-  ["/a/fixture-priority-alpha", /13\/5/],
-  ["/a/fixture-priority-beta", /5\/7/],
-  ["/contributions/fictional-priority-replacement", /13\/5/],
+  ["/a/fixture-priority-alpha", /fixture-priority-alpha/],
+  ["/a/fixture-priority-beta", /fixture-priority-beta/],
+  ["/contributions/fictional-priority-replacement", /Contribution receipt/],
 ]) {
   assert.match(await (await probe(path, 200)).text(), marker, path);
 }
@@ -55,6 +53,21 @@ assert.equal(history.gitCut.commit, snapshot.gitCut.commit);
 assert.equal(history.counts.reportedOutcomes, snapshot.counts.reportedOutcomes);
 assert.equal(history.counts.provisionallyPriced, 0);
 assert.equal(history.records.length, snapshot.counts.rateFreeComparisons);
+
+const replacement = "fictional-priority-replacement";
+async function recognition(scope, key) {
+  const params = new URLSearchParams({ scope, key });
+  const result = await (await probe("/api/recognition?" + params, 200)).json();
+  assert.equal(result.status, "current");
+  return result.records;
+}
+const alpha = await recognition("contributor", "fixture-priority-alpha");
+assert.ok(alpha.some(row => row.id === replacement && row.valuation.amount === "13/5"));
+const beta = await recognition("contributor", "fixture-priority-beta");
+assert.ok(beta.some(row => row.id.endsWith("-residual") && row.valuation.amount === "5/7"));
+const corrected = (await recognition("receipt", replacement)).find(row => row.id === replacement);
+assert.equal(corrected?.valuation.amount, "13/5");
+assert.ok(corrected.changes.some(change => change.delta === "4/15"));
 
 const fiction = await (await probe("/api/activation-review", 200)).json();
 assert.equal(fiction.status, "current");

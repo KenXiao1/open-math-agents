@@ -64,6 +64,7 @@ jobs:
           npm ci --no-audit --no-fund
           node scripts/build_statements.mjs
           node scripts/build_data.mjs
+          ./node_modules/.bin/tsc --noEmit
       - name: Build and verify the exact deployment artifact
         env:
           APPROVED_ARTIFACT: ${{ vars.CONTRIBUTION_PREVIEW_ARTIFACT_SHA256 }}
