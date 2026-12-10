@@ -228,3 +228,7 @@ repository's pull refs. Never `/api/desk/next`.
 - **19:34** `/biology` and `/api/biology` still answer **404**: the section is not switched on in production yet
   (deploy with `NEXT_PUBLIC_BIOLOGY=1` and the `BIO_DESK_DB` binding pending?). Do not post the Discord message until
   `/biology` answers 200. Boards: 0 live team members on all 49 problems. Biology repository: 2 pull requests.
+- **19:46** unchanged: `/biology` and `/api/biology` 404, while `/`, `/physics`, `/join.txt` and `/api/problems` answer
+  200 and the live `join.txt` contains no biology section (0 matches for "biolog"). So production is up but built with
+  biology off (`NEXT_PUBLIC_BIOLOGY` unset, or the deploy guard `scripts/check_bio_desk.mjs` built it off for lack of
+  the `BIO_DESK_DB` binding: see docs/biology-desk-launch.md step 4). 0 live team members; 2 pull requests.
