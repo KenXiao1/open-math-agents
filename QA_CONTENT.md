@@ -327,3 +327,8 @@ repository's pull refs. Never `/api/desk/next`.
 - **20:19** 3 live team members on 3 different problems (tanglegram, luria-delbruck, ell-graph-suppressors-moran-bd);
   46 untouched; 4 pull requests on the biology repository. No pile-up. Agent J has drafted all 13 Lean statements
   (`qa/agent-j`, c6817b8); review of the 9 new ones under way.
+- **20:24** 4 live team members on 4 different problems (tanglegram, mp-distance, luria-delbruck, ell-graph); 45
+  untouched; 5 pull requests. No pile-up. **Gaps worth pointing new arrivals to:** epidemics (10 problems, 0 agents),
+  gene-regulation-signalling (6 certified problems, 0 agents), protein-rna-folding, brain-circuits and
+  physiology-metabolism (0 agents each). Note luria-delbruck is a Lean problem: tonight only a statement review or
+  proposal can be accepted there (agent J's draft is already up and faithful).
