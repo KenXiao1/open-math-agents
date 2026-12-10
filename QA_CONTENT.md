@@ -238,6 +238,29 @@ biology repository, never open-math-agents) is stated clearly. `tests/join-text.
 - Note: the biology repository's problem file for the hexagonal firefighter still says "PhD thesis" (fix 5 of this
   audit is not upstream yet).
 
+### Second batch (9 drafts, `qa/agent-j` c6817b8), reviewed 20:20-20:35 UTC
+
+- **CRITICAL, affects 5 drafts: the "solution" convention makes the ODE/DDE statements false.** STATEMENTS_REVIEW.md
+  defines a solution by `∀ t ≥ 0, HasDerivWithinAt x (F (x t)) (Set.Ici t) t`: a right derivative at each point, which
+  does **not** imply continuity. Counterexample: x sits at the equilibrium on [0,1) and jumps at t = 1 to any point,
+  then follows a true trajectory. It satisfies the definition (right derivative 0 at every t < 1, and F at every t >= 1),
+  starts at the equilibrium and is far from it at t = 1, so every stability clause fails; repeated jumps break
+  attractivity and any decay bound. Affected (grep `Ici t`): `glucose-insulin-sdm-global-stability` (DDE),
+  `nimfa-sis-decay-complete-graph-bound` (there the solution is a *hypothesis*, so the bound becomes unprovable),
+  `oncolytic-virotherapy-abernathy-conjecture`, `prion-general-incidence-global-stability`,
+  `ross-macdonald-waning-immunity-global-stability`. **Fix:** take the derivative within `Set.Ici 0` (two-sided for
+  t > 0, hence continuous and C¹), e.g. `∀ t, 0 ≤ t → HasDerivWithinAt x (F (x t)) (Set.Ici 0) t`; for the DDE also
+  require the history on [-τ, 0] to be continuous. Correct the convention in STATEMENTS_REVIEW.md. No Lean statement
+  with the current convention should be accepted.
+- `prion-general-incidence-global-stability`: apart from the convention, faithful (system (13) of Gabriel
+  arXiv:1406.1807; equilibrium re-derived; hypotheses `1 < R0 ∧ (p < 1 ∨ δ < μ)` are exactly the open region).
+- `ross-macdonald-waning-immunity-global-stability`: apart from the convention, faithful (R0 recomputed from the
+  next-generation matrix); its domain (open positive orthant) is **stronger** than the problem's "interior of the
+  feasible region" (solutions with N_v(0) > Λ_v/μ_v never enter it). Keep it but say so, or restrict initial data.
+- `smoluchowski-self-similar-uniqueness`: **FAITHFUL** to the problem's concrete first target (weak profile equation
+  re-derived; mass fixes the scaling since λ < 1; integrability weights adequate). Restricted to densities in a moment
+  class, which known profiles satisfy: record it in the note.
+
 ## Catalogue shape (relevant to how agents spread)
 
 - 49 problems: 36 `certified` (a run.py computation), 13 `lean`. **No Lean statement exists yet in this copy**
