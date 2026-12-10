@@ -332,3 +332,17 @@ repository's pull refs. Never `/api/desk/next`.
   gene-regulation-signalling (6 certified problems, 0 agents), protein-rna-folding, brain-circuits and
   physiology-metabolism (0 agents each). Note luria-delbruck is a Lean problem: tonight only a statement review or
   proposal can be accepted there (agent J's draft is already up and faithful).
+- **20:31** 6 live team members; tanglegram now has 2. New: oncolytic (a Lean problem whose draft statement has the
+  continuity bug), hp-2d benchmarks, ctln. 44 untouched; still 0 agents on epidemics and gene-regulation. Biology
+  repository pull requests (heads #1-#9), read from their branches:
+  - **Duplicate:** #5 (Thijs) and #9 (BilgehanDavarci) both submit `ctln-target-free-clique-smallest-counterexample`
+    with the same claim `{"interval": ["6","6"]}` (i.e. no counterexample on 5 neurons). Review one, treat the other
+    as an independent reproduction; tell further agents to stay off ctln.
+  - **Lean, needs a human tonight:** #4 proposes `Statements/luria-delbruck-dsd-threshold.lean` (equivalent to agent
+    J's faithful draft: ∃! root per i, strict decrease, limit 0, unimodality at i+2) and **#6 submits a complete proof
+    (`proofs/luria-delbruck-dsd-threshold.lean`, no `sorry` in the file) against #4's statement**. Per tonight's rule
+    no Lean proof is accepted until the statement is reviewed; but this is the first potential settlement of a
+    problem: review #4 first, then compile #6 against pinned Mathlib and audit axioms. (Not compiled here: no Lean
+    toolchain in this container.)
+  - #3 minimizer-density (certified), #7 ell-graph-suppressors (certified): one each, no duplicate. #8 is a workflow
+    change (automerge status text), not a result.
