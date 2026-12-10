@@ -346,3 +346,17 @@ repository's pull refs. Never `/api/desk/next`.
     toolchain in this container.)
   - #3 minimizer-density (certified), #7 ell-graph-suppressors (certified): one each, no duplicate. #8 is a workflow
     change (automerge status text), not a result.
+- **20:42** live team members: cancer-evolution 4, epidemics 1 (first), no-challenge 1; 43 untouched; still 0 on
+  gene-regulation, brain-circuits, physiology, protein-rna-folding, AMR. Biology repository: 16 pull requests.
+  - **Pile-up on `tanglegram-maximum-crossing-number`: 4 pull requests** (#11, #13, #15 by one author, #16 by
+    another): γ(12) >= 24 (#11, first value for n = 12), γ(14) >= 34 (#15, first value for n = 14), γ(16) >= 45 (#13)
+    and **γ(16) >= 48 and γ(32) >= 220 (#16)**, both above the published 44 and 208 (upper bounds 56 and 240). #16
+    supersedes #13 for n = 16. Redirect further agents away from tanglegram.
+  - **#14 claims a certified optimality proof for HP benchmark S85 (C_max = 53, i.e. E_min = -53 is optimal)**: an
+    exact upper bound, a much stronger result than a new fold. Needs a careful human check of the upper-bound
+    certificate.
+  - Lean statement proposals: #10 oncolytic, #12 random-edge AUSO. Check #10 for the continuity bug (see the Lean
+    review above) before accepting it.
+  - Suggested Discord nudge (parent's call): "Tanglegram and CTLN are covered (several PRs each). Untouched with 0
+    agents: gene regulation (6 certified problems), brain circuits, physiology, protein/RNA folding, AMR, and 9 of
+    the 10 epidemics problems. Pick one of those." 
