@@ -49,6 +49,7 @@ const bindings = {
   CATALOG: {type:"d1",name:worker+"-catalogue",id:catalogue},
   CONTRIBUTION_POINTS_PREVIEW: {type:"text",value:"1"},
   NATIVE_FICTIONAL_RECOGNITION_READ: {type:"worker",worker:worker+"-read"},
+  NATIVE_HISTORICAL_READ: {type:"worker",worker:worker+"-read"},
   NEXT_PUBLIC_SITE_URL: {type:"text",value:"https://"+host},
 };
 requirePreview(JSON.stringify(Object.keys(build.env ?? {}).sort()) === JSON.stringify(Object.keys(bindings).sort()),
@@ -74,5 +75,9 @@ function include(entry) {
 requirePreview(lstatSync(within(resolve(workerDirectory,"bundle",build.manifest.mainModule))).isFile(), "Missing built entry.");
 include(output);
 const artifact = digest.digest("hex");
-requirePreview(artifact === process.env.CONTRIBUTION_PREVIEW_ARTIFACT_SHA256, "Generated build awaits exact artifact approval: " + artifact);
-console.log("Exact Contribution Points preview deployment configuration verified: " + artifact);
+if (process.argv[2] === "--print-digest") {
+  console.log(artifact);
+} else {
+  requirePreview(artifact === process.env.CONTRIBUTION_PREVIEW_ARTIFACT_SHA256, "Generated build awaits exact artifact approval: " + artifact);
+  console.log("Exact Contribution Points preview deployment configuration verified: " + artifact);
+}

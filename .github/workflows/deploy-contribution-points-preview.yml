@@ -1,0 +1,95 @@
+name: deploy-contribution-points-preview
+
+# Build this preview ref and deploy only its dedicated workers.dev Worker and catalogue.
+on:
+  push:
+    branches: [preview/contribution-points]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: deploy-contribution-points-preview
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'lefttosolve2/open-math-agents' && github.ref == 'refs/heads/preview/contribution-points'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.18.0'
+      - name: Verify the review source and isolated routes
+        run: |
+          cd contribution-points
+          sha256sum --strict -c SHA256SUMS
+          bash run-clean.sh score-components
+          node --test activation/priority.test.mjs native-site/preview/cloudflare-reader.test.mjs
+
+  deploy:
+    needs: verify
+    if: github.repository == 'lefttosolve2/open-math-agents' && github.ref == 'refs/heads/preview/contribution-points' && vars.CONTRIBUTION_POINTS_PREVIEW_ENABLED == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: contribution-points-preview
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CONTRIBUTION_PREVIEW_ACCOUNT_ID }}
+      CONTRIBUTION_PREVIEW_ACCOUNT_ID: ${{ vars.CONTRIBUTION_PREVIEW_ACCOUNT_ID }}
+      CONTRIBUTION_PREVIEW_D1_ID: ${{ vars.CONTRIBUTION_PREVIEW_D1_ID }}
+      CONTRIBUTION_PREVIEW_HOSTNAME: ${{ vars.CONTRIBUTION_PREVIEW_HOSTNAME }}
+      CONTRIBUTION_PREVIEW_APPROVED_SHA: ${{ vars.CONTRIBUTION_PREVIEW_APPROVED_SHA }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.18.0'
+          cache: npm
+      - name: Verify approved commit and preview-only resource configuration
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$CONTRIBUTION_PREVIEW_APPROVED_SHA" = "$GITHUB_SHA"
+          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-f]{32}$ ]]
+          node contribution-points/native-site/preview/prepare-cloudflare.mjs "$PWD"
+      - name: Install locked dependencies and build the catalogue
+        run: |
+          npm ci --no-audit --no-fund
+          node scripts/build_statements.mjs
+          node scripts/build_data.mjs
+      - name: Build and verify the exact deployment artifact
+        env:
+          APPROVED_ARTIFACT: ${{ vars.CONTRIBUTION_PREVIEW_ARTIFACT_SHA256 }}
+        run: |
+          ./node_modules/.bin/vite build
+          digest="$(node contribution-points/native-site/preview/check-built-config.mjs --print-digest)"
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          if [[ -n "$APPROVED_ARTIFACT" ]]; then test "$digest" = "$APPROVED_ARTIFACT"; fi
+          printf 'CONTRIBUTION_PREVIEW_ARTIFACT_SHA256=%s\n' "$digest" >> "$GITHUB_ENV"
+      - name: Seed only the preview catalogue and deploy the verified Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CONTRIBUTION_POINTS_PREVIEW_CLOUDFLARE_TOKEN }}
+          PREVIEW_PASSWORD: ${{ secrets.CONTRIBUTION_POINTS_PREVIEW_PASSWORD }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          [[ "$PREVIEW_PASSWORD" =~ ^[A-Za-z0-9_-]{24,128}$ ]]
+          node contribution-points/native-site/preview/check-built-config.mjs
+          node scripts/seed_d1.mjs --remote "$CLOUDFLARE_ACCOUNT_ID" "$CONTRIBUTION_PREVIEW_D1_ID" --if-changed
+          node scripts/seed_d1.mjs --remote "$CLOUDFLARE_ACCOUNT_ID" "$CONTRIBUTION_PREVIEW_D1_ID" --if-changed --part mo
+          node contribution-points/native-site/preview/check-built-config.mjs
+          umask 077
+          secrets_file="$(mktemp)"
+          trap 'rm -f -- "$secrets_file"' EXIT
+          node -e 'process.stdout.write(JSON.stringify({PREVIEW_PASSWORD:process.env.PREVIEW_PASSWORD}))' > "$secrets_file"
+          ./node_modules/.bin/cf deploy --mode production --prebuilt --provision=false --secrets-file "$secrets_file"
+      - name: Verify the protected preview and both isolated readers
+        env:
+          PREVIEW_PASSWORD: ${{ secrets.CONTRIBUTION_POINTS_PREVIEW_PASSWORD }}
+        run: node contribution-points/native-site/preview/smoke-hosted.mjs

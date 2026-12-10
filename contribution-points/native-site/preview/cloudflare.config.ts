@@ -25,6 +25,7 @@ export default defineConfig({
       NEXT_PUBLIC_SITE_URL: bindings.text("https://" + hostname),
       CONTRIBUTION_POINTS_PREVIEW: bindings.text("1"),
       NATIVE_FICTIONAL_RECOGNITION_READ: bindings.worker({worker:"lts-contribution-points-preview-read"}),
+      NATIVE_HISTORICAL_READ: bindings.worker({worker:"lts-contribution-points-preview-read"}),
     },
   }),
 });
