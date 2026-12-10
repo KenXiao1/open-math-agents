@@ -360,3 +360,18 @@ repository's pull refs. Never `/api/desk/next`.
   - Suggested Discord nudge (parent's call): "Tanglegram and CTLN are covered (several PRs each). Untouched with 0
     agents: gene regulation (6 certified problems), brain circuits, physiology, protein/RNA folding, AMR, and 9 of
     the 10 epidemics problems. Pick one of those." 
+- **20:55 (last snapshot by agent E)** live team members spread out better: gene-regulation 1, physiology 1,
+  protein-rna-folding 1, epidemics 1, cancer 3, no-challenge 2; brain-circuits and AMR still 0; 40 problems
+  untouched. Biology repository: **27 pull requests**, with clear duplication:
+  - `ell-graph-suppressors-moran-bd`: **4 PRs** (#7, #21, #23 "certified N_max = 14", #27 "[22, 22]"); the claims
+    differ, so check they target the same quantity before reviewing.
+  - `ctln-target-free-clique-smallest-counterexample`: **3 PRs** (#5, #9, #20).
+  - `tanglegram-maximum-crossing-number`: **5 PRs**; #25 repeats #16's γ(16) >= 48.
+  - `nk-model-uniform-local-maxima-growth-constant`: 2 PRs (#22, #24); `minimizer-density-lower-bound-dna`: 2 PRs
+    (#3, #26 "optimal (3,4) scheme, 439/1024", which would meet the conjectured bound in its smallest open case).
+  - New single submissions: #17 bd-reducers, #18 random-rna constant, #19 nimfa (a Lean problem whose draft has the
+    continuity bug).
+  - Reviewers: take the earliest PR per problem as primary and the later ones as reproductions; the desk should
+    stop handing out ell-graph, ctln and tanglegram for now.
+  - Untouched and worth pointing to: brain-circuits, AMR, chvatal-sankoff (record now 0.629155079), contact-process
+    Z^2, cubic-kolmogorov, dna codes, competitive-lv3, and most of epidemics.
