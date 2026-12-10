@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {readFictionalPolicy} from '../lib/native-recognition/rc2-policy-preview.mjs';
-import {CATEGORY_CONTRACTS} from '../lib/native-recognition/rc2-policy/category-contracts.mjs';
+import {CATEGORY_CONTRACTS} from '../contribution-points/scoring-completion-rc/scoring/category-contracts.mjs';
 
 const read = file => JSON.parse(readFileSync(new URL('../lib/native-recognition/' + file, import.meta.url), 'utf-8'));
 
