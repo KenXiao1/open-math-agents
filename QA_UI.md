@@ -3,8 +3,8 @@
 > **LIVE STATUS (production, deployed 19:49 UTC).** No SERIOUS bug found. 19:51 check: 38 loads (home, /biology,
 > /biology/verify, /biology/challenges, 7 challenges, 8 problem pages; desktop + phone), all 200, no console errors,
 > no 4xx/5xx, no horizontal scroll, median 1.5 s, slowest 2.3 s, `/api/biology` lists 49. Only bug live: **"S₁8"** on
-> `/biology/p/transposition-diameter-s18` (h1, title, list row, badge): cosmetic, fix ready = c509bfb40 on bio/qa-ui
-> (not taken by launch/biology-go).
+> `/biology/p/transposition-diameter-s18` (h1, title, list row, badge): cosmetic. **Fix to land: b24f090fd + test d4eba4aa9 on bio/qa-ui, based on main 0b2abc7d1** (bio/qa-ui was
+> rebuilt on current main at 20:10; the old id of the same fix was c509bfb40).
 
 Base: `launch/biology` at 4c94304bc. Build: `vite build` (vinext, as production) with `NEXT_PUBLIC_BIOLOGY=1
 NEXT_PUBLIC_PHYSICS=1`, served by `vite preview` (local Miniflare: local D1 seeded with `scripts/seed_d1.mjs --local`,
