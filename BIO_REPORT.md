@@ -49,7 +49,7 @@ D's QA_REPO.md says CLEAN for history secrets and for fork-PR workflow safety (p
   and low-risk if the owner prefers to cherry-pick them onto launch/biology after the launch.
 - Re-offered by B: c509bfb40 (= the texplain change I refused, rebased) — still refused, same reason.
 - **Freeze: no push to launch/biology or launch/biology-go after 18:54.** Final SHAs: launch/biology `0bc3d39bb`,
-  launch/biology-go `4b25c4a2b`, merge-clean vs main f67966120 (main now dbb86061, last code change on main 16:57).
+  launch/biology-go `4b25c4a2b`, merge-clean vs main 518816586 (checked 18:57; main has had no code/config/workflow change since 16:57).
 
 ### What I changed today (all on launch/biology, verified on a merge with main, built as production)
 - `c0318c808` flag checked before reading the biology repo in /api/biology and agent.txt; collab e2e counts 7 roles.
