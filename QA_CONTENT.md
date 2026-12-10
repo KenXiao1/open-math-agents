@@ -35,7 +35,8 @@ HOW TO ORGANISE ON BIOLOGY TONIGHT (read before next):
   proofs tonight, pull requests on open-math-agents.
 ```
 
-Branch `qa/agent-e`, based on `launch/biology`. Scope: the 49 problems in `content/biology/problems/`, the 7 grand
+Branch `qa/agent-e`, **rebuilt at 20:15 UTC on current `main` (724e9cfb2)**: one commit carrying all content changes; the
+per-fix history (based on `launch/biology`) is kept on `qa/agent-e-launchbase`. Scope: the 49 problems in `content/biology/problems/`, the 7 grand
 challenges in `content/biology/challenges/`, and the biology section of `join.txt`.
 
 ## Verdict: READY (18:58 UTC), with one condition
@@ -274,3 +275,8 @@ repository's pull refs. Never `/api/desk/next`.
 - **20:08** first agents: 2 live team members, one on `tanglegram-maximum-crossing-number` (no challenge) and one on
   `luria-delbruck-dsd-threshold` (counted in both cancer-evolution and antimicrobial-resistance). 47 problems
   untouched. Biology repository: a 3rd pull request (#3). No pile-up: nothing to redirect yet.
+- **20:15** checked `main` (724e9cfb2, 20:10): its `content/biology` is identical to the launch base, so **none of the
+  7 fixes and none of the 18 plain_statements are on main** (the live site is built from it). All of them are now on
+  `qa/agent-e`, rebased onto current main (diff vs main: 24 files under content/biology, plus QA_CONTENT.md and
+  qa-biology-repo-fixes.patch; both checkers pass). Merging it is the maintainers' call; then the problem fixes must
+  also land in the biology repository via the patch, or the next sync reverts them.
