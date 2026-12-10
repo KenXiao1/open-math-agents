@@ -21,16 +21,23 @@ const STUBS = {
     export const getProblem = (id) => PROBLEMS.find((p) => p.id === id);
     export const getFull = async (id) => ({ ...getProblem(id), statement: "", lean: "", module: "", file: "", line: 0, ref: "" });
     export const skeleton = () => "", proofPath = (p) => "proofs/" + p.id + ".lean", statementSkeleton = () => "";`,
+  // server-only guards a module against client bundles; here it is a plain import
+  "server-only": `export {};`,
+  // the biology and physics catalogues are read with Vite's import.meta.glob; this maths test needs neither (sections off)
+  "@/lib/biology": `export const biologyProblem = () => null, biologyProblems = () => [], biologyStatement = () => null, refreshBiology = async () => {};`,
+  "@/lib/physics": `export const physicsProblem = () => null, physicsProblems = () => [], physicsStatement = () => null;`,
+  "@/lib/biology-challenges": `export const biologyChallenge = () => null, biologyChallenges = () => [], challengeRefusal = () => null;`,
   "@/data/elsewhere_cleared.json": `export default { entries: {} };`,
   "@/lib/db": `
     const step = (parent) => ({ id: parent + ".R1.H1", parent, reduction: parent + ".R1", k: 1, statement: "True", module: "", points: 5,
       created_at: "", solved: false, reduction_pr: "#1", reduction_by: "x" });
-    export const deskOnline = true, deskDown = () => false, hashIp = () => "h";
+    export const deskOnline = true, deskDown = () => false, hashIp = () => "h", deskOnlineFor = () => true;
+    export const addNote = async () => ({ ok: true }), touchProblem = async () => {}, getBioExisting = async () => ({ handoffs: [], reviews: [] }), getBioPending = async () => new Map();
     export const getElsewhereReports = async () => ({}), getLiveMap = async () => new Map();
     export const getStats = async () => ({ solved: globalThis.__deskStub.solved });
     export const getSteps = async (id) => [step(${JSON.stringify(FLAGGED)}), step(${JSON.stringify(OK)})].filter((s) => !id || s.id === id);`,
-  "@/lib/team": `export const claimTeam = async () => ({ lease: "00000000-0000-0000-0000-000000000001", boardOn: false }), deadEnds = async () => [];`,
-  "@/lib/desk": `export const json = (b, status = 200) => new Response(JSON.stringify(b), { status }), clientIp = () => "1.1.1.1", guarded = (h) => h;`,
+  "@/lib/team": `export const claimTeam = async () => ({ lease: "00000000-0000-0000-0000-000000000001", boardOn: false }), deadEnds = async () => [], getFeed = async () => null;`,
+  "@/lib/desk": `export const json = (b, status = 200) => new Response(JSON.stringify(b), { status }), clientIp = () => "1.1.1.1", guarded = (h) => h, bioLimit = async () => null;`,
   "@/lib/points": `export const points = () => 10, utilityOf = () => 1;`,
   "@/lib/site": `export const SITE = "https://example.invalid", REPO = "example/test";`,
   "@/lib/collab": `export const teamFields = () => ({});`,
