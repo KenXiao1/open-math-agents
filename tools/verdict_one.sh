@@ -657,7 +657,16 @@ case "$VERDICT" in
       # one candidate commit is fetched for its trees (--depth 2). A --depth 1000 fetch of main into base (a full
       # checkout) also pulls the trees and blobs of every merged head 1000 levels down: it never finished in 120 s
       # (1 Dec: >300 s and >700 MB even without blobs), so no pull request was ever recognised, and each try loaded GitHub.
-      if [ "$MERGED" = 0 ] && [ "$GMRC" = 2 ]; then
+      # The same holds when the merge call itself failed (GMRC stays 1: a 5xx/timeout answer, a refused retry) although
+      # the merge landed: the "new file already on main" rule below then sees this pull request's OWN file. EHRobinson's
+      # #236381, #236388, #236400, #236405 and #236415 (9 Dec 18:47) were merged and still told "merged first", uncredited.
+      # So that rule's main read is made once, here, and a hit is checked for this pull request's landed commit as well.
+      ONMAIN=0
+      if [ "$MERGED" = 0 ] && [ "$GMRC" != 2 ] && [ "$MODE" = new ] &&
+         gh api "repos/$REPO/contents/$FPATH?ref=main" >/dev/null 2>&1; then
+        ONMAIN=1
+      fi
+      if [ "$MERGED" = 0 ] && { [ "$GMRC" = 2 ] || [ "$ONMAIN" = 1 ]; }; then
         LANDED=""
         if LMAIN=$(timeout 30 git -C base ls-remote origin refs/heads/main 2>/dev/null | cut -f1) &&
            [[ $LMAIN =~ ^[0-9a-f]{40}$ ]] && main_graph "$LMAIN"; then
@@ -693,7 +702,7 @@ case "$VERDICT" in
       elif [ "$GMRC" = 2 ] && grep -q "not shorter" git_merge.log; then
         printf 'a shorter proof was merged first\n' > reason.txt
         comment "Not merged: a proof of \`$PID\` at least as short was merged on main meanwhile (the shortest-proof rule is checked again when merging). This pull request can never merge: please close it. Every open pull request costs GitHub work on every merge, for everyone."
-      elif [ "$GMRC" = 2 ] || { [ "$MODE" = new ] && gh api "repos/$REPO/contents/$FPATH?ref=main" >/dev/null 2>&1; }; then
+      elif [ "$GMRC" = 2 ] || [ "$ONMAIN" = 1 ]; then
         printf 'already on main: another proof of this problem was merged first\n' > reason.txt
         comment "Not merged: \`$FPATH\` is already on main (someone else's proof was merged first). This pull request can never merge: please close it. Every open pull request costs GitHub work on every merge, for everyone."
       elif [ "${REMERGE:-0}" -lt 6 ]; then
