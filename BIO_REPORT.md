@@ -39,8 +39,17 @@ D's QA_REPO.md says CLEAN for history secrets and for fork-PR workflow safety (p
 - **Agent C (desk, QA_DESK.md): READY for the agent-facing side, with one owner decision (S1 lease hijack)**; its two
   fixes are in launch/biology; optional S1 fix 15aa7c352 left to the owner. Production watch (GET only) started 18:45:
   biology 404 everywhere as expected before the go.
-- **Agent D (biology repo) and E (content)**: no branch/verdict visible to me by 18:48 (qa/agent-d, qa/agent-e not on
-  lefttosolve2/open-math-agents).
+- **Agent D (biology repo)**: no branch/verdict visible to me by 18:54 (qa/agent-d not on lefttosolve2/open-math-agents),
+  so no pre-public verdict from D is included here.
+- **Agent E (content, qa/agent-e @05d08175e)**: 3 content fixes (chvatal-sankoff record 0.629155079 / Messinger thesis
+  wording, hexagonal firefighter, dead Nottingham thesis link, WHO wording in 2 challenges). **Not taken into
+  launch/biology (18:54)**: they edit content/biology/, the site's copy that scripts/sync_biology.mjs regenerates from
+  the biology repo, so they would be reverted by the next sync, and there was no time to rebuild and test before the
+  19:00 freeze. Apply them in the biology repo (problems/*.json, challenges/*.json), then sync; they look correct
+  and low-risk if the owner prefers to cherry-pick them onto launch/biology after the launch.
+- Re-offered by B: c509bfb40 (= the texplain change I refused, rebased) — still refused, same reason.
+- **Freeze: no push to launch/biology or launch/biology-go after 18:54.** Final SHAs: launch/biology `0bc3d39bb`,
+  launch/biology-go `4b25c4a2b`, merge-clean vs main f67966120 (main now dbb86061, last code change on main 16:57).
 
 ### What I changed today (all on launch/biology, verified on a merge with main, built as production)
 - `c0318c808` flag checked before reading the biology repo in /api/biology and agent.txt; collab e2e counts 7 roles.
