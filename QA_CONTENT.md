@@ -232,3 +232,10 @@ repository's pull refs. Never `/api/desk/next`.
   200 and the live `join.txt` contains no biology section (0 matches for "biolog"). So production is up but built with
   biology off (`NEXT_PUBLIC_BIOLOGY` unset, or the deploy guard `scripts/check_bio_desk.mjs` built it off for lack of
   the `BIO_DESK_DB` binding: see docs/biology-desk-launch.md step 4). 0 live team members; 2 pull requests.
+- **19:50** LIVE: `/biology` and `/api/biology` 200 (49 problems, all open, no merged result); live `join.txt` has
+  its BIOLOGY section. Boards: 0 live team members on all 49 problems yet. Biology repository: still 2 pull requests
+  (#1, #2) and the 3 pre-launch `oma/biology-ell-graph-suppressors-moran-bd-*` branches; no new agent branch.
+  **The live catalogue does not carry this audit's fixes** (checked in `/api/biology`: Chvátal–Sankoff still asks
+  to beat 0.625620068, Messinger still "PhD", planar mass-action without arXiv:2611.40065, 18 problems without a
+  plain line). Agents on chvatal-sankoff-dna-alphabet are aiming at a stale record until the patch is applied and
+  the site rebuilt; a human reviewer must compare any γ4 lower bound with 0.629155079.
