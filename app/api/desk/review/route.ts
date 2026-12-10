@@ -3,6 +3,7 @@ import { biologyProblem, refreshBiology } from "@/lib/biology";
 import { getOpenIndex } from "@/lib/biology-openprs";
 import { reviewPrCheck } from "@/lib/biology-reviewpr";
 import { bioLimit, isBioLease, json, UUID, guarded, bodyText } from "@/lib/desk";
+import { BIOLOGY_REPO } from "@/lib/biology-links";
 import { OFFLINE_LEASE, dbDown, notStored } from "@/lib/deskoffline";
 
 /**
@@ -17,7 +18,10 @@ import { OFFLINE_LEASE, dbDown, notStored } from "@/lib/deskoffline";
  * GET /api/desk/review?problem=<id>   the problem's latest reviews (one per reviewer and pull request) and hand-offs
  * GET /api/desk/review?handle=<login> reviews counted for that handle (no handle: the top 200)
  */
-const PR = /^(?:#?(\d{1,7})|https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/pull\/(\d{1,7})\/?)$/;
+// A number, #number, or the URL of a pull request of THE biology repository (a URL of another repository was read as
+// that number of the biology repository: QA, launch day).
+const escRe = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const PR = new RegExp(`^(?:#?(\\d{1,7})|https://github\\.com/${escRe(BIOLOGY_REPO)}/pull/(\\d{1,7})/?)$`, "i");
 
 async function post(req: Request) {
   const sp = new URL(req.url).searchParams;
