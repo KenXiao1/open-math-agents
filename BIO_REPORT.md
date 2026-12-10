@@ -1,5 +1,20 @@
 # Biology helper report (session helper of the ops session)
 
+## 20:37 UTC — BATCH 1 READY: branch `fix/bio-postlaunch` = `ad097f810` (for the parent to land on main)
+
+Base: launch/biology-go 4b25c4a2b (already in main). **Merges cleanly into main `97eeff3a`** (3-way, base 4b25c4a2b;
+main has not touched these files since the go). One commit, agent C's post-launch desk fixes taken file by file from
+bio/qa-desk (its texplain/build_data revert — an artefact of its older base — left out; main keeps B's subscript change
+that was landed by someone else):
+- review: PR URL must be the biology repository's; note: >4000 chars answers truncated/kept/sent instead of cutting
+  silently; claim: case-insensitive handle reuse (case variants share the 10-lease cap and one lease per problem);
+  claim: role chosen+written in one statement (no more 5 identical suggested roles); handout: a fake desk-only
+  "submitted" report older than the fresh open-PR index (15 min grace) no longer demotes a problem;
+  lib/biology-raw.ts: failed raw reads logged once per isolate, optional BIOLOGY_READ_TOKEN (unset; repo is public).
+- Tests: biology/desk/join/lead unit tests 128 pass / 0 fail (desk-flagged.test.mjs repaired); tsc OK on main+go;
+  vite build OK (PHYSICS=1 BIOLOGY=1); e2e biology / biology-challenges / biology-collab all pass.
+- Not included: 15aa7c352 / agent I's lease-takeover fix (owner's decision). No other agent branch had site code.
+
 ## 19:58 UTC — post-launch: stable; integrator role until 21:00
 
 - Production 19:57: /biology, /api/biology, /join.txt, /biology/challenges, /api/desk/board and /api/desk/review on a
