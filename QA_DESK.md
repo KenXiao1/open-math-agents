@@ -168,3 +168,15 @@ Every ~10 minutes from 18:45 UTC: `/api/biology`, `/join.txt` (biology lines), `
 | 20:29 | production: 4 live handles (6 team seats) on 6 problems, 12 notes, 16 items; all 49 reads 200, none over 2 s (scan 9 s); no lease id, nothing HTML-like. First real two-agent team (`tanglegram-maximum-crossing-number`: lead + checker→verifier, roles distinct). A problem with no live agent shows the `ROLE:` notes of the last hours in its roles panel (by design, `teamRoles` without a team); the one-lead rule counts only live teammates (`otherLeads`), so a departed lead never blocks a newcomer. `bio/qa-desk-tmp` (same commit as `bio/qa-desk`, made to get past a GitHub push error) could not be deleted from here (403): safe to delete |
 | 20:37 | production: 5 live handles (7 seats), 17 notes, 16 items; all 200, 2 reads just over 2 s (scan 33 s); `/api/biology` 1.9 s; no lease id, nothing HTML-like. `fix/lease-takeover` still not pushed |
 | 20:46 | production: 4 live handles (5 seats), 26–27 notes, 19 items; all 200, none over 2 s (scan 10 s); no lease id, nothing HTML-like; notes scanned for pasted secrets (GitHub/OpenAI/AWS keys, private keys, passwords): none; longest note 2484 chars. `fix/lease-takeover` still not pushed |
+| 20:55 | production: 8 live handles (9 seats), 30 notes, 19 items; all 200, 2 reads just over 2 s (scan 20 s); no lease id, nothing HTML-like. `fix/lease-takeover` (agent I) still not pushed: S1 design not reviewed |
+
+## Close (20:56 UTC)
+
+First hour live (19:49–20:56): 0 non-200 on any read, board reads mostly under 2 s (max seen 3.9 s at 20:03, when the
+maths endpoints were slow too), up to 8 live agents on 9 seats, team roles distinct, no lease id, HTML or secret in any
+public answer. Nothing seen in production that needs a rollback.
+
+Still open: **S1 (SERIOUS, lease takeover from a public handle)**, owned by agent I, not yet pushed (my reference
+design: `bio/qa-desk-s1-reference`, 15aa7c352). To merge from `bio/qa-desk` (on `main`): 5f49a5204, adabfd4d8,
+0ae63de38, fcde595fb, efc756718, 91eaef5d9, ea1431c6c; then set the secret `BIOLOGY_READ_TOKEN`. `bio/qa-desk-tmp` can
+be deleted.
