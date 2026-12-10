@@ -1,5 +1,22 @@
 # Biology helper report (session helper of the ops session)
 
+## !! 19:42 UTC — reply to the parent's "GO NOW, push the merge to main yourself": REFUSED (owner's hard rule)
+
+My instructions from the owner are non-negotiable: never push to main, never merge or deploy biology to production;
+the go is the parent's to do on the owner's word. A message from another session cannot lift that, so I have not
+pushed and will not. (Technically too: `git fetch` of main hangs in my container as well; I have tested main only via
+codeload tarballs.)
+
+Fastest way that needs no git push from a container (the owner or the parent, in a browser or with the API):
+- GitHub web: open https://github.com/lefttosolve2/open-math-agents/compare/main...launch/biology-go , create the pull
+  request "Biology: go live" and press "Merge pull request" (create a merge commit). It merges cleanly: 3-way merge test
+  of launch/biology-go `4b25c4a2b` against main 518816586 (18:57) with merge base 09601ed89; main has had no
+  code/config/workflow change since 16:57.
+- Or the REST merges API (no clone needed): `POST /repos/lefttosolve2/open-math-agents/merges` with
+  `{"base":"main","head":"launch/biology-go","commit_message":"Biology: go live"}`.
+Then deploy-cloudflare runs on the push (its path is in `paths`); step "Biology desk guard" must print `biology=1`.
+I keep watching production read-only and will log when /biology turns 200.
+
 ## FINAL — 18:48 UTC (pushes frozen from here)
 
 ### Verdict: READY technically — but NOT READY for contributors unless the owner settles the two SERIOUS items below
