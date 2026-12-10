@@ -7,6 +7,7 @@
 // is an empty map, so a handout never fails or waits long for it. The file is written by the repository's workflow from
 // data authors control (titles, branches, logins): it is validated again here, and bounded.
 import { BIOLOGY_REPO } from "@/lib/biology-links";
+import { biologyRawHeaders, warnBiologyRead } from "@/lib/biology-raw";
 
 export type OpenPr = { pr: number; by: string; at: string | null };
 const ID = /^[a-z0-9][a-z0-9-]{2,99}$/;
@@ -50,8 +51,8 @@ export function parseOpenIndex(v: unknown, now = Date.now()): Map<string, OpenPr
   return out;
 }
 
-type OpenIndex = { map: Map<string, OpenPr[]>; ok: boolean };
-let mem: { at: number; map: Map<string, OpenPr[]>; ok: boolean } | null = null;
+type OpenIndex = { map: Map<string, OpenPr[]>; ok: boolean; generatedAt?: number | null };
+let mem: { at: number; map: Map<string, OpenPr[]>; ok: boolean; generatedAt?: number | null } | null = null;
 let inflight: Promise<OpenIndex> | null = null;
 
 function edgeCache(): Cache | null {
@@ -69,7 +70,7 @@ export async function getOpenPrs(): Promise<Map<string, OpenPr[]>> {
 
 /** The same, and whether the file was read, well formed and fresh (ok false: the map is empty for want of data). */
 export function getOpenIndex(): Promise<OpenIndex> {
-  if (mem && Date.now() - mem.at < TTL_MS) return Promise.resolve({ map: mem.map, ok: mem.ok });
+  if (mem && Date.now() - mem.at < TTL_MS) return Promise.resolve({ map: mem.map, ok: mem.ok, generatedAt: mem.generatedAt ?? null });
   if (inflight) return inflight;
   inflight = (async () => {
     const url = openIndexUrl();
@@ -80,7 +81,8 @@ export function getOpenIndex(): Promise<OpenIndex> {
       const hit = cache ? await cache.match(key).catch(() => undefined) : undefined;
       if (hit) text = await hit.text().catch(() => "");
       if (!text) {
-        const res = await fetch(url, { signal: AbortSignal.timeout(2000), headers: { Accept: "application/json" } }).catch(() => null);
+        const res = await fetch(url, { signal: AbortSignal.timeout(2000), headers: biologyRawHeaders(url) }).catch(() => null);
+        if (!res || !res.ok) warnBiologyRead(url, res ? res.status : "no answer");
         if (res && res.ok) {
           text = await res.text().catch(() => "");
           if (text.length > 2_000_000) text = "";
@@ -90,8 +92,9 @@ export function getOpenIndex(): Promise<OpenIndex> {
       let v: unknown = null;
       try { v = text ? JSON.parse(text) : null; } catch { v = null; }
       const map = parseOpenIndex(v), ok = openIndexValid(v);
-      mem = { at: Date.now(), map, ok };
-      return { map, ok };
+      const generatedAt = ok ? Date.parse((v as { generated_at: string }).generated_at) : null;
+      mem = { at: Date.now(), map, ok, generatedAt };
+      return { map, ok, generatedAt };
     } catch (e) {
       console.error("biology: open pull requests", e);
       mem = { at: Date.now(), map: new Map(), ok: false };

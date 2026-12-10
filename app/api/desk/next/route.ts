@@ -1,7 +1,7 @@
 import { PROBLEMS, getProblem, getFull, skeleton, proofPath, statementSkeleton, type Problem } from "@/lib/catalog";
 import CLEARED from "@/data/elsewhere_cleared.json";
 import { biologyCrowd, biologyExisting, withOpenPrs } from "@/lib/biology-pending";
-import { getOpenPrs } from "@/lib/biology-openprs";
+import { getOpenIndex } from "@/lib/biology-openprs";
 import type { BioPending } from "@/lib/db";
 import { addNote, deskDown, deskOnline, deskOnlineFor, getBioExisting, getBioPending, getElsewhereReports, getLiveMap, getStats, getSteps, hashIp, touchProblem, type Stats, type Step } from "@/lib/db";
 import { claimTeam, deadEnds } from "@/lib/team";
@@ -190,7 +190,9 @@ async function handle(req: Request) {
   const crowd = deskDown(bioReq ? "bio" : "main") ? await offlineScores(live) : live;
   // biology: the pull requests reported open lately (empty without the biology desk's own database), with every pull
   // request open on the biology repository (open-prs.json, lib/biology-openprs.ts: those opened by hand too)
-  const bioPending = bioReq ? withOpenPrs(...(await Promise.all([getBioPending(), getOpenPrs()]))) : new Map<string, BioPending>();
+  const bioPending = bioReq
+    ? await Promise.all([getBioPending(), getOpenIndex()]).then(([desk, idx]) => withOpenPrs(desk, idx.map, idx))
+    : new Map<string, BioPending>();
   // a problem with a proof waiting for its verdict is not handed out (lib/pending.ts); asking for it by name answers
   // proof_pending unless force=1
   const force = get("force") === "1";

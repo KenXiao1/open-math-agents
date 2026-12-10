@@ -199,9 +199,15 @@ export async function d1Api(db: D1Like, fn: string, a: Record<string, unknown>, 
   };
 
   const claim = async (retry = true): Promise<{ lease?: string; error?: string; [k: string]: unknown }> => {
-    const problem = String(a.problem ?? ""), handle = String(a.handle ?? ""), ip = str(a.ip_hash);
-    if (!HANDLE.test(handle)) return { error: "bad_handle" };
+    const problem = String(a.problem ?? ""), asked = String(a.handle ?? ""), ip = str(a.ip_hash);
+    if (!HANDLE.test(asked)) return { error: "bad_handle" };
     if (!problem || problem.length > 200) return { error: "bad_problem" };
+    // GitHub logins ignore case: "Alice" and "alice" are one owner. With a live lease under another spelling, that
+    // spelling is used, so case variants share the 10-lease cap and one lease per problem (QA, launch day: they held
+    // two leases on one problem). Only live leases are read (index oma_desk_leases_active).
+    const same = await one<{ handle: string }>(
+      "SELECT handle FROM oma_desk_leases WHERE status = 'active' AND lower(handle) = lower(?) AND handle <> ? ORDER BY created_at LIMIT 1", asked, asked);
+    const handle = same?.handle ?? asked;
     // one round trip: the handle's dead leases expire, then the checks read (solved, the 10-lease cap, the address's
     // claims of the last minute, a lease the handle already holds on this problem)
     const [, sol, liveN, recent, have] = await many(
@@ -254,9 +260,15 @@ export async function d1Api(db: D1Like, fn: string, a: Record<string, unknown>, 
     const live = liveOf(liveRows);
     let role = (mine[0]?.role as string | null | undefined) ?? null;
     if (!role) {
-      const taken = new Set(live.filter((l) => l.id !== lid).map((l) => l.role ?? ""));
-      role = ROLE_ORDER.find((x) => !taken.has(x)) ?? "helper";
-      await run("UPDATE oma_desk_leases SET role = ? WHERE id = ?", role, lid);
+      // The first role of ROLE_ORDER no other live lease of the problem holds, chosen and written in ONE statement (D1
+      // has one writer): chosen from the team read above, claims sent at once all saw the same team and took the same
+      // role (5 simultaneous claims: 4 checkers; QA, launch day). "WHERE role IS NULL": a role already set stays.
+      const pick = ROLE_ORDER.map((r, i) => `SELECT '${r}' AS r, ${i} AS o`).join(" UNION ALL ");
+      const got = await one<{ role: string }>(
+        `UPDATE oma_desk_leases SET role = coalesce((SELECT c.r FROM (${pick}) c WHERE NOT EXISTS (SELECT 1 FROM oma_desk_leases x ` +
+        "WHERE x.problem_id = ? AND x.status = 'active' AND x.beat_at > ? AND x.id <> ? AND x.role = c.r) ORDER BY c.o LIMIT 1), 'helper') " +
+        "WHERE id = ? AND role IS NULL RETURNING role", problem, now - LIVE, lid, lid);
+      role = got?.role ?? (await one<{ role: string | null }>("SELECT role FROM oma_desk_leases WHERE id = ?", lid))?.role ?? "helper";
     }
     return {
       lease: lid, ...(r.held ? { held: true } : {}), role, team: mates(live, lid), notes: notesOf(notes), last_note: lastOf(last),

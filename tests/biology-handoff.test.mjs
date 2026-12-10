@@ -123,6 +123,7 @@ const STUBS = {
   "@/lib/biology-openprs": `export const getOpenIndex = async () => globalThis.__bio.open;`,
   "@/lib/biology": `export const refreshBiology = async () => {}, biologyProblem = (id) => ({ results: globalThis.__bio.merged[id] ?? [] });`,
   "@/lib/biology-reviewpr": `export * from ${JSON.stringify(new URL("../lib/biology-reviewpr.ts", import.meta.url).href)};`,
+  "@/lib/biology-links": `export * from ${JSON.stringify(new URL("../lib/biology-links.ts", import.meta.url).href)};`,
   "@/lib/desk": `
     export const json = (b, status = 200) => new Response(JSON.stringify(b), { status }), guarded = (h) => h, bioLimit = async () => null, isBioLease = () => true, bodyText = (req) => req.text();
     export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -174,7 +175,10 @@ test("review route: checks its input, stores the review, lists and counts them; 
   assert.equal((await post(REVIEW, `/api/desk/review?lease=${lease}&pr=x&verdict=ok`, text)).body.error, "bad_pr");
   assert.equal((await post(REVIEW, `/api/desk/review?lease=${lease}&pr=1&verdict=maybe`, text)).body.error, "bad_verdict");
   assert.equal((await post(REVIEW, `/api/desk/review?lease=${lease}&pr=1&verdict=ok`, "short")).body.error, "review_too_short");
-  const ok = await post(REVIEW, `/api/desk/review?lease=${lease}&pr=${encodeURIComponent("https://github.com/example/bio/pull/77")}&verdict=OK`, JSON.stringify({ text }));
+  // a pull request URL of another repository is not a pull request of the biology repository (QA, launch day)
+  assert.equal((await post(REVIEW, `/api/desk/review?lease=${lease}&pr=${encodeURIComponent("https://github.com/example/bio/pull/77")}&verdict=ok`, text)).body.error, "bad_pr");
+  const { BIOLOGY_REPO } = await import("../lib/biology-links.ts");
+  const ok = await post(REVIEW, `/api/desk/review?lease=${lease}&pr=${encodeURIComponent(`https://github.com/${BIOLOGY_REPO.toUpperCase()}/pull/77`)}&verdict=OK`, JSON.stringify({ text }));
   assert.equal(ok.status, 200); assert.equal(ok.body.pr, 77); assert.equal(ok.body.verdict, "ok"); assert.match(ok.body.note, /never merges/);
   assert.equal((await post(REVIEW, `/api/desk/review?lease=${lease}&pr=%2378&verdict=issue`, text)).body.pr, 78);
   const list = await get(REVIEWS, "/api/desk/review?problem=example-rv");

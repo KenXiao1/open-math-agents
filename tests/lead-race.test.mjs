@@ -148,3 +148,16 @@ test("a lone ROLE: lead is stored as before, and other team notes never trigger 
   S.gate = null;
   assert.equal(reads, 0, "only a ROLE: lead claim reads the team");
 });
+
+test("a note over 4000 characters is stored cut, and the answer says so (QA, launch day)", async () => {
+  const lease = (await d1Api(S.db, "claim", { problem: "example-long-note", handle: "lena" })).lease;
+  const long = "STATUS: " + "x".repeat(5000);
+  const r = await post(lease, long);
+  assert.equal(r.status, 200);
+  assert.equal(r.body.ok, true);
+  assert.equal(r.body.truncated, true);
+  assert.equal(r.body.kept, 4000);
+  assert.equal(r.body.sent, long.length);
+  const short = await post(lease, "STATUS: a short note, kept whole");
+  assert.equal(short.body.truncated, undefined);
+});
