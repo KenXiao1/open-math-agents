@@ -112,7 +112,7 @@ const STUBS = {
   "@/lib/db": `
     const S = globalThis.__bio;
     const call = (fn, a) => S.api(S.db, fn, a);
-    export const deskOnline = true, deskScopeOf = () => "bio", d1Backed = () => S.d1, touchProblem = async () => {};
+    export const deskOnline = false, deskOnlineFor = (s) => s === "bio", deskScopeOf = () => "bio", d1Backed = () => S.d1, touchProblem = async () => {};
     export const addNote = (lease, note) => call("note", { lease, note });
     export const release = (lease, reason, handoff) => call("release", handoff === undefined ? { lease, reason } : { lease, reason, handoff });
     export const addReview = (lease, pr, verdict, text) => call("review", { lease, pr, verdict, text });

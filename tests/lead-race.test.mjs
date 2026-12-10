@@ -45,7 +45,7 @@ const STUBS = {
   "@/lib/db": `
     const S = globalThis.__race;
     const call = (fn, a) => S.api(S.db, fn, a);
-    export const deskOnline = true, touchProblem = async () => {}, reportElsewhere = async () => {};
+    export const deskOnline = true, deskOnlineFor = () => true, touchProblem = async () => {}, reportElsewhere = async () => {};
     export const addNote = (lease, note) => call("note", { lease, note: note.slice(0, 4000) });
     export const leaseInfo = async (lease) => { const r = await call("lease_info", { lease }); return r && r.problem ? r : null; };`,
   "@/lib/team": `

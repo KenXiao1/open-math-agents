@@ -164,6 +164,10 @@ export async function d1Api(db: D1Like, fn: string, a: Record<string, unknown>, 
   const many = async (...stmts: D1Stmt[]): Promise<Row[][]> =>
     ((await db.batch(stmts)) as ({ results?: Row[] } | null)[]).map((r) => r?.results ?? []);
   const EVENT_SQL = "INSERT INTO oma_desk_events (kind, problem_id, handle, detail, created_at) VALUES (?, ?, ?, ?, ?)";
+  /** An event of a kind capped per lease (notes, reviews): inserted only while the handle has fewer than the cap of that
+   * kind on the problem since the lease was taken, in one statement; answers the new id, or no row over the cap. */
+  const CAPPED_EVENT_SQL = "INSERT INTO oma_desk_events (kind, problem_id, handle, detail, created_at) SELECT ?, ?, ?, ?, ? " +
+    "WHERE (SELECT count(*) FROM oma_desk_events e WHERE e.problem_id = ? AND e.handle = ? AND e.kind = ? AND e.created_at >= ?) < ? RETURNING id";
   const event = async (kind: string, problem: string, handle: string | null, detail: string | null) =>
     Number((await run(EVENT_SQL, kind, problem, handle, detail, now)).meta?.last_row_id);
   const lease = (id: unknown) => (UUID.test(String(id ?? "")) ? one<Lease>("SELECT * FROM oma_desk_leases WHERE id = ?", String(id)) : Promise.resolve(null));
@@ -308,8 +312,12 @@ export async function d1Api(db: D1Like, fn: string, a: Record<string, unknown>, 
       "AND e.created_at >= l.created_at) AS notes FROM oma_desk_leases l WHERE l.id = ?", String(lid)) : null;
     if (!l || !(l.status === "active" || (l.ended_at != null && l.ended_at > now - 120 * MIN))) return { error: "unknown_or_old_lease" };
     if (Number(l.notes) >= 12) return { error: "too_many_notes", limit: 12 };
-    const id = await event("note", l.problem_id, l.handle, body.slice(0, 4000));
-    return { ok: true, problem: l.problem_id, id };
+    // The count above and the insert are two round trips: notes sent at once would all pass it (25 parallel notes stored
+    // 19). So the insert repeats the cap inside the statement (D1 has one writer: atomic); no row back = over the cap.
+    const got = await one<{ id: number }>(CAPPED_EVENT_SQL, "note", l.problem_id, l.handle, body.slice(0, 4000), now,
+      l.problem_id, l.handle, "note", l.created_at, 12);
+    if (!got) return { error: "too_many_notes", limit: 12 };
+    return { ok: true, problem: l.problem_id, id: Number(got.id) };
   };
 
   /** A peer review of a pull request on the lease's problem (biology): stored and shown, never a merge right. The lease
@@ -324,7 +332,11 @@ export async function d1Api(db: D1Like, fn: string, a: Record<string, unknown>, 
       "AND e.created_at >= l.created_at) AS reviews FROM oma_desk_leases l WHERE l.id = ?", String(a.lease)) : null;
     if (!l || !(l.status === "active" || (l.ended_at != null && l.ended_at > now - 120 * MIN))) return { error: "unknown_or_old_lease" };
     if (Number(l.reviews) >= 12) return { error: "too_many_reviews", limit: 12 };
-    const id = await event("review", l.problem_id, l.handle, JSON.stringify({ pr, verdict: v, text: text.slice(0, REVIEW_MAX) }));
+    // the cap repeated inside the insert, as for a note: reviews sent at once cannot pass it together
+    const got = await one<{ id: number }>(CAPPED_EVENT_SQL, "review", l.problem_id, l.handle, JSON.stringify({ pr, verdict: v, text: text.slice(0, REVIEW_MAX) }), now,
+      l.problem_id, l.handle, "review", l.created_at, 12);
+    if (!got) return { error: "too_many_reviews", limit: 12 };
+    const id = Number(got.id);
     return { ok: true, problem: l.problem_id, handle: l.handle, id, pr, verdict: v };
   };
 

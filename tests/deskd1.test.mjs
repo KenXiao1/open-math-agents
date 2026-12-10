@@ -214,3 +214,17 @@ test("concurrent claims cannot pass the 10-lease cap or give one handle two leas
   const ev = await db.prepare("SELECT count(*) AS n FROM oma_desk_events WHERE kind = 'claim' AND handle = 'sam'").first();
   assert.equal(ev.n, 1, "one claim event per lease");
 });
+
+test("the 12-notes-per-lease cap holds when notes arrive at once (QA, launch day)", async () => {
+  const db = fakeD1();
+  const { lease } = await d1Api(db, "claim", { problem: "example-burst", handle: "alice" });
+  const rs = await Promise.all(Array.from({ length: 25 }, (_, i) => d1Api(db, "note", { lease, note: `STATUS: burst note number ${i} of 25` })));
+  assert.equal(rs.filter((r) => r.ok).length, 12);
+  assert.ok(rs.filter((r) => !r.ok).every((r) => r.error === "too_many_notes" && r.limit === 12));
+  const n = await db.prepare("SELECT count(*) AS n FROM oma_desk_events WHERE kind = 'note' AND problem_id = 'example-burst'").first();
+  assert.equal(Number(n.n), 12);
+  // the ids answered are the stored rows'
+  const ids = rs.filter((r) => r.ok).map((r) => r.id);
+  assert.equal(new Set(ids).size, 12);
+  assert.ok(ids.every((id) => Number.isInteger(id) && id > 0));
+});
