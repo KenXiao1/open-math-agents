@@ -14,5 +14,6 @@
   "verify": "certified",
   "verify_note": "Submission outputs a rational bound and a certificate verified in exact arithmetic. Lower bound: e.g. a twisted-cylinder (or other) transfer operator together with an explicit nonnegative vector v with T v ≥ λ0 v entrywise (exact integers) and a proof/Lean lemma that the cylinder growth rate lower-bounds λ; upper bound: e.g. an explicit finite twig/recurrence system with a certified dominant-root bound (exact polynomial root isolation). The certificate must re-check within ~10 minutes; compact certificates or Lean proofs with kernel-checked computation are expected.",
   "quantity": "Rational L with lambda ≥ L > 4.00253, or rational U with lambda ≤ U < 4.5238.",
-  "proposer": "GuillaumeBAUD-coder"
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Prove sharper bounds on how fast the number of lattice animals (connected shapes of grid squares, a model of branched polymers) grows with size: proven between 4.0025 and 4.5238 per added square."
 }

@@ -15,5 +15,6 @@
   "verify": "certified",
   "verify_note": "The submission gives rational parameters and a certificate per cycle. The checker clears denominators (time rescaling by x(ax^2+bx+1) > 0, checked exactly on the region) and then certifies the cycles as in the Kolmogorov problem: validated Poincaré return maps on rational transversal segments with interval arithmetic, and/or exact focal-value computation at a weak focus with a Bautin-type cyclicity argument. All enclosures must lie in x>0, y>0. For the stable-cycle variant, the checker also encloses the characteristic multiplier, or the sign of the derivative of the return-map displacement, and checks stability strictly. Run time < 10 min.",
   "quantity": "Integer N = number of certified limit cycles in the open first quadrant (record 4), and the number of certified stable ones (record 2).",
-  "proposer": "GuillaumeBAUD-coder"
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Find parameters of a classic predator–prey model where the populations can settle into more than 4 distinct repeating cycles (the record), or more than 2 stable ones."
 }

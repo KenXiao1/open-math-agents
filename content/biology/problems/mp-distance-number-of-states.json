@@ -13,5 +13,6 @@
   "verify": "certified",
   "verify_note": "Submission outputs the two trees (Newick, n leaves). Since d_MP is attained by a character convex on one of the trees, the checker enumerates all convex characters of T1 and of T2 (one per subset of edges to cut: 2^(2n-3) per tree), computes the other tree's Fitch score exactly, obtains d_MP = k and the minimum number of states among optimal convex characters, and accepts if that minimum is >= k+2. Feasible within 10 minutes in compiled code for n up to about 14-16.",
   "quantity": "A pair of binary trees with certified d_MP = k and certified minimum number of states (over optimal characters convex on one tree) >= k+2.",
-  "proposer": "GuillaumeBAUD-coder"
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Find two evolutionary trees whose maximum parsimony distance needs more character states than the conjectured k+1 to be reached, or prove that k+1 states always suffice."
 }

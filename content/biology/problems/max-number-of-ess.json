@@ -16,5 +16,6 @@
   "verify": "certified",
   "verify_note": "The submission gives a symmetric integer or rational matrix A and a list of supports I_1..I_N (subsets of [n]). For each support I, the checker works in exact rational arithmetic. (1) It solves A_II x_I = v*1, sum x_I = 1 and checks x_i > 0 on I (a unique solution is required). (2) It checks v > (Ax)_j strictly for j not in I (strict complementarity). (3) It checks that A_II is negative definite on the hyperplane {u: sum u = 0}, via exact LDL^T or leading principal minors of the projected matrix. Together (1)–(3) are sufficient for x to be a strict local maximizer of x^T A x on the simplex, i.e. an ESS of the partnership game. Distinct supports give distinct ESSs. The checker reports N (a lower bound on U(A); the submitter need not list all ESSs). N = 15000 supports of size about 10 with n = 24 takes seconds.",
   "quantity": "Pair (n, N) with N a certified number of ESSs of an explicit n x n symmetric rational matrix; score = N^{1/n}, record 15120^{1/24} ≈ 1.49330 (n=24). Per-n records as listed in the statement.",
-  "proposer": "GuillaumeBAUD-coder"
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Find a game, for a given number of strategies, with more evolutionarily stable strategies than the record (for example 15,120 with 24 strategies), each certified by a computer."
 }

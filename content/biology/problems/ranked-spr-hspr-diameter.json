@@ -14,5 +14,6 @@
   "verify": "certified",
   "verify_note": "For a counterexample, submission outputs two ranked trees; the checker runs BFS from one of them over the whole HSPR graph (1,587,600 vertices for n = 8, 57,153,600 for n = 9; 1 byte per vertex) and reports the exact distance. For an exact diameter, the checker runs BFS from one representative of each ranked tree shape modulo leaf relabelling (272 shapes for n = 8) and takes the maximum eccentricity; n = 8 fits a 10-minute budget in compiled code, n = 9 likely needs a distributed or longer run. The move generator should be cross-checked against the authors' reference code on n <= 7, where the diameter must come out as floor(3(n-2)/2).",
   "quantity": "Exact integer Delta_HSPR(8) (conjectured 9) and Delta_HSPR(9) (conjectured 10), or a pair of ranked trees with certified HSPR distance > floor(3(n-2)/2).",
-  "proposer": "GuillaumeBAUD-coder"
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Find the largest number of moves of a standard type needed to turn one ranked evolutionary tree into another, for trees with 8 or 9 leaves (conjectured 9 and 10)."
 }

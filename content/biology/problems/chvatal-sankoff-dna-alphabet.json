@@ -20,5 +20,6 @@
   "verify": "certified",
   "verify_note": "Submission outputs a rational bound plus a certificate checked in exact integer/rational arithmetic. Lower bound: a Lueker/Kiwi–Soto style certificate (finite-history DP value vectors with an exact superadditivity/contraction inequality) whose checker recomputes all transitions. Upper bound: Dančík–Paterson/Lueker automaton $M_h$ with weight $z$ and an explicit positive vector $v$ with $A_z v\\le \\lambda v$ verified entrywise in integers, giving an upper bound via the Dančík–Paterson/Lueker counting criterion adapted to a 4-letter alphabet (the bound must be stated as an exact rational and the criterion's derivation for σ=4 included) — or a Lean 4 proof. Certificates must re-verify within ~10 minutes, so symmetry-reduced or compressed certificates (or a Lean proof with a kernel-checked computation) are expected; the checker must also verify the covering/soundness lemma used, or cite a Lean-formalized version.",
   "quantity": "Rational lower bound L with L > 0.629155079, or rational upper bound U with U < 0.678861544257 (exact fraction p/q), for gamma_4 = lim E[LCS(X_n,Y_n)]/n over a uniform 4-letter alphabet.",
-  "proposer": "GuillaumeBAUD-coder"
+  "proposer": "GuillaumeBAUD-coder",
+  "plain_statement": "Pin down the average length of the longest common subsequence of two long random DNA strings, as a fraction of their length: proven between 0.629 and 0.679, simulations say about 0.654."
 }
