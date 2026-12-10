@@ -1,5 +1,12 @@
 # Biology helper report (session helper of the ops session)
 
+## 17:27 UTC — still clean (no new push)
+
+- **launch/biology-go `34c236f7b` merges cleanly into main `7e7366e4e`** (newest at 17:24). Main changed only data/
+  proofs since c96f13d8 (no app/lib/worker/scripts/workflow/config change), so the 17:08 full verification stands.
+- Also checked with biology on: /p/mo-185349 shows the "Announced — unverified" note (it goes live with the same flag);
+  all 49 agent briefs are free of localhost/undefined/NaN; deploy's build_data step does not read NEXT_PUBLIC_BIOLOGY.
+
 ## !! 17:12 UTC — LAUNCH DEPENDENCY for the owner (not a code bug; I must not and did not change it)
 
 The biology repository lefttosolve-bio/left-to-solve-biology is still **private** (raw.githubusercontent.com/.../main/
