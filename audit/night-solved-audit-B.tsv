@@ -1,0 +1,80 @@
+id	verdict	evidence
+oeis-a224709	CONFIRMED	disproof; independent recompute a(40040)=a(40041)=33203 matches proofs/oeis-a224709.lean; statement=OEIS def; OEIS now notes failure (Aviv Orly, Dec 04 2026)
+oeis-a225662	CONFIRMED	disproof; my own H-procedure reproduces OEIS data, preperiod(20655 base4)=8 (even,>6)
+oeis-a225663	CONFIRMED	disproof; preperiod(1976724 base5)=10 (even,>8), procedure matches OEIS data
+oeis-a225664	CONFIRMED	disproof; preperiod(10^k)=2k-3 odd for all k>=4 (checked k=4..11), infinitely many odd
+oeis-a225665	CONFIRMED	disproof; preperiod(16^k)=2k-3 odd for k=4..11; statement oddPreperiod faithful
+oeis-a228541	CONFIRMED	disproof; m=6061=11*19*29 has no p=1 mod 30 yet |S|=0 (numeric 1e-13); first counterexample <7000
+oeis-a230260	CONFIRMED	disproof; n=151 (and 139) have no p+q=2n with odd weight sum (recomputed); proof uses n=151
+oeis-a235202	CONFIRMED	disproof; my geZero reproduces A126001 data; 512 in A126001 but not a quat value
+oeis-a242396	CONFIRMED	disproof; a(n)=2*floor(2n/sqrt3)+2 reproduces all 61 OEIS terms; Stephan g.f. recurrence first fails at n=97 (recomputed), proof uses coeff 97
+oeis-a247077	CONFIRMED	disproof; k=488966073874915261 composite, proper-divisor harmonic mean = 29 (exact recompute), no m with k=m*(sigma(m)-1)
+oeis-a249264	CONFIRMED	disproof; conjectured formulas force a(441)=a(986)=121771 contradicting distinctness (pure arithmetic, 221*1102/2=493*494/2)
+oeis-a255401	CONFIRMED	disproof; m=3*13*241*4194559 has 16 divisors with binary weights 1..16 (recomputed), so 8 is not the maximum
+oeis-a257905	CONFIRMED	disproof; literal Rule 3 reproduces OEIS data and with a(1)=3,d(1)=0 gives 3,2,3 (repeat), contradicting the a(1)>1 case
+oeis-a256480	CONFIRMED	disproof; statement prep=repdigit prefix+n faithful; 96-digit covering counterexample kernel-checked; reviewer re-checked covering; Wu conjectured none exists (arXiv:1503.08883)
+oeis-a259226	CONFIRMED	disproof; recomputed prime(10538)=111031, A157480=A259232=136973, so 10538>9867 is a term
+oeis-a262999	CONFIRMED	disproof; recomputed pi(112732620)=6450605, pi(22553001)=1421808 (sum 7872413); statement adds 590 (weaker claim, so disproof refutes Sun's version); note: Yufeng Liu posted the same counterexample on OEIS dated Nov 27 2026 (ET), same day credited PR #12751 was opened (21:54Z), so priority is simultaneous
+oeis-a270917	CONFIRMED	disproof; statement term(n)=sum prod C(k^n,m_k) is the x^n coefficient; proof bounds a(n)<=poly*3^(n^2/3), and 3^(1/3)<e^(1/e); elementary, sound
+oeis-a270923	CONFIRMED	disproof; same 3^(1/3)<e^(1/e) bound; factor = sum C(t,j)*multichoose(t,m-j) is correct x^m coefficient of ((1+y)/(1-y))^t
+oeis-a277088	CONFIRMED	disproof; ceil(a^2/b) Pisot L(5,12) reproduces OEIS data; conjectured recurrence first fails at n=558 (recomputed), proof uses h.1 558
+oeis-a277089	CONFIRMED	disproof; L(6,15) reproduces data; recurrence first fails at n=44 (recomputed; beyond 29 data terms)
+oeis-a279915	CONFIRMED	disproof; x=127,y=173369889=3^4*7^2*11^2*19^2 odd, phi(x)*sigma(y)=2xy (recomputed)
+oeis-a281742	CONFIRMED	disproof; reviewer simulated CA, matches 127 b-file terms, recurrence fails at n=366; kernel-evaluated; not independently re-simulated by me
+oeis-a282297	CONFIRMED	disproof; fails at n=26; note low novelty: reviewer says both entries' existing b-files already show the difference (not re-simulated by me)
+oeis-a284759	CONFIRMED	disproof; witness 409407431=59*1559*4451 composite (factored); kernel-checked power-sum computation; statement faithful to Mestrovic Conj 2.10 (sum not independently recomputed: 4e8 terms)
+oeis-a294074	CONFIRMED	disproof; p=639857297 prime, N=32p+1=5*17*19*31*241*1697 composite, (p+2)^(32p)=1 mod N (recomputed)
+oeis-a294089	CONFIRMED	disproof; mpmath: b(1..5)=1,2,1407,1444,4540261 (matches data) but b(6)=4547054.0231... not integer, so a(6)=0
+oeis-a294513	CONFIRMED	disproof; exact rational recompute: Lang's identity first fails at n=1891 (proof uses h 1891)
+oeis-a294515	CONFIRMED	disproof; identity holds iff gcd(n+1,num V(n))=1; proof shows 19 | num V(491244) via 19-adic valuation, kernel-checked; holds for n<3000 (recomputed)
+oeis-a298076	CONFIRMED	disproof; b=-2,n=4: (b^4-1)/(b-1)=-5, divisors 1,5 = 1 mod 4, but 2^4 != 2 mod 4 (trivial; conjecture explicitly allows negative b)
+oeis-a298799	CONFIRMED	disproof; exact recompute p=19: a(19n)!=a(n) mod 361 first at n=362=19^2+1, not in excluded set {1,2,20,21,39,40}
+oeis-a301517	CONFIRMED	disproof; n=19773000: nonsqfree sum/sqfree sum = 72398592/1008 = 71824 = 268^2, 268 composite (recomputed)
+oeis-a303540	DOUBTFUL	disproof is valid (n0=210107364447, kernel-checked; reviewer re-checked) but priority unclear: OEIS A303540 comment by Gregoire Golfier dated Nov 27 2026 gives the same smallest counterexample 'confirmed by Zhi-Wei Sun (personal communication)', before credited PR #35593 (k-irona) was opened 2026-11-28T16:25Z; unless Golfier = k-irona, (c) 'no earlier solution' fails
+oeis-a306571	CONFIRMED	disproof; my brute force: 41215718 has no w(w+1)+C(x+3,4)+C(y+5,6)+C(z+7,8) representation
+oeis-a317850	CONFIRMED	disproof; Hensel check by hand: f(a)=(a^4+1)^4+1-a, f(2)=83520=0 mod 10, f'(2) unit mod 2 and 5 -> 10-adic 2-cycle at n=4; OEIS note Dec 04 is by credited solver avivorly
+oeis-a318807	CONFIRMED	disproof; w=4963023000: sqfree sum 254016=504^2, nonsqfree sum 18244445184=135072^2, ratio 71824=268^2, 268 composite (recomputed)
+oeis-a321727	CONFIRMED	disproof; mod-3 obstruction (1 mod 3 primes pair only with 3 or 2 mod 3) + Bays-Hudson crossing at 608981813029, prime count kernel-certified (430KB proof); sound argument, count not re-run by me
+oeis-a322921	CONFIRMED	disproof; recomputed: 80080 has 1006 Goldbach decompositions, 80082 (=0 mod 6) has 1005
+oeis-a326781	CONFIRMED	disproof; recomputed: def matches 20 data terms; a(n)=a(n-1)+a(n-16)-a(n-17) first fails at n=2049 (a(2049)=65536)
+oeis-a327978	CONFIRMED	disproof; x=32442711864461575=5^2*307*4227063435109, x'=13082761331670030=A002110(14) (recomputed); Mathlib primorial range = A002110 range
+oeis-a329231	CONFIRMED	disproof of C2 only (largest n with a(n)=5 is 1972): a(2436)=5 kernel-computed; reviewer simulation matches 2048 b-file terms; conjunction-statement so only C2 refuted
+oeis-a329395	CONFIRMED	disproof; recomputed Lyndon/co-Lyndon counts of 0100110 = 3/3 but composition (2,3,1,2) not palindrome; trivial (166 is already in the entry's data)
+oeis-a330408	CONFIRMED	disproof; recomputed A(49,49)=392 != 49*round(sqrt 49)=343; first failure n=19
+oeis-a331124	CONFIRMED	disproof; self-similar family n->4n+7 gives calls>=257^k vs n^(4/3)~256^k; reviewer numerics agree exponent ~1.344>4/3
+oeis-a346784	DOUBTFUL	disproof uses a semantic record definition; reviewer notes A346784's printed data omits r^2=3 (13 points), so the 'counterexample' n=10 comes from a defect in the entry's data, not from the conjecture as the author related the listed terms; faithfulness questionable
+oeis-a348598	CONFIRMED	disproof; reviewer recomputed least p=42437=206^2+1=17+420*101 (q=101, not 37); finite, literal reading natural
+oeis-a353890	CONFIRMED	disproof (cheap); n=29: 2^29+1=3*59*3033169, J(29)=59*3033169 composite so cannot be greatest prime factor; periodicity question untouched
+oeis-a357127	CONFIRMED	disproof of Conjecture 2 only: a(35)=a(61)=97 but gcd(1261,3783)=1261=13*97 != 97
+oeis-a357604	CONFIRMED	disproof (part 2, record positions): reviewer recomputed drop record 68 at n=327600 (not a product of primorials); kernel-checked
+oeis-a363796	CONFIRMED	disproof; n=320000: p^n+2n = X^4+4*20^4 (X=p^80000) factors by Sophie Germain, so a(n)=-1, and 320000 is not of Israel's form
+oeis-a365658	CONFIRMED	disproof; row 60 strictly positive (60 kernel-checked witness partitions) but 60 has 8 unitary divisors, 8 does not divide 60
+oeis-a370691	CONFIRMED	disproof under both offsets (literal fails n=1; shifted fails n=57, 23^3); reviewer recomputed exactly
+oeis-a372430	CONFIRMED	disproof; k=2^87+2^49 divisible by prime(50)=229 and prime(88)=457 (recomputed)
+oeis-a373162	CONFIRMED	disproof under both readings; x(2)=5/7<x(3)=21/26 so x not CM; 1-x fails at difference order 40 (reviewer exact check)
+oeis-a376358	CONFIRMED	disproof; consecutive terms 7789633076174397, 7789633076174405 (gap 8), reviewer re-checked with greedy square base
+oeis-a376359	CONFIRMED	disproof; consecutive terms 274332960, 274332971 (gap 11), reviewer re-checked
+oeis-a376360	CONFIRMED	disproof; consecutive terms 336391, 336403 (gap 12), reviewer re-checked
+oeis-a379181	CONFIRMED	disproof of ratio->10; statement matches OEIS def (unique mode = mean) per reviewer; kernel-checked
+oeis-a380475	CONFIRMED	disproof; 5-prime witness {2,3,600601,8348341,522158383333960400380558296881791} carry-free in primorial base (reviewer checked)
+oeis-a385478	CONFIRMED	disproof; recomputed: first failure n=1787, fresh divisors of sigma=1788 are 447,596,894,1788, 447 does not divide 596
+oeis-a391216	CONFIRMED	disproof; a(11)<=31#=200560490130 (31#+1 prime, omega(31#)=11) < A098026(11)=239378649509; exposes data error in entry
+oeis-a394382	CONFIRMED	disproof; recomputed: p=301101000010109901101, q=101099011010000101103 prime, rev(p^2)=q^2, p starts with 3
+oeis-a394761	CONFIRMED	disproof; my C simulation of the statement's state/gcd recursion finds 9 consecutive length-1 runs ending at step 19535087 (max for len2=4, len3=3 below 4e7)
+oeis-a395111	CONFIRMED	disproof of Conjecture 1: a(44)=53 in entry data while A087188 never takes value 53 (reviewer: nondecreasing from n=33, jumps 51->59)
+oeis-a395429	CONFIRMED	disproof of Conjecture 2 (uniform bound) by pigeonhole/recurrence argument; conjunction statement
+oeis-a396946	CONFIRMED	disproof; recomputed p=5736805801 prime, both Mordell points verify, p not 4m^2+1 and p=1 mod 12 (so not 12m^2-1)
+oeis-a396949	CONFIRMED	disproof of Theta((log N)^3): explicit family gives >=c(log N)^4 terms along a subsequence; elementary
+oeis-a397780	CONFIRMED	disproof; 671 > 665 certified eligible digit supports (36 four-digit vs 31); kernel-checked
+oeis-a398307	CONFIRMED	disproof; my C simulation of the statement's recursion gives exactly the 26 listed zeros below 10^6 and a new zero at n=700000442 (proof's bound). NOTE: open_review.json note wrongly says 'no further zero can occur' (contradicts the proof)
+opg-half-integral-flow-polynomial-values	CONFIRMED	disproof of Mohar's Phi(G,5.5)>0; statement matches OPG wording ('>0', 2-edge-connected) and standard subset expansion; Phi(G,11/2)<=0 certified by a 455KB kernel-checked transfer-matrix computation (not independently re-run; most significant result in half B)
+opg-a-funcoid-related-to-directed-topological-spaces	CONFIRMED	disproof; X=odd positive integers, Y=union (2n,2n+1) related by the meet but no single point is (reviewer); Porton encoding faithful
+opg-atomicity-of-the-poset-of-multifuncoids	CONFIRMED	disproof (U=n=N); completary multifuncoid with unbounded traces has no atom below (reviewer); kernel-checked
+opg-atomicity-of-the-poset-of-multifuncoids-0	CONFIRMED	disproof of atomisticity on (P Bool)^N via shift-invariant tail condition (reviewer); kernel-checked
+opg-outward-reloid-of-composition-vs-composition-of-outward-reloids	CONFIRMED	disproof with f=Omega x {pt}, g={pt} x Omega; still Conjecture 1356 in Porton's book (reviewer); kernel-checked
+oeis-a227877	CONFIRMED	disproof; n=335979 has a(n)=0 via two-squares obstruction, kernel-checked; second reviewer verified with exact arithmetic; statement matches OEIS def
+oeis-a281648	CONFIRMED	disproof; a(3330)=3329 (von Staudt-Clausen certificate); independent same-time find by Dev Singh (isitsolved iis:2611.00361, published 2026-11-28T21:19Z) came after credited PR #13233 (jleguina, opened 11-27 22:22Z, merged 11-28 02:00Z)
+oeis-a376355	CONFIRMED	disproof; gap set is all g>=2 (block-copy argument, kernel-checked); credited PR #20138 opened 2026-11-28T04:40Z, before Narreddy's OEIS note dated Nov 28
+oeis-a376356	CONFIRMED	disproof; gap 10 at a(1481423)->a(1481424) and block argument; credited PR #20141 opened 2026-11-28T04:40Z before Narreddy's OEIS note
+tarski-finite-basis-semigroups	CONFIRMED	statement faithful (Partrec on tables, magma-term identities, Entails over all magmas = standard finite basis); 685KB proof, PR #29945 head 6b9bc6d check=success; second reviewer compiled locally, axioms propext/choice/Quot.sound only; credit AbelCz = author. Human refereeing of the reduction still pending
+oeis-a261594	DOUBTFUL	statements/oeis-a261594.lean main is conditional: 'forall A : Z[[x]], A(0)=1 -> A^2=F -> ...'; integrality of sqrt(F) is only asserted (A135756), so the result is vacuous unless an integer root exists (reviewer caveat); weaker than Hanna's claim
